@@ -25,6 +25,18 @@
 
 ---
 
+## Demo
+
+<p align="center">
+  <a href="brag-output/brag.mp4">
+    <img src="brag-output/brag.jpg" alt="CalTrack AI Launch Video" width="760" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="brag-output/brag.mp4">Watch the launch video (MP4)</a>
+</p>
+
 ## Screenshots
 
 <p align="center">
