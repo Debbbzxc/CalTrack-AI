@@ -10,6 +10,19 @@
   <strong>AI-powered Android calorie &amp; weight tracker built with Jetpack Compose, Gemini, and Firebase.</strong>
 </p>
 
+<p align="center">
+  <a href="https://github.com/Debbbzxc/CalTrack-AI/releases/latest">
+    <img alt="Get it on GitHub" src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" height="70">
+  </a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Debbbzxc/CalTrack-AI">
+    <img alt="Get it on Obtainium" src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="70">
+  </a>
+</p>
+
+<p align="center">
+  Download the latest APK from <a href="https://github.com/Debbbzxc/CalTrack-AI/releases/latest">GitHub Releases</a> or install &amp; auto-update via <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Debbbzxc/CalTrack-AI">Obtainium</a>.
+</p>
+
 ---
 
 ## Features
