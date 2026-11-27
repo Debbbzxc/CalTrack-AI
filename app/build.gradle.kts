@@ -18,9 +18,18 @@ val localProps = Properties().apply {
         file.inputStream().use { load(it) }
     }
 }
-val geminiApiKey = (localProps.getProperty("GEMINI_API_KEY") ?: "")
+val geminiApiKey = (localProps.getProperty("GEMINI_API_KEY") ?: System.getenv("GEMINI_API_KEY") ?: "")
     .replace("\\", "\\\\")
     .replace("\"", "\\\"")
+
+val keystorePath = System.getenv("KEYSTORE_PATH")
+val keystorePassword = System.getenv("KEYSTORE_PASSWORD")
+val keyAliasEnv = System.getenv("KEY_ALIAS")
+val keyPasswordEnv = System.getenv("KEY_PASSWORD")
+val hasReleaseSigning = !keystorePath.isNullOrBlank() &&
+    !keystorePassword.isNullOrBlank() &&
+    !keyAliasEnv.isNullOrBlank() &&
+    !keyPasswordEnv.isNullOrBlank()
 
 android {
     namespace = "com.caltrack.ai"
@@ -37,9 +46,23 @@ android {
         buildConfigField("String", "GEMINI_API_KEY", "\"$geminiApiKey\"")
     }
 
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = file(keystorePath!!)
+                storePassword = keystorePassword
+                keyAlias = keyAliasEnv
+                keyPassword = keyPasswordEnv
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

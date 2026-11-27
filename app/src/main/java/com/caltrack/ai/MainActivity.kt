@@ -97,7 +97,10 @@ private fun CalTrackApp(vm: CalTrackViewModel) {
                     cloudSync = state.cloudSync,
                     onSignUp = vm::signUpCloud,
                     onSignIn = vm::signInCloud,
-                    onSignInGoogle = vm::signInWithGoogle
+                    onSignInGoogle = vm::signInWithGoogle,
+                    onCheckEmailVerified = vm::checkEmailVerified,
+                    onResendVerificationEmail = vm::resendVerificationEmail,
+                    onSignOut = vm::signOutCloud
                 )
 
                 RootStage.ONBOARDING -> OnboardingScreen(

@@ -20,6 +20,9 @@ enum class ProfileMergeAction { NONE, APPLY_REMOTE, PUSH_LOCAL }
 
 object SyncMerge {
 
+    fun shouldClearLocalOnSwitch(lastSignedInUid: String?, currentUid: String): Boolean =
+        lastSignedInUid != null && lastSignedInUid != currentUid
+
     fun mergeCalories(
         local: List<CalorieEntry>,
         remote: List<CalorieEntry>

@@ -45,4 +45,7 @@ interface CalorieDao {
 
     @Delete
     suspend fun delete(entry: CalorieEntry)
+
+    @Query("DELETE FROM calorie_entries")
+    suspend fun deleteAll()
 }

@@ -46,6 +46,7 @@ import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -75,7 +76,10 @@ fun AuthScreen(
     cloudSync: CloudSyncState,
     onSignUp: suspend (String, String) -> Result<String>,
     onSignIn: suspend (String, String) -> Result<String>,
-    onSignInGoogle: suspend (Context) -> Result<String>
+    onSignInGoogle: suspend (Context) -> Result<String>,
+    onCheckEmailVerified: suspend () -> Result<String>,
+    onResendVerificationEmail: suspend () -> Result<String>,
+    onSignOut: () -> Unit
 ) {
     // Default to Sign Up on first launch since an account is required.
     var isSignUpMode by rememberSaveable { mutableStateOf(true) }
@@ -83,6 +87,7 @@ fun AuthScreen(
     var password by remember { mutableStateOf("") }
     var showPassword by remember { mutableStateOf(false) }
     var localError by remember { mutableStateOf<String?>(null) }
+    var localInfo by remember { mutableStateOf<String?>(null) }
 
     val context = LocalContext.current
     val focusManager = LocalFocusManager.current
@@ -91,13 +96,18 @@ fun AuthScreen(
     fun submitEmailAuth() {
         focusManager.clearFocus()
         localError = null
+        localInfo = null
         scope.launch {
             val result = if (isSignUpMode) {
                 onSignUp(email, password)
             } else {
                 onSignIn(email, password)
             }
-            result.onFailure { err ->
+            result.onSuccess { msg ->
+                if (isSignUpMode) {
+                    localInfo = msg
+                }
+            }.onFailure { err ->
                 localError = err.message ?: if (isSignUpMode) "Sign-up failed." else "Sign-in failed."
             }
         }
@@ -177,6 +187,93 @@ fun AuthScreen(
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
+                    } else if (cloudSync.pendingVerificationEmail != null) {
+                        Text(
+                            text = "Confirm your email",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            text = "We sent a confirmation link to ${cloudSync.pendingVerificationEmail}. Open the link in your inbox (or spam folder), then tap below to continue.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+
+                        localInfo?.let { info ->
+                            Text(
+                                text = info,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
+
+                        errorMessage?.let { err ->
+                            Text(
+                                text = err,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.error
+                            )
+                        }
+
+                        Button(
+                            onClick = {
+                                localError = null
+                                localInfo = null
+                                scope.launch {
+                                    onCheckEmailVerified().onFailure { err ->
+                                        localError = err.message ?: "Email not verified yet."
+                                    }
+                                }
+                            },
+                            enabled = !cloudSync.isSyncing,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(52.dp),
+                            shape = RoundedCornerShape(16.dp)
+                        ) {
+                            if (cloudSync.isSyncing) {
+                                CircularProgressIndicator(
+                                    modifier = Modifier.size(20.dp),
+                                    strokeWidth = 2.dp,
+                                    color = MaterialTheme.colorScheme.onPrimary
+                                )
+                            } else {
+                                Text("I've Confirmed My Email", style = MaterialTheme.typography.titleMedium)
+                            }
+                        }
+
+                        OutlinedButton(
+                            onClick = {
+                                localError = null
+                                localInfo = null
+                                scope.launch {
+                                    onResendVerificationEmail()
+                                        .onSuccess { msg -> localInfo = msg }
+                                        .onFailure { err ->
+                                            localError = err.message ?: "Could not resend confirmation email."
+                                        }
+                                }
+                            },
+                            enabled = !cloudSync.isSyncing,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(50.dp),
+                            shape = RoundedCornerShape(16.dp)
+                        ) {
+                            Text("Resend Confirmation Email")
+                        }
+
+                        TextButton(
+                            onClick = {
+                                localError = null
+                                localInfo = null
+                                onSignOut()
+                            },
+                            enabled = !cloudSync.isSyncing,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("Use a different account")
+                        }
                     } else {
                         SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                             SegmentedButton(

@@ -26,6 +26,7 @@ import kotlinx.coroutines.withContext
 data class CloudSyncState(
     val isConfigured: Boolean = false,
     val userEmail: String? = null,
+    val pendingVerificationEmail: String? = null,
     val isSyncing: Boolean = false,
     val lastSyncedAtMillis: Long? = null,
     val error: String? = null,
@@ -33,6 +34,7 @@ data class CloudSyncState(
     val syncedApiKeyUpdatedAtMillis: Long? = null
 ) {
     val isSignedIn: Boolean get() = userEmail != null
+    val isPendingVerification: Boolean get() = pendingVerificationEmail != null
 }
 
 class FirestoreSyncManager(
@@ -51,7 +53,8 @@ class FirestoreSyncManager(
     private val _state = MutableStateFlow(
         CloudSyncState(
             isConfigured = configured,
-            userEmail = auth?.currentUser?.email
+            userEmail = auth?.currentUser?.takeIf { it.isEmailVerified }?.email,
+            pendingVerificationEmail = auth?.currentUser?.takeIf { !it.isEmailVerified }?.email
         )
     )
     val state: StateFlow<CloudSyncState> = _state.asStateFlow()
@@ -70,7 +73,20 @@ class FirestoreSyncManager(
         _state.update { it.copy(isSyncing = true, error = null) }
         return try {
             firebaseAuth.signInWithEmailAndPassword(cleanEmail, password).await()
-            finishAuthAndSync()
+            val user = firebaseAuth.currentUser
+            if (user != null && !user.isEmailVerified) {
+                _state.update {
+                    it.copy(
+                        userEmail = null,
+                        pendingVerificationEmail = user.email,
+                        isSyncing = false,
+                        error = null
+                    )
+                }
+                Result.success("Please verify your email address to continue.")
+            } else {
+                finishAuthAndSync()
+            }
         } catch (cancelled: CancellationException) {
             _state.update { it.copy(isSyncing = false) }
             throw cancelled
@@ -89,12 +105,72 @@ class FirestoreSyncManager(
         _state.update { it.copy(isSyncing = true, error = null) }
         return try {
             firebaseAuth.createUserWithEmailAndPassword(cleanEmail, password).await()
-            finishAuthAndSync()
+            val user = firebaseAuth.currentUser
+                ?: error("Account created, but user session is unavailable.")
+            // Ensure a brand-new account never inherits leftover local data.
+            syncMutex.withLock { clearLocalAccountData() }
+            val sendErr = runCatching { user.sendEmailVerification().await() }.exceptionOrNull()
+            if (sendErr is CancellationException) {
+                _state.update { it.copy(isSyncing = false) }
+                throw sendErr
+            }
+            _state.update {
+                it.copy(
+                    userEmail = null,
+                    pendingVerificationEmail = user.email,
+                    isSyncing = false,
+                    error = sendErr?.message
+                )
+            }
+            if (sendErr != null) {
+                Result.failure(sendErr)
+            } else {
+                Result.success("Confirmation email sent to ${user.email}.")
+            }
         } catch (cancelled: CancellationException) {
             _state.update { it.copy(isSyncing = false) }
             throw cancelled
         } catch (err: Exception) {
             _state.update { it.copy(isSyncing = false, error = err.message ?: "Account creation failed.") }
+            Result.failure(err)
+        }
+    }
+
+    suspend fun resendVerificationEmail(): Result<String> {
+        val user = auth?.currentUser
+            ?: return Result.failure(IllegalStateException("No account pending verification."))
+        _state.update { it.copy(isSyncing = true, error = null) }
+        return try {
+            user.sendEmailVerification().await()
+            _state.update { it.copy(isSyncing = false, error = null) }
+            Result.success("Confirmation email resent to ${user.email}.")
+        } catch (cancelled: CancellationException) {
+            _state.update { it.copy(isSyncing = false) }
+            throw cancelled
+        } catch (err: Exception) {
+            _state.update { it.copy(isSyncing = false, error = err.message ?: "Could not resend confirmation email.") }
+            Result.failure(err)
+        }
+    }
+
+    suspend fun checkEmailVerified(): Result<String> {
+        val user = auth?.currentUser
+            ?: return Result.failure(IllegalStateException("No account pending verification."))
+        _state.update { it.copy(isSyncing = true, error = null) }
+        return try {
+            user.reload().await()
+            if (user.isEmailVerified) {
+                finishAuthAndSync()
+            } else {
+                val msg = "Email not verified yet. Open the link in your inbox (check spam too), then try again."
+                _state.update { it.copy(isSyncing = false, error = msg) }
+                Result.failure(IllegalStateException(msg))
+            }
+        } catch (cancelled: CancellationException) {
+            _state.update { it.copy(isSyncing = false) }
+            throw cancelled
+        } catch (err: Exception) {
+            _state.update { it.copy(isSyncing = false, error = err.message ?: "Could not verify email status.") }
             Result.failure(err)
         }
     }
@@ -137,7 +213,13 @@ class FirestoreSyncManager(
     private suspend fun finishAuthAndSync(): Result<String> {
         val email = auth?.currentUser?.email
         val syncResult = syncNow()
-        _state.update { it.copy(userEmail = email, isSyncing = false) }
+        _state.update {
+            it.copy(
+                userEmail = email,
+                pendingVerificationEmail = null,
+                isSyncing = false
+            )
+        }
         return syncResult
     }
 
@@ -152,19 +234,27 @@ class FirestoreSyncManager(
         return runCatching { appContext.getString(resId).trim() }.getOrNull()?.takeIf { it.isNotEmpty() }
     }
 
+    private suspend fun clearLocalAccountData() = withContext(Dispatchers.IO) {
+        calorieDao.deleteAll()
+        weightDao.deleteAll()
+        prefs.clearAll()
+    }
+
     suspend fun signOut() {
-        auth?.signOut()
-        // Clear local API key so another account signing in on this device cannot inherit it.
-        prefs.updateApiKey("")
-        _state.update {
-            it.copy(
-                userEmail = null,
-                isSyncing = false,
-                lastSyncedAtMillis = null,
-                error = null,
-                hasSyncedApiKey = false,
-                syncedApiKeyUpdatedAtMillis = null
-            )
+        syncMutex.withLock {
+            auth?.signOut()
+            clearLocalAccountData()
+            _state.update {
+                it.copy(
+                    userEmail = null,
+                    pendingVerificationEmail = null,
+                    isSyncing = false,
+                    lastSyncedAtMillis = null,
+                    error = null,
+                    hasSyncedApiKey = false,
+                    syncedApiKeyUpdatedAtMillis = null
+                )
+            }
         }
     }
 
@@ -175,13 +265,23 @@ class FirestoreSyncManager(
     suspend fun syncNow(): Result<String> {
         val firebaseAuth = auth ?: return Result.failure(IllegalStateException(NOT_CONFIGURED_MSG))
         val db = firestore ?: return Result.failure(IllegalStateException(NOT_CONFIGURED_MSG))
-        val uid = firebaseAuth.currentUser?.uid
+        val currentUser = firebaseAuth.currentUser
             ?: return Result.failure(IllegalStateException("Sign in to sync with Firestore."))
+        if (!currentUser.isEmailVerified) {
+            return Result.failure(IllegalStateException("Verify your email before syncing."))
+        }
+        val uid = currentUser.uid
 
         return syncMutex.withLock {
             _state.update { it.copy(isSyncing = true, error = null) }
             withContext(Dispatchers.IO) {
                 runCatching {
+                    // Defense-in-depth: wipe local data if a different account was previously stored.
+                    if (SyncMerge.shouldClearLocalOnSwitch(prefs.getLastSignedInUid(), uid)) {
+                        clearLocalAccountData()
+                    }
+                    prefs.setLastSignedInUid(uid)
+
                     val userDoc = db.collection("users").document(uid)
                     val profileRef = userDoc.collection("meta").document("profile")
                     val secretRef = userDoc.collection("secrets").document("gemini")

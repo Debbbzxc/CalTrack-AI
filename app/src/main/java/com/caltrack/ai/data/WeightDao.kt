@@ -29,4 +29,7 @@ interface WeightDao {
 
     @Delete
     suspend fun delete(entry: WeightEntry)
+
+    @Query("DELETE FROM weight_entries")
+    suspend fun deleteAll()
 }

@@ -7,6 +7,7 @@ import com.caltrack.ai.domain.UnitSystem
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SyncMergeTest {
@@ -108,5 +109,23 @@ class SyncMergeTest {
         assertEquals(ProfileMergeAction.APPLY_REMOTE, SyncMerge.decideProfileMerge(freshLocal, remote))
         assertEquals(true, remote!!.onboardingCompleted)
         assertEquals(1850, remote.dailyGoal)
+    }
+
+    @Test
+    fun accountSwitchClearsLocalOnlyWhenUidChanges() {
+        assertFalse(SyncMerge.shouldClearLocalOnSwitch(null, "uid-a"))
+        assertFalse(SyncMerge.shouldClearLocalOnSwitch("uid-a", "uid-a"))
+        assertTrue(SyncMerge.shouldClearLocalOnSwitch("uid-a", "uid-b"))
+    }
+
+    @Test
+    fun pendingEmailVerificationBlocksSignedInState() {
+        val pending = CloudSyncState(
+            isConfigured = true,
+            userEmail = null,
+            pendingVerificationEmail = "new@example.com"
+        )
+        assertFalse(pending.isSignedIn)
+        assertTrue(pending.isPendingVerification)
     }
 }

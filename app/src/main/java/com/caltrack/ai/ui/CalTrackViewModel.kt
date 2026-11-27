@@ -383,8 +383,20 @@ class CalTrackViewModel(
         return viewModelScope.async { manager.signInWithGoogle(activityContext) }.await()
     }
 
+    suspend fun checkEmailVerified(): Result<String> {
+        val manager = syncManager ?: return Result.failure(IllegalStateException("Cloud sync unavailable."))
+        return viewModelScope.async { manager.checkEmailVerified() }.await()
+    }
+
+    suspend fun resendVerificationEmail(): Result<String> {
+        val manager = syncManager ?: return Result.failure(IllegalStateException("Cloud sync unavailable."))
+        return viewModelScope.async { manager.resendVerificationEmail() }.await()
+    }
+
     fun signOutCloud() {
         pendingSyncJob?.cancel()
+        pendingItemsFlow.value = emptyList()
+        aiErrorFlow.value = null
         viewModelScope.launch {
             syncManager?.signOut()
         }

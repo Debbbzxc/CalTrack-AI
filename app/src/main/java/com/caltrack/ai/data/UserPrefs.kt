@@ -13,6 +13,7 @@ import com.caltrack.ai.domain.GoalType
 import com.caltrack.ai.domain.Sex
 import com.caltrack.ai.domain.UnitSystem
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 private val Context.dataStore by preferencesDataStore(name = "caltrack_prefs")
@@ -49,6 +50,7 @@ class UserPrefs(private val context: Context) {
         val CUSTOM_API_KEY = stringPreferencesKey("custom_api_key")
         val GEMINI_MODEL = stringPreferencesKey("gemini_model")
         val PROFILE_UPDATED_AT = longPreferencesKey("profile_updated_at")
+        val LAST_SIGNED_IN_UID = stringPreferencesKey("last_signed_in_uid")
     }
 
     val profileFlow: Flow<UserProfile> = context.dataStore.data.map { prefs ->
@@ -126,5 +128,18 @@ class UserPrefs(private val context: Context) {
             prefs[Keys.GEMINI_MODEL] = cleaned.ifEmpty { DEFAULT_GEMINI_MODEL }
             prefs[Keys.PROFILE_UPDATED_AT] = System.currentTimeMillis()
         }
+    }
+
+    suspend fun getLastSignedInUid(): String? =
+        context.dataStore.data.map { it[Keys.LAST_SIGNED_IN_UID] }.first()
+
+    suspend fun setLastSignedInUid(uid: String) {
+        context.dataStore.edit { prefs ->
+            prefs[Keys.LAST_SIGNED_IN_UID] = uid
+        }
+    }
+
+    suspend fun clearAll() {
+        context.dataStore.edit { it.clear() }
     }
 }
