@@ -1,0 +1,209 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// All user data is scoped under /users/{userId} and accessible only
+// to the authenticated owner (request.auth.uid == userId).
+// Email verification is intentionally not required because the app's
+// email/password signup flow does not yet include email verification.
+//
+// Document: /users/{userId}/meta/profile
+// Fields (all required, no extraneous fields):
+//   - dailyGoal: int (500..20000)
+//   - unitSystem: string ('METRIC' | 'IMPERIAL')
+//   - sex: string ('MALE' | 'FEMALE' | 'OTHER')
+//   - age: int (1..150)
+//   - heightCm: number (30..300)
+//   - weightKg: number (10..500)
+//   - activityLevel: string ('SEDENTARY' | 'LIGHT' | 'MODERATE' | 'VERY_ACTIVE' | 'ATHLETE')
+//   - goalType: string ('LOSE' | 'MAINTAIN' | 'GAIN')
+//   - geminiModel: string (1..100 chars)
+//   - updatedAtMillis: int (>= 0)
+//
+// Collection: /users/{userId}/calorieEntries/{entryId}
+// Fields (all required, no extraneous fields):
+//   - syncId: string (1..128 chars, must equal entryId, immutable on update)
+//   - dateEpochDay: int (0..100000)
+//   - name: string (1..300 chars)
+//   - portion: string (0..200 chars)
+//   - calories: int (0..100000)
+//   - createdAtMillis: int (>= 0, immutable on update)
+//   - updatedAtMillis: int (>= 0)
+//   - deletedAtMillis: null | int (>= 0)
+//
+// Collection: /users/{userId}/weightEntries/{dayId}
+// Fields (all required, no extraneous fields):
+//   - dateEpochDay: int (0..100000, immutable on update)
+//   - weightKg: number (10..500)
+//   - updatedAtMillis: int (>= 0)
+//   - deletedAtMillis: null | int (>= 0)
+//
+// Document: /users/{userId}/secrets/gemini
+// Client-side AES-256-GCM + PBKDF2 encrypted Gemini API key.
+// Fields (all required, no extraneous fields):
+//   - version: int (== 1)
+//   - kdf: string (== 'PBKDF2WithHmacSHA256')
+//   - iterations: int (100000..1000000)
+//   - salt: string (16..64 chars)
+//   - iv: string (12..64 chars)
+//   - ciphertext: string (16..1024 chars)
+//   - updatedAtMillis: int (> 0)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasExactFields(data, fields) {
+      return data.keys().hasOnly(fields) && data.keys().hasAll(fields);
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidOptionalTimestampMillis(val) {
+      return val == null || (val is int && val >= 0);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // ===============================================================
+    // Domain Validators (used in both create and update)
+    // ===============================================================
+
+    function isValidProfile(data) {
+      return hasExactFields(data, [
+               'dailyGoal',
+               'unitSystem',
+               'sex',
+               'age',
+               'heightCm',
+               'weightKg',
+               'activityLevel',
+               'goalType',
+               'geminiModel',
+               'updatedAtMillis'
+             ]) &&
+             data.dailyGoal is int && data.dailyGoal >= 500 && data.dailyGoal <= 20000 &&
+             data.unitSystem in ['METRIC', 'IMPERIAL'] &&
+             data.sex in ['MALE', 'FEMALE', 'OTHER'] &&
+             data.age is int && data.age >= 1 && data.age <= 150 &&
+             data.heightCm is number && data.heightCm >= 30 && data.heightCm <= 300 &&
+             data.weightKg is number && data.weightKg >= 10 && data.weightKg <= 500 &&
+             data.activityLevel in ['SEDENTARY', 'LIGHT', 'MODERATE', 'VERY_ACTIVE', 'ATHLETE'] &&
+             data.goalType in ['LOSE', 'MAINTAIN', 'GAIN'] &&
+             isValidString(data.geminiModel, 1, 100) &&
+             data.updatedAtMillis is int && data.updatedAtMillis >= 0;
+    }
+
+    function isValidCalorieEntry(data, entryId) {
+      return hasExactFields(data, [
+               'syncId',
+               'dateEpochDay',
+               'name',
+               'portion',
+               'calories',
+               'createdAtMillis',
+               'updatedAtMillis',
+               'deletedAtMillis'
+             ]) &&
+             isValidString(data.syncId, 1, 128) &&
+             data.syncId == entryId &&
+             data.dateEpochDay is int && data.dateEpochDay >= 0 && data.dateEpochDay <= 100000 &&
+             isValidString(data.name, 1, 300) &&
+             isValidString(data.portion, 0, 200) &&
+             data.calories is int && data.calories >= 0 && data.calories <= 100000 &&
+             data.createdAtMillis is int && data.createdAtMillis >= 0 &&
+             data.updatedAtMillis is int && data.updatedAtMillis >= 0 &&
+             isValidOptionalTimestampMillis(data.deletedAtMillis);
+    }
+
+    function isValidWeightEntry(data) {
+      return hasExactFields(data, [
+               'dateEpochDay',
+               'weightKg',
+               'updatedAtMillis',
+               'deletedAtMillis'
+             ]) &&
+             data.dateEpochDay is int && data.dateEpochDay >= 0 && data.dateEpochDay <= 100000 &&
+             data.weightKg is number && data.weightKg >= 10 && data.weightKg <= 500 &&
+             data.updatedAtMillis is int && data.updatedAtMillis >= 0 &&
+             isValidOptionalTimestampMillis(data.deletedAtMillis);
+    }
+
+    function isValidGeminiSecret(data) {
+      return hasExactFields(data, [
+               'version',
+               'kdf',
+               'iterations',
+               'salt',
+               'iv',
+               'ciphertext',
+               'updatedAtMillis'
+             ]) &&
+             data.version is int && data.version == 1 &&
+             data.kdf is string && data.kdf == 'PBKDF2WithHmacSHA256' &&
+             data.iterations is int && data.iterations >= 100000 && data.iterations <= 1000000 &&
+             isValidString(data.salt, 16, 64) &&
+             isValidString(data.iv, 12, 64) &&
+             isValidString(data.ciphertext, 16, 1024) &&
+             data.updatedAtMillis is int && data.updatedAtMillis > 0;
+    }
+
+    // ===============================================================
+    // User-Scoped Collections
+    // ===============================================================
+
+    match /users/{userId} {
+      allow read, write: if false;
+
+      match /meta/profile {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidProfile(request.resource.data);
+      }
+
+      match /calorieEntries/{entryId} {
+        allow read, delete: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidCalorieEntry(request.resource.data, entryId);
+        allow update: if isOwner(userId) &&
+                         isValidCalorieEntry(request.resource.data, entryId) &&
+                         areImmutableFieldsUnchanged(['syncId', 'createdAtMillis']);
+      }
+
+      match /weightEntries/{dayId} {
+        allow read, delete: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidWeightEntry(request.resource.data);
+        allow update: if isOwner(userId) &&
+                         isValidWeightEntry(request.resource.data) &&
+                         areImmutableFieldsUnchanged(['dateEpochDay']);
+      }
+
+      match /secrets/gemini {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidGeminiSecret(request.resource.data);
+      }
+    }
+
+    // Default deny for all other paths and unknown top-level collections.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
