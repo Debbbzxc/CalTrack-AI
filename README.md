@@ -25,6 +25,16 @@
 
 ---
 
+## Screenshots
+
+<p align="center">
+  <img src="screenshots/dashboard.jpg" alt="Daily Dashboard" width="250" />
+  &nbsp;
+  <img src="screenshots/history-calories.jpg" alt="7-Day Calorie History" width="250" />
+  &nbsp;
+  <img src="screenshots/weight-trend.jpg" alt="Weight Trend" width="250" />
+</p>
+
 ## Features
 
 - **Natural-language AI food logging** — Type meals in plain text (e.g. *"200g chicken breast and 1 cup cooked rice"*), powered by the Gemini API with USDA-aligned calorie estimates.
@@ -34,11 +44,11 @@
 - **Offline-first with cloud sync** — Local persistence via Room & DataStore, with optional Firebase Auth (Email/Password & Google Sign-In) and Firestore sync.
 - **Zero-knowledge API key sync** — Optionally sync your Gemini API key across devices using client-side PBKDF2-HMAC-SHA256 + AES-256-GCM encryption.
 - **Backup & export** — Export your data to JSON or CSV and restore from backups anytime.
-- **Material 3 light & dark themes** — Adaptive Emerald & Citrus Amber palette following the official brand guidelines.
+- **Material 3 light & dark themes** — Adaptive Emerald & Citrus Amber palette with frosted-glass bars (via Haze), following the official brand guidelines.
 
 ## Tech Stack
 
-- **Language & UI:** Kotlin 2.1, Jetpack Compose, Material 3
+- **Language & UI:** Kotlin 2.1, Jetpack Compose, Material 3, Haze (frosted glass)
 - **Local storage:** Room (KSP), DataStore Preferences
 - **AI:** Google Gemini REST API (`generativelanguage.googleapis.com`)
 - **Cloud & Auth:** Firebase Authentication, Credential Manager (Google Sign-In), Cloud Firestore
@@ -87,6 +97,7 @@
 │       │   └── ui/          # Compose screens, components, theme, ViewModel
 │       └── test/            # JUnit unit tests
 ├── branding/                # Official SVG/PNG logos, app icons & brand-guidelines.md
+├── screenshots/             # App screenshots
 └── firestore.rules          # Cloud Firestore security rules
 ```
 
