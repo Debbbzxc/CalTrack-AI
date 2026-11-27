@@ -25,17 +25,7 @@
 
 ---
 
-## Demo
-
-<p align="center">
-  <a href="brag-output/brag.mp4">
-    <img src="brag-output/brag.jpg" alt="CalTrack AI Launch Video" width="760" />
-  </a>
-</p>
-
-<p align="center">
-  <a href="brag-output/brag.mp4">Watch the launch video (MP4)</a>
-</p>
+https://github.com/user-attachments/assets/74533a26-c80a-4046-8c91-661d348f4953
 
 ## Screenshots
 
