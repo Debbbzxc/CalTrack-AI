@@ -1,6 +1,5 @@
 package com.caltrack.ai.ui.components
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,8 +19,7 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -42,6 +40,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.caltrack.ai.domain.ParsedFoodItem
+import dev.chrisbanes.haze.HazeState
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -52,19 +51,31 @@ fun InlineConfirmCard(
     onRemoveItem: (Long) -> Unit,
     onConfirm: () -> Unit,
     onCancel: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    hazeState: HazeState? = null
 ) {
     var editingId by remember(items.map { it.id }) { mutableStateOf<Long?>(null) }
     val totalKcal = items.sumOf { it.calories }
     val numberFmt = NumberFormat.getIntegerInstance(Locale.getDefault())
+    val shape = RoundedCornerShape(24.dp)
 
-    Card(
-        modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-    ) {
+    val containerModifier = if (hazeState != null) {
+        modifier
+            .fillMaxWidth()
+            .frostedPill(
+                hazeState = hazeState,
+                shape = shape,
+                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                emphasizedBorder = true
+            )
+    } else {
+        modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+    }
+
+    Box(modifier = containerModifier) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -72,12 +83,20 @@ fun InlineConfirmCard(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = Icons.Rounded.AutoAwesome,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(18.dp)
-                    )
+                    Box(
+                        modifier = Modifier
+                            .size(28.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(MaterialTheme.colorScheme.primaryContainer),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.AutoAwesome,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                            modifier = Modifier.size(16.dp)
+                        )
+                    }
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = if (items.size == 1) "Confirm 1 item" else "Confirm ${items.size} items",
@@ -105,7 +124,7 @@ fun InlineConfirmCard(
                 if (index > 0) {
                     HorizontalDivider(
                         modifier = Modifier.padding(vertical = 6.dp),
-                        color = MaterialTheme.colorScheme.outlineVariant
+                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)
                     )
                 }
                 if (editingId == item.id) {
@@ -163,21 +182,21 @@ fun InlineConfirmCard(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                OutlinedButton(
+                FilledTonalButton(
                     onClick = onCancel,
                     modifier = Modifier
                         .weight(1f)
-                        .height(48.dp),
-                    shape = RoundedCornerShape(14.dp)
+                        .height(46.dp),
+                    shape = RoundedCornerShape(16.dp)
                 ) {
                     Text("Cancel")
                 }
                 Button(
                     onClick = onConfirm,
                     modifier = Modifier
-                        .weight(1.4f)
-                        .height(48.dp),
-                    shape = RoundedCornerShape(14.dp)
+                        .weight(1.45f)
+                        .height(46.dp),
+                    shape = RoundedCornerShape(16.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Check,
@@ -208,6 +227,7 @@ private fun InlineItemEditor(
             onValueChange = { name = it },
             label = { Text("Food") },
             singleLine = true,
+            shape = RoundedCornerShape(14.dp),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
             modifier = Modifier.fillMaxWidth()
         )
@@ -217,6 +237,7 @@ private fun InlineItemEditor(
                 onValueChange = { portion = it },
                 label = { Text("Portion") },
                 singleLine = true,
+                shape = RoundedCornerShape(14.dp),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
                 modifier = Modifier.weight(1f)
             )
@@ -225,6 +246,7 @@ private fun InlineItemEditor(
                 onValueChange = { caloriesText = it.filter(Char::isDigit).take(5) },
                 label = { Text("kcal") },
                 singleLine = true,
+                shape = RoundedCornerShape(14.dp),
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Number,
                     imeAction = ImeAction.Done
@@ -236,7 +258,10 @@ private fun InlineItemEditor(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.End
         ) {
-            OutlinedButton(onClick = onCancelEdit) { Text("Back") }
+            OutlinedButton(
+                onClick = onCancelEdit,
+                shape = RoundedCornerShape(14.dp)
+            ) { Text("Back") }
             Spacer(modifier = Modifier.width(8.dp))
             Button(
                 onClick = {
@@ -248,7 +273,8 @@ private fun InlineItemEditor(
                             calories = parsedCal.coerceAtLeast(0)
                         )
                     )
-                }
+                },
+                shape = RoundedCornerShape(14.dp)
             ) {
                 Text("Apply")
             }

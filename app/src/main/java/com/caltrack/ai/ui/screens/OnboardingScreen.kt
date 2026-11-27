@@ -32,6 +32,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -52,6 +53,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
@@ -63,7 +65,13 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.caltrack.ai.R
 import com.caltrack.ai.data.UserProfile
+import com.caltrack.ai.ui.components.AmbientGlassBackdrop
+import com.caltrack.ai.ui.components.GlassCard
+import com.caltrack.ai.ui.components.frostedBar
+import com.caltrack.ai.ui.components.glassBorderColor
 import com.caltrack.ai.ui.theme.EmeraldPrimary
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
 import com.caltrack.ai.domain.ActivityLevel
 import com.caltrack.ai.domain.GoalType
 import com.caltrack.ai.domain.Sex
@@ -132,37 +140,51 @@ fun OnboardingScreen(
         label = "tdeeTarget"
     )
     val numberFmt = NumberFormat.getIntegerInstance(Locale.getDefault())
+    val hazeState = remember { HazeState() }
 
+    AmbientGlassBackdrop {
     Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = Color.Transparent,
         topBar = {
             if (isEditingFromSettings && onBack != null) {
-                TopAppBar(
-                    title = { Text("Recalculate Goal", style = MaterialTheme.typography.titleLarge) },
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.background
-                    ),
-                    navigationIcon = {
-                        IconButton(onClick = onBack) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                                contentDescription = "Back"
-                            )
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .frostedBar(hazeState = hazeState, progressiveTopToBottom = true)
+                ) {
+                    TopAppBar(
+                        title = { Text("Recalculate Goal", style = MaterialTheme.typography.titleLarge) },
+                        colors = TopAppBarDefaults.topAppBarColors(
+                            containerColor = Color.Transparent
+                        ),
+                        navigationIcon = {
+                            IconButton(onClick = onBack) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                                    contentDescription = "Back"
+                                )
+                            }
                         }
-                    }
-                )
+                    )
+                    HorizontalDivider(thickness = 0.75.dp, color = glassBorderColor())
+                }
             }
         }
     ) { innerPadding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding)
+                .hazeSource(state = hazeState)
                 .then(if (!isEditingFromSettings) Modifier.statusBarsPadding() else Modifier)
                 .verticalScroll(rememberScrollState())
                 .navigationBarsPadding()
                 .imePadding()
-                .padding(horizontal = 20.dp, vertical = 14.dp),
+                .padding(
+                    start = 20.dp,
+                    end = 20.dp,
+                    top = innerPadding.calculateTopPadding() + 14.dp,
+                    bottom = innerPadding.calculateBottomPadding() + 18.dp
+                ),
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
             if (!isEditingFromSettings) {
@@ -402,12 +424,10 @@ fun OnboardingScreen(
             }
 
             // Live TDEE Result Preview Card
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(24.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer
-                )
+            GlassCard(
+                shape = RoundedCornerShape(28.dp),
+                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                emphasized = true
             ) {
                 Column(
                     modifier = Modifier
@@ -482,6 +502,7 @@ fun OnboardingScreen(
             Spacer(modifier = Modifier.height(8.dp))
         }
     }
+    }
 }
 
 @Composable
@@ -491,30 +512,20 @@ private fun SelectableOptionCard(
     selected: Boolean,
     onClick: () -> Unit
 ) {
-    Card(
+    GlassCard(
         onClick = onClick,
         modifier = Modifier
-            .fillMaxWidth()
             .semantics {
                 this.selected = selected
                 role = Role.RadioButton
             },
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = if (selected) {
-                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.75f)
-            } else {
-                MaterialTheme.colorScheme.surface
-            }
-        ),
-        border = BorderStroke(
-            width = if (selected) 2.dp else 1.dp,
-            color = if (selected) {
-                MaterialTheme.colorScheme.primary
-            } else {
-                MaterialTheme.colorScheme.outlineVariant
-            }
-        )
+        shape = RoundedCornerShape(18.dp),
+        containerColor = if (selected) {
+            MaterialTheme.colorScheme.primaryContainer
+        } else {
+            MaterialTheme.colorScheme.surfaceContainerLowest
+        },
+        emphasized = selected
     ) {
         Row(
             modifier = Modifier

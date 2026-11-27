@@ -79,6 +79,12 @@ import com.caltrack.ai.data.WeightEntry
 import com.caltrack.ai.domain.TdeeCalculator
 import com.caltrack.ai.domain.UnitSystem
 import com.caltrack.ai.ui.DayCalorieSummary
+import com.caltrack.ai.ui.components.AmbientGlassBackdrop
+import com.caltrack.ai.ui.components.GlassCard
+import com.caltrack.ai.ui.components.frostedBar
+import com.caltrack.ai.ui.components.glassBorderColor
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
 import java.text.NumberFormat
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -113,58 +119,72 @@ fun HistoryScreen(
         .coerceAtLeast(1000) * 1.15f
     val numberFmt = NumberFormat.getIntegerInstance(Locale.getDefault())
     val today = LocalDate.now()
+    val hazeState = remember { HazeState() }
 
+    AmbientGlassBackdrop {
     Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = Color.Transparent,
         topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        text = if (activeTab == HistoryTab.CALORIES) "History" else "Weight Trend",
-                        style = MaterialTheme.typography.titleLarge
-                    )
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background
-                ),
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "Back"
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .frostedBar(hazeState = hazeState, progressiveTopToBottom = true)
+            ) {
+                TopAppBar(
+                    title = {
+                        Text(
+                            text = if (activeTab == HistoryTab.CALORIES) "History" else "Weight Trend",
+                            style = MaterialTheme.typography.titleLarge
                         )
-                    }
-                },
-                actions = {
-                    if (activeTab == HistoryTab.WEIGHT) {
-                        FilledTonalButton(
-                            onClick = {
-                                editingWeightDate = today
-                                editingWeightInitialKg = weightEntries.lastOrNull()?.weightKg ?: defaultWeightKg
-                            },
-                            shape = RoundedCornerShape(14.dp),
-                            modifier = Modifier.padding(end = 8.dp)
-                        ) {
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = Color.Transparent
+                    ),
+                    navigationIcon = {
+                        IconButton(onClick = onBack) {
                             Icon(
-                                imageVector = Icons.Rounded.Add,
-                                contentDescription = null,
-                                modifier = Modifier.size(18.dp)
+                                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                                contentDescription = "Back"
                             )
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text("Log")
+                        }
+                    },
+                    actions = {
+                        if (activeTab == HistoryTab.WEIGHT) {
+                            FilledTonalButton(
+                                onClick = {
+                                    editingWeightDate = today
+                                    editingWeightInitialKg = weightEntries.lastOrNull()?.weightKg ?: defaultWeightKg
+                                },
+                                shape = RoundedCornerShape(999.dp),
+                                modifier = Modifier.padding(end = 8.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Add,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(modifier = Modifier.width(4.dp))
+                                Text("Log")
+                            }
                         }
                     }
-                }
-            )
+                )
+                HorizontalDivider(thickness = 0.75.dp, color = glassBorderColor())
+            }
         }
     ) { innerPadding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding)
+                .hazeSource(state = hazeState)
                 .verticalScroll(rememberScrollState())
                 .navigationBarsPadding()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                .padding(
+                    start = 16.dp,
+                    end = 16.dp,
+                    top = innerPadding.calculateTopPadding() + 12.dp,
+                    bottom = innerPadding.calculateBottomPadding() + 16.dp
+                ),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             HistoryTabToggle(
@@ -211,11 +231,8 @@ fun HistoryScreen(
                 )
             }
 
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(24.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            GlassCard(
+                shape = RoundedCornerShape(26.dp)
             ) {
                 Column(modifier = Modifier.padding(18.dp)) {
                     Row(
@@ -363,11 +380,8 @@ fun HistoryScreen(
             }
 
             // Daily Breakdown List
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(24.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            GlassCard(
+                shape = RoundedCornerShape(26.dp)
             ) {
                 Column(modifier = Modifier.padding(vertical = 8.dp)) {
                     Text(
@@ -454,6 +468,7 @@ fun HistoryScreen(
             }
         }
     }
+    }
 
     editingWeightDate?.let { initialDate ->
         LogWeightDialog(
@@ -476,8 +491,9 @@ private fun HistoryTabToggle(
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f)
+        shape = RoundedCornerShape(18.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.72f),
+        border = BorderStroke(1.dp, glassBorderColor())
     ) {
         Row(
             modifier = Modifier.padding(4.dp),
@@ -488,9 +504,9 @@ private fun HistoryTabToggle(
                 Surface(
                     onClick = { onSelectTab(tab) },
                     modifier = Modifier.weight(1f),
-                    shape = RoundedCornerShape(12.dp),
-                    color = if (selected) MaterialTheme.colorScheme.surface else Color.Transparent,
-                    shadowElevation = if (selected) 1.dp else 0.dp
+                    shape = RoundedCornerShape(14.dp),
+                    color = if (selected) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
+                    shadowElevation = 0.dp
                 ) {
                     Box(
                         modifier = Modifier.padding(vertical = 10.dp),
@@ -501,7 +517,7 @@ private fun HistoryTabToggle(
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
                             color = if (selected) {
-                                MaterialTheme.colorScheme.primary
+                                MaterialTheme.colorScheme.onPrimaryContainer
                             } else {
                                 MaterialTheme.colorScheme.onSurfaceVariant
                             }
@@ -553,11 +569,8 @@ private fun WeightHistoryContent(
     }
 
     if (weightEntries.isEmpty()) {
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(24.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        GlassCard(
+            shape = RoundedCornerShape(26.dp)
         ) {
             Column(
                 modifier = Modifier
@@ -594,11 +607,8 @@ private fun WeightHistoryContent(
     val yMax = maxVal + pad
     val ySpan = (yMax - yMin).coerceAtLeast(0.1)
 
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    GlassCard(
+        shape = RoundedCornerShape(26.dp)
     ) {
         Column(modifier = Modifier.padding(18.dp)) {
             Row(
@@ -712,11 +722,8 @@ private fun WeightHistoryContent(
     }
 
     // Weight History List
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    GlassCard(
+        shape = RoundedCornerShape(26.dp)
     ) {
         Column(modifier = Modifier.padding(vertical = 8.dp)) {
             Text(
@@ -803,6 +810,8 @@ private fun LogWeightDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        shape = RoundedCornerShape(28.dp),
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         title = { Text("Log Weight") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -893,11 +902,9 @@ private fun SummaryMetricCard(
     value: String,
     modifier: Modifier = Modifier
 ) {
-    Card(
+    GlassCard(
         modifier = modifier,
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        shape = RoundedCornerShape(22.dp)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(

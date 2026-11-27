@@ -57,6 +57,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
@@ -68,6 +69,8 @@ import androidx.compose.ui.unit.dp
 import androidx.credentials.exceptions.GetCredentialCancellationException
 import com.caltrack.ai.R
 import com.caltrack.ai.data.CloudSyncState
+import com.caltrack.ai.ui.components.AmbientGlassBackdrop
+import com.caltrack.ai.ui.components.GlassCard
 import com.caltrack.ai.ui.theme.EmeraldPrimary
 import kotlinx.coroutines.launch
 
@@ -115,8 +118,9 @@ fun AuthScreen(
 
     val errorMessage = localError ?: cloudSync.error
 
+    AmbientGlassBackdrop {
     Scaffold(
-        containerColor = MaterialTheme.colorScheme.background
+        containerColor = Color.Transparent
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -166,11 +170,8 @@ fun AuthScreen(
                 }
             }
 
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(24.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            GlassCard(
+                shape = RoundedCornerShape(28.dp)
             ) {
                 Column(
                     modifier = Modifier.padding(20.dp),
@@ -436,5 +437,6 @@ fun AuthScreen(
                 modifier = Modifier.padding(horizontal = 4.dp)
             )
         }
+    }
     }
 }

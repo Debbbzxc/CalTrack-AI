@@ -69,6 +69,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -83,6 +84,12 @@ import com.caltrack.ai.domain.GeminiCalorieClient
 import com.caltrack.ai.domain.TdeeCalculator
 import com.caltrack.ai.domain.UnitSystem
 import com.caltrack.ai.ui.CalTrackUiState
+import com.caltrack.ai.ui.components.AmbientGlassBackdrop
+import com.caltrack.ai.ui.components.GlassCard
+import com.caltrack.ai.ui.components.frostedBar
+import com.caltrack.ai.ui.components.glassBorderColor
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -142,47 +149,55 @@ fun SettingsScreen(
         activeSection = SettingsSection.MENU
     }
 
+    val hazeState = remember { HazeState() }
+
+    AmbientGlassBackdrop {
     Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = Color.Transparent,
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         topBar = {
-            TopAppBar(
-                title = {
-                    AnimatedContent(
-                        targetState = activeSection.title,
-                        transitionSpec = { fadeIn(tween(200)) togetherWith fadeOut(tween(140)) },
-                        label = "settingsTitle"
-                    ) { title ->
-                        Text(title, style = MaterialTheme.typography.titleLarge)
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background
-                ),
-                navigationIcon = {
-                    IconButton(
-                        onClick = {
-                            if (activeSection == SettingsSection.MENU) {
-                                onBack()
-                            } else {
-                                activeSection = SettingsSection.MENU
-                            }
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .frostedBar(hazeState = hazeState, progressiveTopToBottom = true)
+            ) {
+                TopAppBar(
+                    title = {
+                        AnimatedContent(
+                            targetState = activeSection.title,
+                            transitionSpec = { fadeIn(tween(200)) togetherWith fadeOut(tween(140)) },
+                            label = "settingsTitle"
+                        ) { title ->
+                            Text(title, style = MaterialTheme.typography.titleLarge)
                         }
-                    ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "Back"
-                        )
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = Color.Transparent
+                    ),
+                    navigationIcon = {
+                        IconButton(
+                            onClick = {
+                                if (activeSection == SettingsSection.MENU) {
+                                    onBack()
+                                } else {
+                                    activeSection = SettingsSection.MENU
+                                }
+                            }
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                                contentDescription = "Back"
+                            )
+                        }
                     }
-                }
-            )
+                )
+                HorizontalDivider(thickness = 0.75.dp, color = glassBorderColor())
+            }
         }
     ) { innerPadding ->
         AnimatedContent(
             targetState = activeSection,
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
+            modifier = Modifier.fillMaxSize(),
             transitionSpec = {
                 fadeIn(tween(200)) togetherWith fadeOut(tween(150))
             },
@@ -191,10 +206,16 @@ fun SettingsScreen(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
+                    .hazeSource(state = hazeState)
                     .verticalScroll(rememberScrollState())
                     .navigationBarsPadding()
                     .imePadding()
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                    .padding(
+                        start = 16.dp,
+                        end = 16.dp,
+                        top = innerPadding.calculateTopPadding() + 12.dp,
+                        bottom = innerPadding.calculateBottomPadding() + 16.dp
+                    ),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 when (section) {
@@ -234,6 +255,7 @@ fun SettingsScreen(
                 }
             }
         }
+    }
     }
 }
 
@@ -295,12 +317,9 @@ private fun SettingsMenuCard(
     subtitle: String,
     onClick: () -> Unit
 ) {
-    Card(
+    GlassCard(
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        shape = RoundedCornerShape(24.dp)
     ) {
         Row(
             modifier = Modifier
@@ -374,11 +393,8 @@ private fun ProfileSectionContent(
     }
 
     // Account Card
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    GlassCard(
+        shape = RoundedCornerShape(24.dp)
     ) {
         Column(
             modifier = Modifier.padding(18.dp),
@@ -415,11 +431,8 @@ private fun ProfileSectionContent(
     }
 
     // Body Stats & Daily Calorie Goal
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    GlassCard(
+        shape = RoundedCornerShape(24.dp)
     ) {
         Column(
             modifier = Modifier.padding(18.dp),
@@ -545,11 +558,8 @@ private fun GeminiAiSectionContent(
     }
 
     // Gemini Model (Dropdown + Manual Entry)
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    GlassCard(
+        shape = RoundedCornerShape(24.dp)
     ) {
         Column(
             modifier = Modifier.padding(18.dp),
@@ -659,11 +669,8 @@ private fun GeminiAiSectionContent(
     }
 
     // Gemini API Key
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    GlassCard(
+        shape = RoundedCornerShape(24.dp)
     ) {
         Column(
             modifier = Modifier.padding(18.dp),
@@ -754,11 +761,8 @@ private fun GeminiAiSectionContent(
             "Encrypted copy synced $formatted. Enter your passphrase to restore on any device."
         } ?: "Optionally encrypt your API key with a sync passphrase so you can restore it on another device. Only ciphertext is stored in Firestore."
 
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(22.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        GlassCard(
+            shape = RoundedCornerShape(24.dp)
         ) {
             Column(
                 modifier = Modifier.padding(18.dp),
@@ -980,11 +984,8 @@ private fun CloudSyncSectionContent(
     }
 
     // Cloud Sync (Firestore)
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    GlassCard(
+        shape = RoundedCornerShape(24.dp)
     ) {
         Column(
             modifier = Modifier.padding(18.dp),
@@ -1065,11 +1066,8 @@ private fun CloudSyncSectionContent(
     }
 
     // Data Backup & Export
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    GlassCard(
+        shape = RoundedCornerShape(24.dp)
     ) {
         Column(
             modifier = Modifier.padding(18.dp),
@@ -1133,11 +1131,8 @@ private fun CloudSyncSectionContent(
 
 @Composable
 private fun PrivacySectionContent() {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    GlassCard(
+        shape = RoundedCornerShape(24.dp)
     ) {
         Column(
             modifier = Modifier.padding(18.dp),

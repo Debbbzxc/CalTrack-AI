@@ -29,6 +29,7 @@ import com.caltrack.ai.data.CalTrackDatabase
 import com.caltrack.ai.data.FirestoreSyncManager
 import com.caltrack.ai.data.UserPrefs
 import com.caltrack.ai.ui.CalTrackViewModel
+import com.caltrack.ai.ui.components.AmbientGlassBackdrop
 import com.caltrack.ai.ui.screens.AuthScreen
 import com.caltrack.ai.ui.screens.DashboardScreen
 import com.caltrack.ai.ui.screens.HistoryScreen
@@ -84,13 +85,11 @@ private fun CalTrackApp(vm: CalTrackViewModel) {
             label = "rootStageTransition"
         ) { stage ->
             when (stage) {
-                RootStage.LOADING -> Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(MaterialTheme.colorScheme.background),
-                    contentAlignment = Alignment.Center
-                ) {
-                    CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+                RootStage.LOADING -> AmbientGlassBackdrop {
+                    CircularProgressIndicator(
+                        modifier = Modifier.align(Alignment.Center),
+                        color = MaterialTheme.colorScheme.primary
+                    )
                 }
 
                 RootStage.AUTH -> AuthScreen(

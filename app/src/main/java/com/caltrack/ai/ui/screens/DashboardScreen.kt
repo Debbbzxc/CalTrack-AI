@@ -1,11 +1,15 @@
 package com.caltrack.ai.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -42,11 +46,11 @@ import androidx.compose.material.icons.rounded.Restaurant
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -58,7 +62,6 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -69,6 +72,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
@@ -80,8 +84,15 @@ import androidx.compose.ui.unit.dp
 import com.caltrack.ai.data.CalorieEntry
 import com.caltrack.ai.domain.ParsedFoodItem
 import com.caltrack.ai.ui.CalTrackUiState
+import com.caltrack.ai.ui.components.AmbientGlassBackdrop
 import com.caltrack.ai.ui.components.CalorieRingCard
+import com.caltrack.ai.ui.components.GlassCard
 import com.caltrack.ai.ui.components.InlineConfirmCard
+import com.caltrack.ai.ui.components.frostedBar
+import com.caltrack.ai.ui.components.frostedPill
+import com.caltrack.ai.ui.components.glassBorderColor
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import java.time.LocalDate
@@ -111,6 +122,7 @@ fun DashboardScreen(
     val focusManager = LocalFocusManager.current
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    val hazeState = remember { HazeState() }
 
     val today = LocalDate.now()
     val isToday = state.selectedDate == today
@@ -126,321 +138,144 @@ fun DashboardScreen(
         if (state.selectedDate == today) {
             state.selectedDate.format(DateTimeFormatter.ofPattern("EEE, MMM d"))
         } else {
-            "Tap to return to Today"
+            "Tap for Today"
         }
     }
 
-    Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
-        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
-        topBar = {
-            Surface(
-                color = MaterialTheme.colorScheme.background,
-                tonalElevation = 0.dp
+    AmbientGlassBackdrop {
+        Scaffold(
+            containerColor = Color.Transparent,
+            snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+            topBar = {
+                TelegramFrostedTopBar(
+                    hazeState = hazeState,
+                    dateLabel = dateLabel,
+                    dateSubLabel = dateSubLabel,
+                    isToday = isToday,
+                    canGoNext = state.selectedDate < today,
+                    onOpenHistory = onOpenHistory,
+                    onShiftDate = onShiftDate,
+                    onJumpToToday = onJumpToToday,
+                    onOpenSettings = onOpenSettings
+                )
+            },
+            bottomBar = {
+                TelegramAiBottomDock(
+                    hazeState = hazeState,
+                    promptText = promptText,
+                    onPromptChange = { promptText = it },
+                    isAiLoading = state.isAiLoading,
+                    geminiModel = state.profile.geminiModel,
+                    aiError = state.aiError,
+                    pendingItems = state.pendingItems,
+                    onSubmitPrompt = {
+                        focusManager.clearFocus()
+                        onSubmitPrompt(promptText)
+                    },
+                    onUpdatePending = onUpdatePending,
+                    onRemovePending = onRemovePending,
+                    onConfirmPending = {
+                        onConfirmPending()
+                        promptText = ""
+                    },
+                    onDismissPending = onDismissPending,
+                    onClearError = onClearError
+                )
+            }
+        ) { innerPadding ->
+            // Pass innerPadding as contentPadding so items scroll behind the frosted top & bottom bars.
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .hazeSource(state = hazeState),
+                contentPadding = PaddingValues(
+                    start = 16.dp,
+                    end = 16.dp,
+                    top = innerPadding.calculateTopPadding() + 12.dp,
+                    bottom = innerPadding.calculateBottomPadding() + 14.dp
+                ),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .statusBarsPadding()
-                        .padding(horizontal = 8.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    IconButton(onClick = onOpenHistory) {
-                        Icon(
-                            imageVector = Icons.Rounded.BarChart,
-                            contentDescription = "7-day history",
-                            tint = MaterialTheme.colorScheme.primary
-                        )
-                    }
+                item(key = "ring") {
+                    CalorieRingCard(
+                        consumed = state.totalCaloriesToday,
+                        goal = state.profile.dailyGoal
+                    )
+                }
 
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        IconButton(onClick = { onShiftDate(-1) }) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
-                                contentDescription = "Previous day"
-                            )
-                        }
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(14.dp))
-                                .clickable(enabled = !isToday, onClick = onJumpToToday)
-                                .padding(horizontal = 12.dp, vertical = 4.dp)
+                item(key = "header") {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 6.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Text(
-                                text = dateLabel,
+                                text = "Food Log",
                                 style = MaterialTheme.typography.titleMedium,
                                 color = MaterialTheme.colorScheme.onBackground
                             )
-                            Text(
-                                text = dateSubLabel,
-                                style = MaterialTheme.typography.labelMedium,
-                                color = if (isToday) {
-                                    MaterialTheme.colorScheme.onSurfaceVariant
-                                } else {
-                                    MaterialTheme.colorScheme.primary
-                                }
-                            )
-                        }
-                        IconButton(
-                            onClick = { onShiftDate(1) },
-                            enabled = state.selectedDate < today
-                        ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-                                contentDescription = "Next day"
-                            )
-                        }
-                    }
-
-                    IconButton(onClick = onOpenSettings) {
-                        Icon(
-                            imageVector = Icons.Rounded.Settings,
-                            contentDescription = "Settings",
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-            }
-        },
-        bottomBar = {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.background)
-                    .navigationBarsPadding()
-                    .imePadding()
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                AnimatedVisibility(
-                    visible = state.aiError != null,
-                    enter = fadeIn() + expandVertically(),
-                    exit = fadeOut() + shrinkVertically()
-                ) {
-                    state.aiError?.let { errorMsg ->
-                        Card(
-                            shape = RoundedCornerShape(16.dp),
-                            colors = CardDefaults.cardColors(
-                                containerColor = MaterialTheme.colorScheme.errorContainer
-                            )
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(start = 14.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = errorMsg,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onErrorContainer,
-                                    modifier = Modifier.weight(1f)
-                                )
-                                IconButton(onClick = onClearError) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.Close,
-                                        contentDescription = "Dismiss error",
-                                        tint = MaterialTheme.colorScheme.onErrorContainer,
-                                        modifier = Modifier.size(18.dp)
+                            if (state.entries.isNotEmpty()) {
+                                Box(
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(999.dp))
+                                        .background(MaterialTheme.colorScheme.primaryContainer)
+                                        .padding(horizontal = 9.dp, vertical = 2.dp)
+                                ) {
+                                    Text(
+                                        text = "${state.entries.size}",
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.onPrimaryContainer
                                     )
                                 }
                             }
                         }
+                        FilledTonalButton(
+                            onClick = { showManualDialog = true },
+                            shape = RoundedCornerShape(999.dp),
+                            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Add,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text("Manual")
+                        }
                     }
                 }
 
-                AnimatedVisibility(
-                    visible = state.pendingItems.isNotEmpty(),
-                    enter = fadeIn() + expandVertically(),
-                    exit = fadeOut() + shrinkVertically()
-                ) {
-                    InlineConfirmCard(
-                        items = state.pendingItems,
-                        onUpdateItem = onUpdatePending,
-                        onRemoveItem = onRemovePending,
-                        onConfirm = {
-                            onConfirmPending()
-                            promptText = ""
-                        },
-                        onCancel = onDismissPending
-                    )
-                }
-
-                // Bottom AI Quick-Log Bar
-                Surface(
-                    shape = RoundedCornerShape(28.dp),
-                    color = MaterialTheme.colorScheme.surface,
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                    shadowElevation = 3.dp
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(start = 4.dp, end = 6.dp, top = 4.dp, bottom = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        OutlinedTextField(
-                            value = promptText,
-                            onValueChange = { promptText = it },
-                            enabled = !state.isAiLoading,
-                            placeholder = {
-                                Text(
-                                    text = if (state.isAiLoading) {
-                                        "Estimating calories..."
-                                    } else {
-                                        "Log 300g cooked white rice..."
-                                    },
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            },
-                            leadingIcon = {
-                                Icon(
-                                    imageVector = Icons.Rounded.AutoAwesome,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary
-                                )
-                            },
-                            singleLine = true,
-                            colors = OutlinedTextFieldDefaults.colors(
-                                focusedBorderColor = Color.Transparent,
-                                unfocusedBorderColor = Color.Transparent,
-                                disabledBorderColor = Color.Transparent
-                            ),
-                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
-                            keyboardActions = KeyboardActions(
-                                onSend = {
-                                    if (promptText.isNotBlank() && !state.isAiLoading) {
-                                        focusManager.clearFocus()
-                                        onSubmitPrompt(promptText)
+                if (state.entries.isEmpty()) {
+                    item(key = "empty") {
+                        EmptyDayCard()
+                    }
+                } else {
+                    items(state.entries, key = { it.id }) { entry ->
+                        FoodEntryRow(
+                            entry = entry,
+                            onClick = { editingEntry = entry },
+                            onDelete = {
+                                onDeleteEntry(entry)
+                                scope.launch {
+                                    snackbarHostState.currentSnackbarData?.dismiss()
+                                    val result = snackbarHostState.showSnackbar(
+                                        message = "Deleted ${entry.name}",
+                                        actionLabel = "Undo",
+                                        duration = SnackbarDuration.Short
+                                    )
+                                    if (result == SnackbarResult.ActionPerformed) {
+                                        onAddManual(entry.name, entry.portion, entry.calories)
                                     }
                                 }
-                            ),
-                            modifier = Modifier.weight(1f)
-                        )
-
-                        FilledIconButton(
-                            onClick = {
-                                focusManager.clearFocus()
-                                onSubmitPrompt(promptText)
-                            },
-                            enabled = promptText.isNotBlank() && !state.isAiLoading,
-                            shape = CircleShape,
-                            colors = IconButtonDefaults.filledIconButtonColors(
-                                containerColor = MaterialTheme.colorScheme.primary,
-                                contentColor = MaterialTheme.colorScheme.onPrimary,
-                                disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                                disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant
-                            ),
-                            modifier = Modifier.size(48.dp)
-                        ) {
-                            if (state.isAiLoading) {
-                                CircularProgressIndicator(
-                                    modifier = Modifier.size(20.dp),
-                                    strokeWidth = 2.5.dp,
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-                            } else {
-                                Icon(
-                                    imageVector = Icons.AutoMirrored.Rounded.Send,
-                                    contentDescription = "Estimate calories with Gemini",
-                                    modifier = Modifier.size(20.dp)
-                                )
                             }
-                        }
-                    }
-                }
-            }
-        }
-    ) { innerPadding ->
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            item(key = "ring") {
-                CalorieRingCard(
-                    consumed = state.totalCaloriesToday,
-                    goal = state.profile.dailyGoal
-                )
-            }
-
-            item(key = "header") {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 6.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Text(
-                            text = "Food Log",
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.onBackground
                         )
-                        if (state.entries.isNotEmpty()) {
-                            Box(
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(999.dp))
-                                    .background(MaterialTheme.colorScheme.surfaceVariant)
-                                    .padding(horizontal = 8.dp, vertical = 2.dp)
-                            ) {
-                                Text(
-                                    text = "${state.entries.size}",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                        }
                     }
-                    FilledTonalButton(
-                        onClick = { showManualDialog = true },
-                        shape = RoundedCornerShape(14.dp),
-                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Add,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text("Manual")
-                    }
-                }
-            }
-
-            if (state.entries.isEmpty()) {
-                item(key = "empty") {
-                    EmptyDayCard()
-                }
-            } else {
-                items(state.entries, key = { it.id }) { entry ->
-                    FoodEntryRow(
-                        entry = entry,
-                        onClick = { editingEntry = entry },
-                        onDelete = {
-                            onDeleteEntry(entry)
-                            scope.launch {
-                                snackbarHostState.currentSnackbarData?.dismiss()
-                                val result = snackbarHostState.showSnackbar(
-                                    message = "Deleted ${entry.name}",
-                                    actionLabel = "Undo",
-                                    duration = SnackbarDuration.Short
-                                )
-                                if (result == SnackbarResult.ActionPerformed) {
-                                    onAddManual(entry.name, entry.portion, entry.calories)
-                                }
-                            }
-                        }
-                    )
                 }
             }
         }
@@ -478,6 +313,354 @@ fun DashboardScreen(
 }
 
 @Composable
+private fun TelegramFrostedTopBar(
+    hazeState: HazeState,
+    dateLabel: String,
+    dateSubLabel: String,
+    isToday: Boolean,
+    canGoNext: Boolean,
+    onOpenHistory: () -> Unit,
+    onShiftDate: (Long) -> Unit,
+    onJumpToToday: () -> Unit,
+    onOpenSettings: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .frostedBar(hazeState = hazeState, progressiveTopToBottom = true)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .statusBarsPadding()
+                .padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            FilledTonalIconButton(
+                onClick = onOpenHistory,
+                colors = IconButtonDefaults.filledTonalIconButtonColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.75f),
+                    contentColor = MaterialTheme.colorScheme.primary
+                )
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.BarChart,
+                    contentDescription = "7-day history"
+                )
+            }
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.65f))
+                    .padding(horizontal = 4.dp, vertical = 2.dp)
+            ) {
+                IconButton(
+                    onClick = { onShiftDate(-1) },
+                    modifier = Modifier.size(36.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
+                        contentDescription = "Previous day"
+                    )
+                }
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(14.dp))
+                        .clickable(enabled = !isToday, onClick = onJumpToToday)
+                        .padding(horizontal = 10.dp, vertical = 2.dp)
+                ) {
+                    Text(
+                        text = dateLabel,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Text(
+                        text = dateSubLabel,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = if (isToday) {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        } else {
+                            MaterialTheme.colorScheme.primary
+                        }
+                    )
+                }
+                IconButton(
+                    onClick = { onShiftDate(1) },
+                    enabled = canGoNext,
+                    modifier = Modifier.size(36.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                        contentDescription = "Next day"
+                    )
+                }
+            }
+
+            FilledTonalIconButton(
+                onClick = onOpenSettings,
+                colors = IconButtonDefaults.filledTonalIconButtonColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.75f),
+                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Settings,
+                    contentDescription = "Settings"
+                )
+            }
+        }
+        HorizontalDivider(
+            thickness = 0.75.dp,
+            color = glassBorderColor()
+        )
+    }
+}
+
+@Composable
+private fun TelegramAiBottomDock(
+    hazeState: HazeState,
+    promptText: String,
+    onPromptChange: (String) -> Unit,
+    isAiLoading: Boolean,
+    geminiModel: String,
+    aiError: String?,
+    pendingItems: List<ParsedFoodItem>,
+    onSubmitPrompt: () -> Unit,
+    onUpdatePending: (ParsedFoodItem) -> Unit,
+    onRemovePending: (Long) -> Unit,
+    onConfirmPending: () -> Unit,
+    onDismissPending: () -> Unit,
+    onClearError: () -> Unit
+) {
+    val pulseAlpha = if (isAiLoading) {
+        val transition = rememberInfiniteTransition(label = "aiSparklePulse")
+        val animated by transition.animateFloat(
+            initialValue = 0.45f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 700),
+                repeatMode = RepeatMode.Reverse
+            ),
+            label = "aiSparkleAlpha"
+        )
+        animated
+    } else {
+        1f
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .frostedBar(
+                hazeState = hazeState,
+                containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                progressiveTopToBottom = false
+            )
+    ) {
+        HorizontalDivider(
+            thickness = 0.75.dp,
+            color = glassBorderColor(emphasized = isAiLoading || pendingItems.isNotEmpty())
+        )
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .imePadding()
+                .padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            AnimatedVisibility(
+                visible = aiError != null,
+                enter = fadeIn() + expandVertically(),
+                exit = fadeOut() + shrinkVertically()
+            ) {
+                aiError?.let { errorMsg ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(18.dp))
+                            .background(MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.92f))
+                            .padding(start = 14.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = errorMsg,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onErrorContainer,
+                            modifier = Modifier.weight(1f)
+                        )
+                        IconButton(onClick = onClearError) {
+                            Icon(
+                                imageVector = Icons.Rounded.Close,
+                                contentDescription = "Dismiss error",
+                                tint = MaterialTheme.colorScheme.onErrorContainer,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+                    }
+                }
+            }
+
+            AnimatedVisibility(
+                visible = pendingItems.isNotEmpty(),
+                enter = fadeIn() + expandVertically(),
+                exit = fadeOut() + shrinkVertically()
+            ) {
+                InlineConfirmCard(
+                    items = pendingItems,
+                    onUpdateItem = onUpdatePending,
+                    onRemoveItem = onRemovePending,
+                    onConfirm = onConfirmPending,
+                    onCancel = onDismissPending,
+                    hazeState = hazeState
+                )
+            }
+
+            // Material 3 AI Context Strip
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.AutoAwesome,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier
+                            .size(14.dp)
+                            .alpha(pulseAlpha)
+                    )
+                    Text(
+                        text = if (isAiLoading) "Estimating meal..." else "Gemini Quick-Log",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(999.dp))
+                        .background(MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.85f))
+                        .padding(horizontal = 8.dp, vertical = 2.dp)
+                ) {
+                    Text(
+                        text = geminiModel,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+
+            // Telegram-style Frosted M3 Composer Pill
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .frostedPill(
+                        hazeState = hazeState,
+                        shape = RoundedCornerShape(28.dp),
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                        emphasizedBorder = promptText.isNotBlank() || isAiLoading
+                    )
+                    .padding(start = 6.dp, end = 6.dp, top = 3.dp, bottom = 3.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    modifier = Modifier
+                        .padding(start = 4.dp)
+                        .size(36.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.9f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.AutoAwesome,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                        modifier = Modifier
+                            .size(18.dp)
+                            .alpha(pulseAlpha)
+                    )
+                }
+
+                OutlinedTextField(
+                    value = promptText,
+                    onValueChange = onPromptChange,
+                    enabled = !isAiLoading,
+                    placeholder = {
+                        Text(
+                            text = if (isAiLoading) {
+                                "Estimating calories..."
+                            } else {
+                                "Log 300g cooked white rice..."
+                            },
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    },
+                    singleLine = true,
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = Color.Transparent,
+                        unfocusedBorderColor = Color.Transparent,
+                        disabledBorderColor = Color.Transparent,
+                        focusedContainerColor = Color.Transparent,
+                        unfocusedContainerColor = Color.Transparent,
+                        disabledContainerColor = Color.Transparent
+                    ),
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
+                    keyboardActions = KeyboardActions(
+                        onSend = {
+                            if (promptText.isNotBlank() && !isAiLoading) {
+                                onSubmitPrompt()
+                            }
+                        }
+                    ),
+                    modifier = Modifier.weight(1f)
+                )
+
+                FilledIconButton(
+                    onClick = onSubmitPrompt,
+                    enabled = promptText.isNotBlank() && !isAiLoading,
+                    shape = CircleShape,
+                    colors = IconButtonDefaults.filledIconButtonColors(
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        contentColor = MaterialTheme.colorScheme.onPrimary,
+                        disabledContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                        disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant
+                    ),
+                    modifier = Modifier.size(44.dp)
+                ) {
+                    if (isAiLoading) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(20.dp),
+                            strokeWidth = 2.5.dp,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    } else {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.Send,
+                            contentDescription = "Estimate calories with Gemini",
+                            modifier = Modifier.size(19.dp)
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun FoodEntryRow(
     entry: CalorieEntry,
     onClick: () -> Unit,
@@ -485,13 +668,9 @@ private fun FoodEntryRow(
 ) {
     val numberFmt = NumberFormat.getIntegerInstance(Locale.getDefault())
 
-    Card(
+    GlassCard(
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+        shape = RoundedCornerShape(22.dp)
     ) {
         Row(
             modifier = Modifier
@@ -501,9 +680,9 @@ private fun FoodEntryRow(
         ) {
             Box(
                 modifier = Modifier
-                    .size(40.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f)),
+                    .size(42.dp)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.85f)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
@@ -534,11 +713,18 @@ private fun FoodEntryRow(
                 }
             }
             Spacer(modifier = Modifier.width(8.dp))
-            Text(
-                text = "${numberFmt.format(entry.calories)} kcal",
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.primary
-            )
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.85f))
+                    .padding(horizontal = 10.dp, vertical = 5.dp)
+            ) {
+                Text(
+                    text = "${numberFmt.format(entry.calories)} kcal",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
             IconButton(onClick = onDelete) {
                 Icon(
                     imageVector = Icons.Rounded.DeleteOutline,
@@ -552,25 +738,18 @@ private fun FoodEntryRow(
 
 @Composable
 private fun EmptyDayCard() {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface
-        ),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-    ) {
+    GlassCard(shape = RoundedCornerShape(24.dp)) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(18.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            horizontalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             Box(
                 modifier = Modifier
-                    .size(38.dp)
-                    .clip(RoundedCornerShape(12.dp))
+                    .size(42.dp)
+                    .clip(RoundedCornerShape(14.dp))
                     .background(MaterialTheme.colorScheme.primaryContainer),
                 contentAlignment = Alignment.Center
             ) {
@@ -588,7 +767,7 @@ private fun EmptyDayCard() {
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "Type a meal below or tap Manual to log.",
+                    text = "Type a meal in the Gemini bar below or tap Manual.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -616,6 +795,8 @@ private fun FoodEntryDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        shape = RoundedCornerShape(28.dp),
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         title = { Text(title) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -624,6 +805,7 @@ private fun FoodEntryDialog(
                     onValueChange = { name = it },
                     label = { Text("Food name") },
                     singleLine = true,
+                    shape = RoundedCornerShape(14.dp),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -632,6 +814,7 @@ private fun FoodEntryDialog(
                     onValueChange = { caloriesText = it.filter(Char::isDigit).take(5) },
                     label = { Text("Calories (kcal)") },
                     singleLine = true,
+                    shape = RoundedCornerShape(14.dp),
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Number,
                         imeAction = ImeAction.Next
@@ -644,6 +827,7 @@ private fun FoodEntryDialog(
                     label = { Text("Portion (optional)") },
                     placeholder = { Text("e.g. 300g, 1 bowl") },
                     singleLine = true,
+                    shape = RoundedCornerShape(14.dp),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -652,6 +836,7 @@ private fun FoodEntryDialog(
         confirmButton = {
             Button(
                 enabled = canSave,
+                shape = RoundedCornerShape(14.dp),
                 onClick = {
                     if (canSave && calories != null) {
                         onSave(name.trim(), portion.trim(), calories)

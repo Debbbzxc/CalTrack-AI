@@ -5,7 +5,6 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -18,8 +17,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -39,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import java.text.NumberFormat
 import java.util.Locale
 import kotlin.math.abs
+import kotlin.math.roundToInt
 
 @Composable
 fun CalorieRingCard(
@@ -48,6 +47,7 @@ fun CalorieRingCard(
 ) {
     val safeGoal = goal.coerceAtLeast(1)
     val rawProgress = consumed.toFloat() / safeGoal.toFloat()
+    val pct = (rawProgress * 100f).roundToInt()
 
     val animatedProgress by animateFloatAsState(
         targetValue = rawProgress.coerceIn(0f, 1f),
@@ -73,15 +73,17 @@ fun CalorieRingCard(
         animationSpec = tween(durationMillis = 450, easing = FastOutSlowInEasing),
         label = "remainingKcal"
     )
-    val trackColor = MaterialTheme.colorScheme.surfaceVariant
+    val trackColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.85f)
+    val ringAccentEnd = when {
+        rawProgress > 1.0f -> MaterialTheme.colorScheme.error.copy(alpha = 0.72f)
+        rawProgress >= 0.85f -> MaterialTheme.colorScheme.secondary.copy(alpha = 0.78f)
+        else -> MaterialTheme.colorScheme.tertiary
+    }
     val numberFmt = NumberFormat.getIntegerInstance(Locale.getDefault())
 
-    Card(
-        modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(28.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+    GlassCard(
+        modifier = modifier,
+        shape = RoundedCornerShape(30.dp)
     ) {
         Column(
             modifier = Modifier
@@ -92,7 +94,7 @@ fun CalorieRingCard(
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
-                    .size(212.dp)
+                    .size(218.dp)
                     .semantics(mergeDescendants = true) {
                         contentDescription = if (isOver) {
                             "${abs(remaining)} calories over your $goal calorie goal. $consumed calories eaten."
@@ -101,7 +103,7 @@ fun CalorieRingCard(
                         }
                     }
             ) {
-                Canvas(modifier = Modifier.size(198.dp)) {
+                Canvas(modifier = Modifier.size(204.dp)) {
                     val strokeWidth = 20.dp.toPx()
                     val inset = strokeWidth / 2f
                     val arcSize = Size(size.width - strokeWidth, size.height - strokeWidth)
@@ -119,7 +121,11 @@ fun CalorieRingCard(
 
                     if (animatedProgress > 0f) {
                         drawArc(
-                            color = ringColor,
+                            brush = Brush.linearGradient(
+                                colors = listOf(ringColor, ringAccentEnd),
+                                start = Offset(0f, 0f),
+                                end = Offset(size.width, size.height)
+                            ),
                             startAngle = -90f,
                             sweepAngle = 360f * animatedProgress,
                             useCenter = false,
@@ -131,6 +137,30 @@ fun CalorieRingCard(
                 }
 
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(999.dp))
+                            .background(
+                                if (isOver) {
+                                    MaterialTheme.colorScheme.errorContainer
+                                } else {
+                                    MaterialTheme.colorScheme.primaryContainer
+                                }
+                            )
+                            .padding(horizontal = 10.dp, vertical = 3.dp)
+                    ) {
+                        Text(
+                            text = "$pct% of goal",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = if (isOver) {
+                                MaterialTheme.colorScheme.onErrorContainer
+                            } else {
+                                MaterialTheme.colorScheme.onPrimaryContainer
+                            }
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(6.dp))
                     Text(
                         text = numberFmt.format(animatedRemaining),
                         style = MaterialTheme.typography.displaySmall,
@@ -148,7 +178,7 @@ fun CalorieRingCard(
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 StatPill(
                     label = "Eaten",
@@ -176,9 +206,9 @@ private fun StatPill(
 ) {
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f))
-            .padding(horizontal = 14.dp, vertical = 11.dp),
+            .clip(RoundedCornerShape(18.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.78f))
+            .padding(horizontal = 14.dp, vertical = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
