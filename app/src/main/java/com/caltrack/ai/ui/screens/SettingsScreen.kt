@@ -13,6 +13,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -30,33 +31,32 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.rounded.Logout
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.CloudDone
+import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExposedDropdownMenuBox
-import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.MenuAnchorType
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -72,11 +72,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.caltrack.ai.data.DEFAULT_GEMINI_MODEL
@@ -101,19 +103,16 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlin.math.roundToInt
 
-private val MODEL_PRESETS = listOf(
-    "gemini-3.5-flash-lite" to "Gemini 3.5 Flash-Lite",
-    "gemini-2.5-flash-lite" to "Gemini 2.5 Flash-Lite",
-    "gemini-2.5-flash" to "Gemini 2.5 Flash",
-    "gemini-2.5-pro" to "Gemini 2.5 Pro"
-)
+private const val GEMINI_API_KEYS_URL = "https://aistudio.google.com/app/api-keys"
+private const val GITHUB_REPO_URL = "https://github.com/Debbbzxc/CalTrack-AI"
+private const val GITHUB_PROFILE_URL = "https://github.com/Debbbzxc"
 
 private enum class SettingsSection(val title: String) {
     MENU("Settings"),
     PROFILE("Profile"),
     GEMINI_AI("Gemini AI"),
     CLOUD_SYNC("Cloud Sync"),
-    PRIVACY("Privacy & Sources")
+    ABOUT("About")
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -193,6 +192,43 @@ fun SettingsScreen(
                 )
                 HorizontalDivider(thickness = 0.75.dp, color = glassBorderColor())
             }
+        },
+        bottomBar = {
+            if (activeSection == SettingsSection.MENU) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .navigationBarsPadding()
+                ) {
+                    HorizontalDivider(thickness = 0.75.dp, color = glassBorderColor())
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 14.dp)
+                    ) {
+                        OutlinedButton(
+                            onClick = onSignOutCloud,
+                            enabled = !state.cloudSync.isSyncing,
+                            colors = ButtonDefaults.outlinedButtonColors(
+                                contentColor = MaterialTheme.colorScheme.error
+                            ),
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.45f)),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(50.dp),
+                            shape = RoundedCornerShape(16.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.Logout,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text("Sign Out", maxLines = 1)
+                        }
+                    }
+                }
+            }
         }
     ) { innerPadding ->
         AnimatedContent(
@@ -228,7 +264,6 @@ fun SettingsScreen(
                         state = state,
                         onUpdateGoal = onUpdateGoal,
                         onRecalculateTdee = onRecalculateTdee,
-                        onSignOutCloud = onSignOutCloud,
                         onFeedback = ::showFeedback
                     )
 
@@ -251,7 +286,9 @@ fun SettingsScreen(
                         onFeedback = ::showFeedback
                     )
 
-                    SettingsSection.PRIVACY -> PrivacySectionContent()
+                    SettingsSection.ABOUT -> AboutSectionContent(
+                        onFeedback = ::showFeedback
+                    )
                 }
             }
         }
@@ -269,7 +306,8 @@ private fun SettingsMenuList(
     val goalSummary = "${numberFmt.format(state.profile.dailyGoal)} kcal/day"
 
     val hasKey = state.effectiveApiKey.isNotBlank()
-    val geminiSubtitle = "${state.profile.geminiModel} • ${if (hasKey) "Key active" else "Key not set"}"
+    val modelLabel = GeminiCalorieClient.formatModelDisplayName(state.profile.geminiModel)
+    val geminiSubtitle = "$modelLabel • ${if (hasKey) "Key active" else "Key not set"}"
 
     val sync = state.cloudSync
     val syncSubtitle = when {
@@ -303,10 +341,10 @@ private fun SettingsMenuList(
         onClick = { onSelectSection(SettingsSection.CLOUD_SYNC) }
     )
     SettingsMenuCard(
-        icon = Icons.Rounded.Lock,
-        title = "Privacy & Sources",
-        subtitle = "Local encryption, network & TDEE formula",
-        onClick = { onSelectSection(SettingsSection.PRIVACY) }
+        icon = Icons.Rounded.Info,
+        title = "About",
+        subtitle = "Privacy, sources & GitHub",
+        onClick = { onSelectSection(SettingsSection.ABOUT) }
     )
 }
 
@@ -371,7 +409,6 @@ private fun ProfileSectionContent(
     state: CalTrackUiState,
     onUpdateGoal: (Int) -> Unit,
     onRecalculateTdee: () -> Unit,
-    onSignOutCloud: () -> Unit,
     onFeedback: (String) -> Unit
 ) {
     var goalText by remember(state.profile.dailyGoal) {
@@ -417,16 +454,6 @@ private fun ProfileSectionContent(
                 fontWeight = FontWeight.Medium,
                 color = MaterialTheme.colorScheme.onSurface
             )
-            OutlinedButton(
-                onClick = onSignOutCloud,
-                enabled = !state.cloudSync.isSyncing,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(48.dp),
-                shape = RoundedCornerShape(14.dp)
-            ) {
-                Text("Sign Out")
-            }
         }
     }
 
@@ -534,6 +561,7 @@ private fun GeminiAiSectionContent(
     onFeedback: (String) -> Unit
 ) {
     val scope = rememberCoroutineScope()
+    val uriHandler = LocalUriHandler.current
     var apiKeyText by remember(state.profile.customApiKey) {
         mutableStateOf(state.profile.customApiKey)
     }
@@ -548,7 +576,6 @@ private fun GeminiAiSectionContent(
         mutableStateOf(state.profile.geminiModel)
     }
     var modelError by remember { mutableStateOf<String?>(null) }
-    var modelDropdownExpanded by remember { mutableStateOf(false) }
 
     val hasKey = state.effectiveApiKey.isNotBlank()
     val keyStatus = when {
@@ -557,7 +584,7 @@ private fun GeminiAiSectionContent(
         else -> "Add a Gemini API key to enable AI logging"
     }
 
-    // Gemini Model (Dropdown + Manual Entry)
+    // Gemini Model (Manual Entry)
     GlassCard(
         shape = RoundedCornerShape(24.dp)
     ) {
@@ -567,64 +594,24 @@ private fun GeminiAiSectionContent(
         ) {
             Text("Gemini Model", style = MaterialTheme.typography.titleMedium)
             Text(
-                text = "Select a model from the list or type any Gemini API model ID.",
+                text = "Defaults to $DEFAULT_GEMINI_MODEL. Enter any Gemini API model ID to override.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
-            ExposedDropdownMenuBox(
-                expanded = modelDropdownExpanded,
-                onExpandedChange = { modelDropdownExpanded = it }
-            ) {
-                OutlinedTextField(
-                    value = modelText,
-                    onValueChange = {
-                        modelText = it
-                        modelError = null
-                    },
-                    label = { Text("Model ID") },
-                    placeholder = { Text("e.g. gemini-3.5-flash-lite") },
-                    isError = modelError != null,
-                    supportingText = modelError?.let { err -> { Text(err) } },
-                    trailingIcon = {
-                        ExposedDropdownMenuDefaults.TrailingIcon(expanded = modelDropdownExpanded)
-                    },
-                    singleLine = true,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .menuAnchor(MenuAnchorType.PrimaryEditable, enabled = true)
-                )
-                ExposedDropdownMenu(
-                    expanded = modelDropdownExpanded,
-                    onDismissRequest = { modelDropdownExpanded = false }
-                ) {
-                    MODEL_PRESETS.forEach { (id, label) ->
-                        DropdownMenuItem(
-                            text = {
-                                Column {
-                                    Text(
-                                        text = label,
-                                        style = MaterialTheme.typography.bodyLarge,
-                                        fontWeight = FontWeight.Medium
-                                    )
-                                    Text(
-                                        text = id,
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-                            },
-                            onClick = {
-                                modelText = id
-                                modelError = null
-                                modelDropdownExpanded = false
-                                onUpdateGeminiModel(id)
-                                onFeedback("Model set to $id.")
-                            }
-                        )
-                    }
-                }
-            }
+            OutlinedTextField(
+                value = modelText,
+                onValueChange = {
+                    modelText = it
+                    modelError = null
+                },
+                label = { Text("Model ID") },
+                placeholder = { Text(DEFAULT_GEMINI_MODEL) },
+                isError = modelError != null,
+                supportingText = modelError?.let { err -> { Text(err) } },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -689,6 +676,21 @@ private fun GeminiAiSectionContent(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+            TextButton(
+                onClick = {
+                    runCatching { uriHandler.openUri(GEMINI_API_KEYS_URL) }
+                        .onFailure { onFeedback("Could not open browser.") }
+                },
+                contentPadding = PaddingValues(horizontal = 0.dp, vertical = 4.dp)
+            ) {
+                Text("Get a Gemini API key in Google AI Studio")
+                Spacer(modifier = Modifier.width(6.dp))
+                Icon(
+                    imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp)
+                )
+            }
             OutlinedTextField(
                 value = apiKeyText,
                 onValueChange = { apiKeyText = it },
@@ -840,12 +842,18 @@ private fun GeminiAiSectionContent(
                                 }
                             },
                             enabled = !syncKeyBusy && syncPassphrase.isNotEmpty(),
+                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
                             modifier = Modifier
                                 .weight(1f)
                                 .height(48.dp),
                             shape = RoundedCornerShape(14.dp)
                         ) {
-                            Text("Restore Key", maxLines = 1)
+                            Text(
+                                text = "Restore Key",
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                textAlign = TextAlign.Center
+                            )
                         }
                     }
                     Button(
@@ -865,6 +873,7 @@ private fun GeminiAiSectionContent(
                             }
                         },
                         enabled = !syncKeyBusy && apiKeyText.isNotBlank() && syncPassphrase.length >= 6,
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
                         modifier = Modifier
                             .weight(1f)
                             .height(48.dp),
@@ -877,7 +886,12 @@ private fun GeminiAiSectionContent(
                                 color = MaterialTheme.colorScheme.onPrimary
                             )
                         } else {
-                            Text(if (sync.hasSyncedApiKey) "Update Cloud Key" else "Encrypt & Sync", maxLines = 1)
+                            Text(
+                                text = if (sync.hasSyncedApiKey) "Update Cloud Key" else "Encrypt & Sync",
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                textAlign = TextAlign.Center
+                            )
                         }
                     }
                 }
@@ -1130,7 +1144,17 @@ private fun CloudSyncSectionContent(
 }
 
 @Composable
-private fun PrivacySectionContent() {
+private fun AboutSectionContent(
+    onFeedback: (String) -> Unit
+) {
+    val uriHandler = LocalUriHandler.current
+
+    fun openLink(url: String) {
+        runCatching { uriHandler.openUri(url) }
+            .onFailure { onFeedback("Could not open browser.") }
+    }
+
+    // Privacy & Security
     GlassCard(
         shape = RoundedCornerShape(24.dp)
     ) {
@@ -1148,20 +1172,113 @@ private fun PrivacySectionContent() {
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(18.dp)
                 )
-                Text("Privacy & Sources", style = MaterialTheme.typography.titleMedium)
+                Text("Privacy & Security", style = MaterialTheme.typography.titleMedium)
             }
-            PrivacyInfoRow(
+            AboutInfoRow(
                 title = "Local-first storage",
-                body = "Food logs, weight history, and preferences stay on this device. Your Gemini API key is encrypted with Android Keystore (AES-256-GCM), and optional cloud sync encrypts it client-side with your passphrase (PBKDF2 + AES-256-GCM)."
+                body = "Your food diary, weight history, and profile preferences are stored locally on your device using Android Room and DataStore so logging works fast and offline."
             )
-            PrivacyInfoRow(
-                title = "Network requests",
-                body = "Contacts generativelanguage.googleapis.com when you submit a food prompt, and Firebase Firestore to sync your account data. No ads or analytics SDKs."
+            AboutInfoRow(
+                title = "API key encryption",
+                body = "Your Gemini API key is encrypted at rest via Android Keystore (AES-256-GCM) and is never included in JSON/CSV exports. If you enable Encrypted Key Sync, it is encrypted client-side with your passphrase (PBKDF2-HMAC-SHA256 + AES-256-GCM) so only ciphertext is stored in Firestore."
             )
-            PrivacyInfoRow(
-                title = "Calorie target formula",
-                body = "Mifflin-St Jeor (1990) BMR equation with activity multipliers and a 1,200 kcal minimum safety floor."
+            AboutInfoRow(
+                title = "Network & cloud sync",
+                body = "CalTrack AI only contacts generativelanguage.googleapis.com when you submit a meal prompt, and Firebase Authentication/Firestore to sync your account data. There are no ads, trackers, or third-party analytics SDKs."
             )
+            AboutInfoRow(
+                title = "Data control",
+                body = "Export your full backup as JSON or food log as CSV anytime from Cloud Sync, or delete your synced cloud API key whenever you choose."
+            )
+        }
+    }
+
+    // Sources & Formulas
+    GlassCard(
+        shape = RoundedCornerShape(24.dp)
+    ) {
+        Column(
+            modifier = Modifier.padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Info,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(18.dp)
+                )
+                Text("Sources & Formulas", style = MaterialTheme.typography.titleMedium)
+            }
+            AboutInfoRow(
+                title = "BMR & TDEE calculation",
+                body = "Daily calorie targets use the Mifflin-St Jeor (1990) Basal Metabolic Rate equation scaled by standard activity multipliers (Sedentary 1.2x through Very Active 1.9x), adjusted for your weight goal with a 1,200 kcal/day minimum safety floor."
+            )
+            AboutInfoRow(
+                title = "AI calorie estimation",
+                body = "Natural-language meal prompts are parsed by Google Gemini using USDA FoodData Central-aligned reference portions. Estimates are approximations for personal tracking and are not medical or dietary advice."
+            )
+        }
+    }
+
+    // Developer & Open Source
+    GlassCard(
+        shape = RoundedCornerShape(24.dp)
+    ) {
+        Column(
+            modifier = Modifier.padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Code,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(18.dp)
+                )
+                Text("Open Source & Developer", style = MaterialTheme.typography.titleMedium)
+            }
+            Text(
+                text = "CalTrack AI is open source. View the code, report issues, or explore more projects on GitHub.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            OutlinedButton(
+                onClick = { openLink(GITHUB_REPO_URL) },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(48.dp),
+                shape = RoundedCornerShape(14.dp)
+            ) {
+                Text("GitHub Repository (Debbbzxc/CalTrack-AI)", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Spacer(modifier = Modifier.width(6.dp))
+                Icon(
+                    imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp)
+                )
+            }
+            OutlinedButton(
+                onClick = { openLink(GITHUB_PROFILE_URL) },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(48.dp),
+                shape = RoundedCornerShape(14.dp)
+            ) {
+                Text("GitHub Profile (@Debbbzxc)", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Spacer(modifier = Modifier.width(6.dp))
+                Icon(
+                    imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp)
+                )
+            }
         }
     }
 }
@@ -1205,7 +1322,7 @@ private fun StatusPill(active: Boolean, label: String) {
 }
 
 @Composable
-private fun PrivacyInfoRow(title: String, body: String) {
+private fun AboutInfoRow(title: String, body: String) {
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(
             text = title,

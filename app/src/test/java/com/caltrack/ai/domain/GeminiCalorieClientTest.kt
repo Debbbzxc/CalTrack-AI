@@ -69,4 +69,11 @@ class GeminiCalorieClientTest {
     fun `rejects invalid model id characters`() {
         GeminiCalorieClient.normalizeModelId("gemini-2.5-flash?key=bad")
     }
+
+    @Test
+    fun `formats model ids with capitalized words`() {
+        assertEquals("Gemini 3.5 Flash Lite", GeminiCalorieClient.formatModelDisplayName("gemini-3.5-flash-lite"))
+        assertEquals("Gemini 2.5 Pro", GeminiCalorieClient.formatModelDisplayName("models/gemini-2.5-pro"))
+        assertEquals("Gemini 3.5 Flash Lite", GeminiCalorieClient.formatModelDisplayName("   "))
+    }
 }

@@ -10,6 +10,7 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -76,12 +77,15 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.caltrack.ai.R
 import com.caltrack.ai.data.CalorieEntry
+import com.caltrack.ai.domain.GeminiCalorieClient
 import com.caltrack.ai.domain.ParsedFoodItem
 import com.caltrack.ai.ui.CalTrackUiState
 import com.caltrack.ai.ui.components.AmbientGlassBackdrop
@@ -91,6 +95,7 @@ import com.caltrack.ai.ui.components.InlineConfirmCard
 import com.caltrack.ai.ui.components.frostedBar
 import com.caltrack.ai.ui.components.frostedPill
 import com.caltrack.ai.ui.components.glassBorderColor
+import com.caltrack.ai.ui.theme.EmeraldPrimary
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.launch
@@ -196,6 +201,37 @@ fun DashboardScreen(
                 ),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
+                item(key = "brand") {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 2.dp),
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(28.dp)
+                                .clip(RoundedCornerShape(9.dp))
+                                .background(EmeraldPrimary),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Image(
+                                painter = painterResource(R.drawable.ic_caltrack_mark),
+                                contentDescription = "CalTrack AI",
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = "CalTrack AI",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onBackground
+                        )
+                    }
+                }
+
                 item(key = "ring") {
                     CalorieRingCard(
                         consumed = state.totalCaloriesToday,
@@ -554,7 +590,7 @@ private fun TelegramAiBottomDock(
                         .padding(horizontal = 8.dp, vertical = 2.dp)
                 ) {
                     Text(
-                        text = geminiModel,
+                        text = GeminiCalorieClient.formatModelDisplayName(geminiModel),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
                         maxLines = 1,
@@ -603,7 +639,7 @@ private fun TelegramAiBottomDock(
                             text = if (isAiLoading) {
                                 "Estimating calories..."
                             } else {
-                                "Log 300g cooked white rice..."
+                                "300g cooked white rice..."
                             },
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis

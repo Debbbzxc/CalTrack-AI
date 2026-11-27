@@ -42,9 +42,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -65,6 +62,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.credentials.exceptions.GetCredentialCancellationException
 import com.caltrack.ai.R
@@ -84,8 +82,7 @@ fun AuthScreen(
     onResendVerificationEmail: suspend () -> Result<String>,
     onSignOut: () -> Unit
 ) {
-    // Default to Sign Up on first launch since an account is required.
-    var isSignUpMode by rememberSaveable { mutableStateOf(true) }
+    var isSignUpMode by rememberSaveable { mutableStateOf(false) }
     var email by rememberSaveable { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var showPassword by remember { mutableStateOf(false) }
@@ -133,41 +130,37 @@ fun AuthScreen(
                 .padding(horizontal = 20.dp, vertical = 24.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(20.dp))
 
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Box(
                     modifier = Modifier
-                        .size(50.dp)
-                        .clip(RoundedCornerShape(16.dp))
+                        .size(84.dp)
+                        .clip(RoundedCornerShape(24.dp))
                         .background(EmeraldPrimary),
                     contentAlignment = Alignment.Center
                 ) {
                     Image(
                         painter = painterResource(R.drawable.ic_caltrack_mark),
-                        contentDescription = null,
-                        modifier = Modifier.size(32.dp)
+                        contentDescription = "CalTrack AI",
+                        modifier = Modifier.size(54.dp)
                     )
                 }
-                Column {
-                    Text(
-                        text = "CalTrack AI",
-                        style = MaterialTheme.typography.headlineSmall,
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
-                    Text(
-                        text = if (isSignUpMode) {
-                            "Create an account to start tracking."
-                        } else {
-                            "Sign in to sync your food & weight logs."
-                        },
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
+                Text(
+                    text = "CalTrack AI",
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+                Text(
+                    text = "Track smarter. Eat mindfully.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center
+                )
             }
 
             GlassCard(
@@ -276,29 +269,6 @@ fun AuthScreen(
                             Text("Use a different account")
                         }
                     } else {
-                        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                            SegmentedButton(
-                                selected = isSignUpMode,
-                                onClick = {
-                                    isSignUpMode = true
-                                    localError = null
-                                },
-                                shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2)
-                            ) {
-                                Text("Sign Up")
-                            }
-                            SegmentedButton(
-                                selected = !isSignUpMode,
-                                onClick = {
-                                    isSignUpMode = false
-                                    localError = null
-                                },
-                                shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2)
-                            ) {
-                                Text("Sign In")
-                            }
-                        }
-
                         OutlinedTextField(
                             value = email,
                             onValueChange = {
@@ -321,7 +291,7 @@ fun AuthScreen(
                                 password = it
                                 localError = null
                             },
-                            label = { Text("Password (6+ chars)") },
+                            label = { Text("Password") },
                             singleLine = true,
                             enabled = !cloudSync.isSyncing,
                             visualTransformation = if (showPassword) {
@@ -426,16 +396,26 @@ fun AuthScreen(
                         ) {
                             Text("Continue with Google")
                         }
+
+                        TextButton(
+                            onClick = {
+                                isSignUpMode = !isSignUpMode
+                                localError = null
+                            },
+                            enabled = !cloudSync.isSyncing,
+                            modifier = Modifier.align(Alignment.CenterHorizontally)
+                        ) {
+                            Text(
+                                if (isSignUpMode) {
+                                    "Already have an account? Sign In"
+                                } else {
+                                    "Don't have an account? Create Account"
+                                }
+                            )
+                        }
                     }
                 }
             }
-
-            Text(
-                text = "Your food logs, weight history, calorie goals, and Gemini model sync to your account. API keys stay encrypted on this device unless you enable passphrase-protected sync in Settings.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 4.dp)
-            )
         }
     }
     }

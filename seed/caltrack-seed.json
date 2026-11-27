@@ -1,0 +1,3256 @@
+{
+  "version": 1,
+  "exportedAt": "2026-11-27T14:00:00Z",
+  "profile": {
+    "dailyGoal": 2210,
+    "unitSystem": "METRIC",
+    "sex": "MALE",
+    "age": 29,
+    "heightCm": 178.0,
+    "weightKg": 77.6,
+    "activityLevel": "MODERATE",
+    "goalType": "LOSE"
+  },
+  "calorieEntries": [
+    {
+      "date": "2026-08-30",
+      "name": "Overnight oats with strawberries & almond milk",
+      "portion": "1 jar (300g)",
+      "calories": 335,
+      "createdAtMillis": 1788052635000
+    },
+    {
+      "date": "2026-08-30",
+      "name": "Cold brew with splash of milk",
+      "portion": "16 oz",
+      "calories": 35,
+      "createdAtMillis": 1788058654000
+    },
+    {
+      "date": "2026-08-30",
+      "name": "Turkey & swiss sandwich on whole wheat",
+      "portion": "1 sandwich",
+      "calories": 525,
+      "createdAtMillis": 1788062465000
+    },
+    {
+      "date": "2026-08-30",
+      "name": "Rice cakes with almond butter",
+      "portion": "2 cakes, 1 tbsp",
+      "calories": 170,
+      "createdAtMillis": 1788075941000
+    },
+    {
+      "date": "2026-08-30",
+      "name": "Baked tofu & broccoli peanut noodle bowl",
+      "portion": "1 bowl",
+      "calories": 600,
+      "createdAtMillis": 1788092271000
+    },
+    {
+      "date": "2026-08-31",
+      "name": "Spinach & feta omelette",
+      "portion": "3 eggs",
+      "calories": 355,
+      "createdAtMillis": 1788131628000
+    },
+    {
+      "date": "2026-08-31",
+      "name": "Black coffee",
+      "portion": "",
+      "calories": 5,
+      "createdAtMillis": 1788138382000
+    },
+    {
+      "date": "2026-08-31",
+      "name": "Beef bibimbap with fried egg",
+      "portion": "1 bowl",
+      "calories": 680,
+      "createdAtMillis": 1788151589000
+    },
+    {
+      "date": "2026-08-31",
+      "name": "Hummus with baby carrots & cucumber",
+      "portion": "60g hummus + veggies",
+      "calories": 170,
+      "createdAtMillis": 1788166420000
+    },
+    {
+      "date": "2026-08-31",
+      "name": "Homemade turkey chili with cheddar",
+      "portion": "1 large bowl (400g)",
+      "calories": 585,
+      "createdAtMillis": 1788177842000
+    },
+    {
+      "date": "2026-09-01",
+      "name": "Scrambled eggs & sourdough toast",
+      "portion": "3 large eggs, 2 slices",
+      "calories": 510,
+      "createdAtMillis": 1788218657000
+    },
+    {
+      "date": "2026-09-01",
+      "name": "Oat milk latte",
+      "portion": "12 oz",
+      "calories": 135,
+      "createdAtMillis": 1788225222000
+    },
+    {
+      "date": "2026-09-01",
+      "name": "Spicy tuna & salmon sushi rolls",
+      "portion": "12 pieces",
+      "calories": 575,
+      "createdAtMillis": 1788237520000
+    },
+    {
+      "date": "2026-09-01",
+      "name": "String cheese & whole-grain crackers",
+      "portion": "1 stick, 6 crackers",
+      "calories": 190,
+      "createdAtMillis": 1788251057000
+    },
+    {
+      "date": "2026-09-01",
+      "name": "Chicken tikka masala with basmati rice",
+      "portion": "1 bowl, 3/4 cup rice",
+      "calories": 775,
+      "createdAtMillis": 1788257692000
+    },
+    {
+      "date": "2026-09-02",
+      "name": "Avocado toast with poached eggs",
+      "portion": "2 slices, 2 eggs",
+      "calories": 535,
+      "createdAtMillis": 1788314205000
+    },
+    {
+      "date": "2026-09-02",
+      "name": "Cold brew with splash of milk",
+      "portion": "16 oz",
+      "calories": 35,
+      "createdAtMillis": 1788316149000
+    },
+    {
+      "date": "2026-09-02",
+      "name": "Spicy tuna & salmon sushi rolls",
+      "portion": "12 pieces",
+      "calories": 535,
+      "createdAtMillis": 1788328057000
+    },
+    {
+      "date": "2026-09-02",
+      "name": "Beef jerky",
+      "portion": "40g",
+      "calories": 120,
+      "createdAtMillis": 1788332912000
+    },
+    {
+      "date": "2026-09-02",
+      "name": "Beef & broccoli with steamed white rice",
+      "portion": "1 plate",
+      "calories": 620,
+      "createdAtMillis": 1788346507000
+    },
+    {
+      "date": "2026-09-02",
+      "name": "Honeycrisp apple with peanut butter",
+      "portion": "1 apple, 1 tbsp",
+      "calories": 195,
+      "createdAtMillis": 1788356284000
+    },
+    {
+      "date": "2026-09-03",
+      "name": "Protein oatmeal with peanut butter",
+      "portion": "1 bowl",
+      "calories": 485,
+      "createdAtMillis": 1788392626000
+    },
+    {
+      "date": "2026-09-03",
+      "name": "Matcha latte (almond milk)",
+      "portion": "12 oz",
+      "calories": 95,
+      "createdAtMillis": 1788402067000
+    },
+    {
+      "date": "2026-09-03",
+      "name": "Chicken burrito bowl (rice, beans, salsa, guac)",
+      "portion": "1 bowl",
+      "calories": 705,
+      "createdAtMillis": 1788411646000
+    },
+    {
+      "date": "2026-09-03",
+      "name": "Turkey meatballs with marinara & whole-wheat penne",
+      "portion": "1 bowl",
+      "calories": 685,
+      "createdAtMillis": 1788431578000
+    },
+    {
+      "date": "2026-09-04",
+      "name": "Cottage cheese with pineapple & chia seeds",
+      "portion": "220g",
+      "calories": 295,
+      "createdAtMillis": 1788477828000
+    },
+    {
+      "date": "2026-09-04",
+      "name": "Matcha latte (almond milk)",
+      "portion": "12 oz",
+      "calories": 95,
+      "createdAtMillis": 1788488431000
+    },
+    {
+      "date": "2026-09-04",
+      "name": "Chicken breast, grilled with brown rice & broccoli",
+      "portion": "200g chicken, 1 cup rice",
+      "calories": 565,
+      "createdAtMillis": 1788501413000
+    },
+    {
+      "date": "2026-09-04",
+      "name": "Roasted almonds",
+      "portion": "30g",
+      "calories": 165,
+      "createdAtMillis": 1788505546000
+    },
+    {
+      "date": "2026-09-04",
+      "name": "Margherita wood-fired pizza",
+      "portion": "3 slices",
+      "calories": 890,
+      "createdAtMillis": 1788520122000
+    },
+    {
+      "date": "2026-09-04",
+      "name": "Vanilla frozen yogurt with berries",
+      "portion": "1 cup",
+      "calories": 205,
+      "createdAtMillis": 1788527639000
+    },
+    {
+      "date": "2026-09-05",
+      "name": "Protein oatmeal with peanut butter",
+      "portion": "1 bowl",
+      "calories": 455,
+      "createdAtMillis": 1788572483000
+    },
+    {
+      "date": "2026-09-05",
+      "name": "Matcha latte (almond milk)",
+      "portion": "12 oz",
+      "calories": 90,
+      "createdAtMillis": 1788567244000
+    },
+    {
+      "date": "2026-09-05",
+      "name": "Lentil soup & half grilled cheese",
+      "portion": "1 bowl, 1/2 sandwich",
+      "calories": 520,
+      "createdAtMillis": 1788583034000
+    },
+    {
+      "date": "2026-09-05",
+      "name": "String cheese & whole-grain crackers",
+      "portion": "1 stick, 6 crackers",
+      "calories": 200,
+      "createdAtMillis": 1788591897000
+    },
+    {
+      "date": "2026-09-05",
+      "name": "Double cheeseburger & seasoned fries",
+      "portion": "1 burger, medium fries",
+      "calories": 1025,
+      "createdAtMillis": 1788607062000
+    },
+    {
+      "date": "2026-09-05",
+      "name": "Vanilla frozen yogurt with berries",
+      "portion": "1 cup",
+      "calories": 205,
+      "createdAtMillis": 1788614150000
+    },
+    {
+      "date": "2026-09-06",
+      "name": "Overnight oats with strawberries & almond milk",
+      "portion": "1 jar (300g)",
+      "calories": 345,
+      "createdAtMillis": 1788654389000
+    },
+    {
+      "date": "2026-09-06",
+      "name": "Salmon poke bowl with edamame & avocado",
+      "portion": "1 regular bowl",
+      "calories": 695,
+      "createdAtMillis": 1788667405000
+    },
+    {
+      "date": "2026-09-06",
+      "name": "Steamed edamame pods",
+      "portion": "1 cup",
+      "calories": 155,
+      "createdAtMillis": 1788678732000
+    },
+    {
+      "date": "2026-09-06",
+      "name": "Miso-glazed salmon with soba noodles & bok choy",
+      "portion": "1 bowl",
+      "calories": 630,
+      "createdAtMillis": 1788689849000
+    },
+    {
+      "date": "2026-09-06",
+      "name": "Banana",
+      "portion": "1 medium",
+      "calories": 105,
+      "createdAtMillis": 1788696221000
+    },
+    {
+      "date": "2026-09-07",
+      "name": "Chicken congee with soft-boiled egg",
+      "portion": "1 bowl (400g)",
+      "calories": 360,
+      "createdAtMillis": 1788739188000
+    },
+    {
+      "date": "2026-09-07",
+      "name": "Tuna salad wrap with mixed greens",
+      "portion": "1 wrap",
+      "calories": 485,
+      "createdAtMillis": 1788758035000
+    },
+    {
+      "date": "2026-09-07",
+      "name": "Whey protein shake with water",
+      "portion": "1 scoop (32g)",
+      "calories": 125,
+      "createdAtMillis": 1788765856000
+    },
+    {
+      "date": "2026-09-07",
+      "name": "Miso-glazed salmon with soba noodles & bok choy",
+      "portion": "1 bowl",
+      "calories": 645,
+      "createdAtMillis": 1788785210000
+    },
+    {
+      "date": "2026-09-08",
+      "name": "Greek yogurt parfait with blueberries & granola",
+      "portion": "250g",
+      "calories": 325,
+      "createdAtMillis": 1788822217000
+    },
+    {
+      "date": "2026-09-08",
+      "name": "Salmon poke bowl with edamame & avocado",
+      "portion": "1 regular bowl",
+      "calories": 700,
+      "createdAtMillis": 1788840217000
+    },
+    {
+      "date": "2026-09-08",
+      "name": "Dark chocolate (70% cacao)",
+      "portion": "25g",
+      "calories": 145,
+      "createdAtMillis": 1788852725000
+    },
+    {
+      "date": "2026-09-08",
+      "name": "Seared ribeye steak with green beans & baby potatoes",
+      "portion": "200g steak + sides",
+      "calories": 750,
+      "createdAtMillis": 1788864235000
+    },
+    {
+      "date": "2026-09-09",
+      "name": "Avocado toast with poached eggs",
+      "portion": "2 slices, 2 eggs",
+      "calories": 515,
+      "createdAtMillis": 1788910745000
+    },
+    {
+      "date": "2026-09-09",
+      "name": "Matcha latte (almond milk)",
+      "portion": "12 oz",
+      "calories": 90,
+      "createdAtMillis": 1788919156000
+    },
+    {
+      "date": "2026-09-09",
+      "name": "Teriyaki chicken rice bowl",
+      "portion": "1 bowl (420g)",
+      "calories": 675,
+      "createdAtMillis": 1788930916000
+    },
+    {
+      "date": "2026-09-09",
+      "name": "Trail mix (nuts & dried cranberries)",
+      "portion": "45g",
+      "calories": 235,
+      "createdAtMillis": 1788942059000
+    },
+    {
+      "date": "2026-09-09",
+      "name": "Grilled chicken thighs with mashed potatoes & green beans",
+      "portion": "200g chicken + sides",
+      "calories": 630,
+      "createdAtMillis": 1788957366000
+    },
+    {
+      "date": "2026-09-10",
+      "name": "Whole-wheat bagel with cream cheese & smoked salmon",
+      "portion": "1 bagel",
+      "calories": 500,
+      "createdAtMillis": 1788996198000
+    },
+    {
+      "date": "2026-09-10",
+      "name": "Matcha latte (almond milk)",
+      "portion": "12 oz",
+      "calories": 90,
+      "createdAtMillis": 1789008701000
+    },
+    {
+      "date": "2026-09-10",
+      "name": "Chicken breast, grilled with brown rice & broccoli",
+      "portion": "200g chicken, 1 cup rice",
+      "calories": 600,
+      "createdAtMillis": 1789019982000
+    },
+    {
+      "date": "2026-09-10",
+      "name": "Honeycrisp apple with peanut butter",
+      "portion": "1 apple, 1 tbsp",
+      "calories": 185,
+      "createdAtMillis": 1789026455000
+    },
+    {
+      "date": "2026-09-10",
+      "name": "Thai green curry with chicken & steamed rice",
+      "portion": "1 bowl, 1 cup rice",
+      "calories": 720,
+      "createdAtMillis": 1789042425000
+    },
+    {
+      "date": "2026-09-11",
+      "name": "Cottage cheese with pineapple & chia seeds",
+      "portion": "220g",
+      "calories": 290,
+      "createdAtMillis": 1789081540000
+    },
+    {
+      "date": "2026-09-11",
+      "name": "Oat milk latte",
+      "portion": "12 oz",
+      "calories": 130,
+      "createdAtMillis": 1789091348000
+    },
+    {
+      "date": "2026-09-11",
+      "name": "Spicy tuna & salmon sushi rolls",
+      "portion": "12 pieces",
+      "calories": 535,
+      "createdAtMillis": 1789104945000
+    },
+    {
+      "date": "2026-09-11",
+      "name": "Whey protein shake with water",
+      "portion": "1 scoop (32g)",
+      "calories": 125,
+      "createdAtMillis": 1789112042000
+    },
+    {
+      "date": "2026-09-11",
+      "name": "Thai green curry with chicken & steamed rice",
+      "portion": "1 bowl, 1 cup rice",
+      "calories": 735,
+      "createdAtMillis": 1789121963000
+    },
+    {
+      "date": "2026-09-12",
+      "name": "Chicken congee with soft-boiled egg",
+      "portion": "1 bowl (400g)",
+      "calories": 360,
+      "createdAtMillis": 1789172023000
+    },
+    {
+      "date": "2026-09-12",
+      "name": "Black coffee",
+      "portion": "",
+      "calories": 5,
+      "createdAtMillis": 1789177775000
+    },
+    {
+      "date": "2026-09-12",
+      "name": "Pesto chicken panini",
+      "portion": "1 panini",
+      "calories": 675,
+      "createdAtMillis": 1789189199000
+    },
+    {
+      "date": "2026-09-12",
+      "name": "Honeycrisp apple with peanut butter",
+      "portion": "1 apple, 1 tbsp",
+      "calories": 200,
+      "createdAtMillis": 1789199786000
+    },
+    {
+      "date": "2026-09-12",
+      "name": "Double cheeseburger & seasoned fries",
+      "portion": "1 burger, medium fries",
+      "calories": 1115,
+      "createdAtMillis": 1789217502000
+    },
+    {
+      "date": "2026-09-13",
+      "name": "Protein oatmeal with peanut butter",
+      "portion": "1 bowl",
+      "calories": 440,
+      "createdAtMillis": 1789261584000
+    },
+    {
+      "date": "2026-09-13",
+      "name": "Roast beef sub with provolone & veggies",
+      "portion": "6 inch",
+      "calories": 550,
+      "createdAtMillis": 1789276939000
+    },
+    {
+      "date": "2026-09-13",
+      "name": "Dark chocolate (70% cacao)",
+      "portion": "25g",
+      "calories": 140,
+      "createdAtMillis": 1789285332000
+    },
+    {
+      "date": "2026-09-13",
+      "name": "Grilled chicken fajitas with corn tortillas",
+      "portion": "3 tortillas",
+      "calories": 615,
+      "createdAtMillis": 1789296557000
+    },
+    {
+      "date": "2026-09-13",
+      "name": "Rice cakes with almond butter",
+      "portion": "2 cakes, 1 tbsp",
+      "calories": 170,
+      "createdAtMillis": 1789304467000
+    },
+    {
+      "date": "2026-09-14",
+      "name": "Protein oatmeal with peanut butter",
+      "portion": "1 bowl",
+      "calories": 440,
+      "createdAtMillis": 1789344126000
+    },
+    {
+      "date": "2026-09-14",
+      "name": "Oat milk latte",
+      "portion": "12 oz",
+      "calories": 145,
+      "createdAtMillis": 1789349258000
+    },
+    {
+      "date": "2026-09-14",
+      "name": "Beef pho with rice noodles & herbs",
+      "portion": "1 large bowl",
+      "calories": 570,
+      "createdAtMillis": 1789359362000
+    },
+    {
+      "date": "2026-09-14",
+      "name": "Whey protein shake with water",
+      "portion": "1 scoop (32g)",
+      "calories": 130,
+      "createdAtMillis": 1789370607000
+    },
+    {
+      "date": "2026-09-14",
+      "name": "Grilled chicken thighs with mashed potatoes & green beans",
+      "portion": "200g chicken + sides",
+      "calories": 705,
+      "createdAtMillis": 1789385960000
+    },
+    {
+      "date": "2026-09-15",
+      "name": "Cottage cheese with pineapple & chia seeds",
+      "portion": "220g",
+      "calories": 285,
+      "createdAtMillis": 1789431625000
+    },
+    {
+      "date": "2026-09-15",
+      "name": "Chicken Caesar salad with croutons",
+      "portion": "1 large bowl",
+      "calories": 520,
+      "createdAtMillis": 1789451027000
+    },
+    {
+      "date": "2026-09-15",
+      "name": "Pork tenderloin with roasted Brussels sprouts & wild rice",
+      "portion": "180g pork + sides",
+      "calories": 605,
+      "createdAtMillis": 1789467558000
+    },
+    {
+      "date": "2026-09-15",
+      "name": "Steamed edamame pods",
+      "portion": "1 cup",
+      "calories": 150,
+      "createdAtMillis": 1789478968000
+    },
+    {
+      "date": "2026-09-16",
+      "name": "Hard-boiled eggs & whole-grain toast",
+      "portion": "2 eggs, 1 slice",
+      "calories": 320,
+      "createdAtMillis": 1789520718000
+    },
+    {
+      "date": "2026-09-16",
+      "name": "Cold brew with splash of milk",
+      "portion": "16 oz",
+      "calories": 35,
+      "createdAtMillis": 1789519968000
+    },
+    {
+      "date": "2026-09-16",
+      "name": "Mediterranean quinoa bowl with falafel & hummus",
+      "portion": "1 bowl",
+      "calories": 635,
+      "createdAtMillis": 1789534272000
+    },
+    {
+      "date": "2026-09-16",
+      "name": "Whey protein shake with water",
+      "portion": "1 scoop (32g)",
+      "calories": 125,
+      "createdAtMillis": 1789547994000
+    },
+    {
+      "date": "2026-09-16",
+      "name": "Grilled chicken thighs with mashed potatoes & green beans",
+      "portion": "200g chicken + sides",
+      "calories": 665,
+      "createdAtMillis": 1789562172000
+    },
+    {
+      "date": "2026-09-17",
+      "name": "French toast with maple syrup",
+      "portion": "2 slices",
+      "calories": 490,
+      "createdAtMillis": 1789602567000
+    },
+    {
+      "date": "2026-09-17",
+      "name": "Cold brew with splash of milk",
+      "portion": "16 oz",
+      "calories": 35,
+      "createdAtMillis": 1789605315000
+    },
+    {
+      "date": "2026-09-17",
+      "name": "Beef pho with rice noodles & herbs",
+      "portion": "1 large bowl",
+      "calories": 575,
+      "createdAtMillis": 1789623753000
+    },
+    {
+      "date": "2026-09-17",
+      "name": "Shrimp scampi with linguine",
+      "portion": "1 plate",
+      "calories": 715,
+      "createdAtMillis": 1789645192000
+    },
+    {
+      "date": "2026-09-19",
+      "name": "Greek yogurt parfait with blueberries & granola",
+      "portion": "250g",
+      "calories": 350,
+      "createdAtMillis": 1789777696000
+    },
+    {
+      "date": "2026-09-19",
+      "name": "Spicy tuna & salmon sushi rolls",
+      "portion": "12 pieces",
+      "calories": 580,
+      "createdAtMillis": 1789796415000
+    },
+    {
+      "date": "2026-09-19",
+      "name": "Banana",
+      "portion": "1 medium",
+      "calories": 110,
+      "createdAtMillis": 1789802241000
+    },
+    {
+      "date": "2026-09-19",
+      "name": "Korean fried chicken & pickled radish",
+      "portion": "6 pieces",
+      "calories": 815,
+      "createdAtMillis": 1789816464000
+    },
+    {
+      "date": "2026-09-20",
+      "name": "Scrambled eggs & sourdough toast",
+      "portion": "3 large eggs, 2 slices",
+      "calories": 485,
+      "createdAtMillis": 1789864469000
+    },
+    {
+      "date": "2026-09-20",
+      "name": "Iced Americano",
+      "portion": "16 oz",
+      "calories": 15,
+      "createdAtMillis": 1789867497000
+    },
+    {
+      "date": "2026-09-20",
+      "name": "Chicken breast, grilled with brown rice & broccoli",
+      "portion": "200g chicken, 1 cup rice",
+      "calories": 615,
+      "createdAtMillis": 1789882200000
+    },
+    {
+      "date": "2026-09-20",
+      "name": "Pork tenderloin with roasted Brussels sprouts & wild rice",
+      "portion": "180g pork + sides",
+      "calories": 630,
+      "createdAtMillis": 1789904087000
+    },
+    {
+      "date": "2026-09-21",
+      "name": "Avocado toast with poached eggs",
+      "portion": "2 slices, 2 eggs",
+      "calories": 510,
+      "createdAtMillis": 1789950451000
+    },
+    {
+      "date": "2026-09-21",
+      "name": "Oat milk latte",
+      "portion": "12 oz",
+      "calories": 145,
+      "createdAtMillis": 1789955170000
+    },
+    {
+      "date": "2026-09-21",
+      "name": "Tofu & vegetable pad thai",
+      "portion": "1 plate (320g)",
+      "calories": 640,
+      "createdAtMillis": 1789966705000
+    },
+    {
+      "date": "2026-09-21",
+      "name": "Trail mix (nuts & dried cranberries)",
+      "portion": "45g",
+      "calories": 215,
+      "createdAtMillis": 1789978135000
+    },
+    {
+      "date": "2026-09-21",
+      "name": "Miso-glazed salmon with soba noodles & bok choy",
+      "portion": "1 bowl",
+      "calories": 635,
+      "createdAtMillis": 1789989860000
+    },
+    {
+      "date": "2026-09-22",
+      "name": "Spinach & feta omelette",
+      "portion": "3 eggs",
+      "calories": 350,
+      "createdAtMillis": 1790036213000
+    },
+    {
+      "date": "2026-09-22",
+      "name": "Black coffee",
+      "portion": "",
+      "calories": 5,
+      "createdAtMillis": 1790044443000
+    },
+    {
+      "date": "2026-09-22",
+      "name": "Beef bibimbap with fried egg",
+      "portion": "1 bowl",
+      "calories": 650,
+      "createdAtMillis": 1790052581000
+    },
+    {
+      "date": "2026-09-22",
+      "name": "Whey protein shake with water",
+      "portion": "1 scoop (32g)",
+      "calories": 135,
+      "createdAtMillis": 1790063581000
+    },
+    {
+      "date": "2026-09-22",
+      "name": "Thai green curry with chicken & steamed rice",
+      "portion": "1 bowl, 1 cup rice",
+      "calories": 715,
+      "createdAtMillis": 1790077327000
+    },
+    {
+      "date": "2026-09-23",
+      "name": "Greek yogurt parfait with blueberries & granola",
+      "portion": "250g",
+      "calories": 345,
+      "createdAtMillis": 1790127907000
+    },
+    {
+      "date": "2026-09-23",
+      "name": "Tuna salad wrap with mixed greens",
+      "portion": "1 wrap",
+      "calories": 515,
+      "createdAtMillis": 1790138221000
+    },
+    {
+      "date": "2026-09-23",
+      "name": "Grilled chicken fajitas with corn tortillas",
+      "portion": "3 tortillas",
+      "calories": 620,
+      "createdAtMillis": 1790165524000
+    },
+    {
+      "date": "2026-09-24",
+      "name": "Avocado toast with poached eggs",
+      "portion": "2 slices, 2 eggs",
+      "calories": 485,
+      "createdAtMillis": 1790211283000
+    },
+    {
+      "date": "2026-09-24",
+      "name": "Black coffee",
+      "portion": "",
+      "calories": 5,
+      "createdAtMillis": 1790218202000
+    },
+    {
+      "date": "2026-09-24",
+      "name": "Beef bibimbap with fried egg",
+      "portion": "1 bowl",
+      "calories": 675,
+      "createdAtMillis": 1790226272000
+    },
+    {
+      "date": "2026-09-24",
+      "name": "Whey protein shake with water",
+      "portion": "1 scoop (32g)",
+      "calories": 135,
+      "createdAtMillis": 1790237187000
+    },
+    {
+      "date": "2026-09-24",
+      "name": "Homemade turkey chili with cheddar",
+      "portion": "1 large bowl (400g)",
+      "calories": 590,
+      "createdAtMillis": 1790250309000
+    },
+    {
+      "date": "2026-09-24",
+      "name": "String cheese & whole-grain crackers",
+      "portion": "1 stick, 6 crackers",
+      "calories": 195,
+      "createdAtMillis": 1790257191000
+    },
+    {
+      "date": "2026-09-25",
+      "name": "Hard-boiled eggs & whole-grain toast",
+      "portion": "2 eggs, 1 slice",
+      "calories": 310,
+      "createdAtMillis": 1790297566000
+    },
+    {
+      "date": "2026-09-25",
+      "name": "Oat milk latte",
+      "portion": "12 oz",
+      "calories": 145,
+      "createdAtMillis": 1790295476000
+    },
+    {
+      "date": "2026-09-25",
+      "name": "Tofu & vegetable pad thai",
+      "portion": "1 plate (320g)",
+      "calories": 590,
+      "createdAtMillis": 1790314599000
+    },
+    {
+      "date": "2026-09-25",
+      "name": "Greek yogurt (0% fat)",
+      "portion": "170g",
+      "calories": 95,
+      "createdAtMillis": 1790323891000
+    },
+    {
+      "date": "2026-09-25",
+      "name": "Double cheeseburger & seasoned fries",
+      "portion": "1 burger, medium fries",
+      "calories": 1060,
+      "createdAtMillis": 1790339700000
+    },
+    {
+      "date": "2026-09-25",
+      "name": "Red wine (Cabernet Sauvignon)",
+      "portion": "1 glass (150ml)",
+      "calories": 120,
+      "createdAtMillis": 1790343095000
+    },
+    {
+      "date": "2026-09-26",
+      "name": "French toast with maple syrup",
+      "portion": "2 slices",
+      "calories": 520,
+      "createdAtMillis": 1790386288000
+    },
+    {
+      "date": "2026-09-26",
+      "name": "Turkey & swiss sandwich on whole wheat",
+      "portion": "1 sandwich",
+      "calories": 505,
+      "createdAtMillis": 1790401455000
+    },
+    {
+      "date": "2026-09-26",
+      "name": "Beef jerky",
+      "portion": "40g",
+      "calories": 120,
+      "createdAtMillis": 1790411267000
+    },
+    {
+      "date": "2026-09-26",
+      "name": "Double cheeseburger & seasoned fries",
+      "portion": "1 burger, medium fries",
+      "calories": 1105,
+      "createdAtMillis": 1790425156000
+    },
+    {
+      "date": "2026-09-26",
+      "name": "Red wine (Cabernet Sauvignon)",
+      "portion": "1 glass (150ml)",
+      "calories": 120,
+      "createdAtMillis": 1790424733000
+    },
+    {
+      "date": "2026-09-27",
+      "name": "Protein oatmeal with peanut butter",
+      "portion": "1 bowl",
+      "calories": 470,
+      "createdAtMillis": 1790473098000
+    },
+    {
+      "date": "2026-09-27",
+      "name": "Teriyaki chicken rice bowl",
+      "portion": "1 bowl (420g)",
+      "calories": 645,
+      "createdAtMillis": 1790485879000
+    },
+    {
+      "date": "2026-09-27",
+      "name": "Rice cakes with almond butter",
+      "portion": "2 cakes, 1 tbsp",
+      "calories": 160,
+      "createdAtMillis": 1790492615000
+    },
+    {
+      "date": "2026-09-27",
+      "name": "Pork tenderloin with roasted Brussels sprouts & wild rice",
+      "portion": "180g pork + sides",
+      "calories": 625,
+      "createdAtMillis": 1790505655000
+    },
+    {
+      "date": "2026-09-28",
+      "name": "Scrambled eggs & sourdough toast",
+      "portion": "3 large eggs, 2 slices",
+      "calories": 510,
+      "createdAtMillis": 1790558310000
+    },
+    {
+      "date": "2026-09-28",
+      "name": "Oat milk latte",
+      "portion": "12 oz",
+      "calories": 135,
+      "createdAtMillis": 1790554615000
+    },
+    {
+      "date": "2026-09-28",
+      "name": "Roast beef sub with provolone & veggies",
+      "portion": "6 inch",
+      "calories": 545,
+      "createdAtMillis": 1790569531000
+    },
+    {
+      "date": "2026-09-28",
+      "name": "Trail mix (nuts & dried cranberries)",
+      "portion": "45g",
+      "calories": 235,
+      "createdAtMillis": 1790579391000
+    },
+    {
+      "date": "2026-09-28",
+      "name": "Pork tenderloin with roasted Brussels sprouts & wild rice",
+      "portion": "180g pork + sides",
+      "calories": 580,
+      "createdAtMillis": 1790590055000
+    },
+    {
+      "date": "2026-09-29",
+      "name": "Breakfast burrito (eggs, black beans, salsa)",
+      "portion": "1 medium",
+      "calories": 475,
+      "createdAtMillis": 1790644489000
+    },
+    {
+      "date": "2026-09-29",
+      "name": "Flat white",
+      "portion": "8 oz",
+      "calories": 125,
+      "createdAtMillis": 1790646937000
+    },
+    {
+      "date": "2026-09-29",
+      "name": "Pesto chicken panini",
+      "portion": "1 panini",
+      "calories": 625,
+      "createdAtMillis": 1790656787000
+    },
+    {
+      "date": "2026-09-29",
+      "name": "Steamed edamame pods",
+      "portion": "1 cup",
+      "calories": 145,
+      "createdAtMillis": 1790666202000
+    },
+    {
+      "date": "2026-09-29",
+      "name": "Grilled chicken thighs with mashed potatoes & green beans",
+      "portion": "200g chicken + sides",
+      "calories": 640,
+      "createdAtMillis": 1790678104000
+    },
+    {
+      "date": "2026-09-30",
+      "name": "Banana whey protein smoothie",
+      "portion": "450ml",
+      "calories": 380,
+      "createdAtMillis": 1790723925000
+    },
+    {
+      "date": "2026-09-30",
+      "name": "Flat white",
+      "portion": "8 oz",
+      "calories": 115,
+      "createdAtMillis": 1790729956000
+    },
+    {
+      "date": "2026-09-30",
+      "name": "Teriyaki chicken rice bowl",
+      "portion": "1 bowl (420g)",
+      "calories": 655,
+      "createdAtMillis": 1790743269000
+    },
+    {
+      "date": "2026-09-30",
+      "name": "Thai green curry with chicken & steamed rice",
+      "portion": "1 bowl, 1 cup rice",
+      "calories": 700,
+      "createdAtMillis": 1790765419000
+    },
+    {
+      "date": "2026-10-01",
+      "name": "Protein oatmeal with peanut butter",
+      "portion": "1 bowl",
+      "calories": 455,
+      "createdAtMillis": 1790815459000
+    },
+    {
+      "date": "2026-10-01",
+      "name": "Spicy tuna & salmon sushi rolls",
+      "portion": "12 pieces",
+      "calories": 560,
+      "createdAtMillis": 1790832485000
+    },
+    {
+      "date": "2026-10-01",
+      "name": "Hummus with baby carrots & cucumber",
+      "portion": "60g hummus + veggies",
+      "calories": 185,
+      "createdAtMillis": 1790841665000
+    },
+    {
+      "date": "2026-10-01",
+      "name": "Chicken tikka masala with basmati rice",
+      "portion": "1 bowl, 3/4 cup rice",
+      "calories": 800,
+      "createdAtMillis": 1790858221000
+    },
+    {
+      "date": "2026-10-02",
+      "name": "Overnight oats with strawberries & almond milk",
+      "portion": "1 jar (300g)",
+      "calories": 365,
+      "createdAtMillis": 1790902968000
+    },
+    {
+      "date": "2026-10-02",
+      "name": "Roast beef sub with provolone & veggies",
+      "portion": "6 inch",
+      "calories": 570,
+      "createdAtMillis": 1790920697000
+    },
+    {
+      "date": "2026-10-02",
+      "name": "Beef jerky",
+      "portion": "40g",
+      "calories": 120,
+      "createdAtMillis": 1790928330000
+    },
+    {
+      "date": "2026-10-02",
+      "name": "Double cheeseburger & seasoned fries",
+      "portion": "1 burger, medium fries",
+      "calories": 1055,
+      "createdAtMillis": 1790942050000
+    },
+    {
+      "date": "2026-10-02",
+      "name": "Chocolate chip cookie",
+      "portion": "1 large",
+      "calories": 255,
+      "createdAtMillis": 1790949168000
+    },
+    {
+      "date": "2026-10-03",
+      "name": "Whole-wheat bagel with cream cheese & smoked salmon",
+      "portion": "1 bagel",
+      "calories": 460,
+      "createdAtMillis": 1790988932000
+    },
+    {
+      "date": "2026-10-03",
+      "name": "Chicken breast, grilled with brown rice & broccoli",
+      "portion": "200g chicken, 1 cup rice",
+      "calories": 600,
+      "createdAtMillis": 1791005163000
+    },
+    {
+      "date": "2026-10-03",
+      "name": "Greek yogurt (0% fat)",
+      "portion": "170g",
+      "calories": 100,
+      "createdAtMillis": 1791016828000
+    },
+    {
+      "date": "2026-10-03",
+      "name": "Baked cod with lemon herb quinoa & roasted zucchini",
+      "portion": "200g fish + sides",
+      "calories": 525,
+      "createdAtMillis": 1791025158000
+    },
+    {
+      "date": "2026-10-03",
+      "name": "String cheese & whole-grain crackers",
+      "portion": "1 stick, 6 crackers",
+      "calories": 195,
+      "createdAtMillis": 1791031238000
+    },
+    {
+      "date": "2026-10-04",
+      "name": "French toast with maple syrup",
+      "portion": "2 slices",
+      "calories": 500,
+      "createdAtMillis": 1791075635000
+    },
+    {
+      "date": "2026-10-04",
+      "name": "Iced Americano",
+      "portion": "16 oz",
+      "calories": 15,
+      "createdAtMillis": 1791073747000
+    },
+    {
+      "date": "2026-10-04",
+      "name": "Chicken Caesar salad with croutons",
+      "portion": "1 large bowl",
+      "calories": 540,
+      "createdAtMillis": 1791091965000
+    },
+    {
+      "date": "2026-10-04",
+      "name": "Dark chocolate (70% cacao)",
+      "portion": "25g",
+      "calories": 145,
+      "createdAtMillis": 1791101729000
+    },
+    {
+      "date": "2026-10-04",
+      "name": "Thai green curry with chicken & steamed rice",
+      "portion": "1 bowl, 1 cup rice",
+      "calories": 730,
+      "createdAtMillis": 1791117167000
+    },
+    {
+      "date": "2026-10-05",
+      "name": "Chicken congee with soft-boiled egg",
+      "portion": "1 bowl (400g)",
+      "calories": 360,
+      "createdAtMillis": 1791159719000
+    },
+    {
+      "date": "2026-10-05",
+      "name": "Spicy tuna & salmon sushi rolls",
+      "portion": "12 pieces",
+      "calories": 580,
+      "createdAtMillis": 1791179179000
+    },
+    {
+      "date": "2026-10-05",
+      "name": "Beef jerky",
+      "portion": "40g",
+      "calories": 125,
+      "createdAtMillis": 1791190509000
+    },
+    {
+      "date": "2026-10-05",
+      "name": "Miso-glazed salmon with soba noodles & bok choy",
+      "portion": "1 bowl",
+      "calories": 665,
+      "createdAtMillis": 1791199295000
+    },
+    {
+      "date": "2026-10-06",
+      "name": "French toast with maple syrup",
+      "portion": "2 slices",
+      "calories": 505,
+      "createdAtMillis": 1791245694000
+    },
+    {
+      "date": "2026-10-06",
+      "name": "Salmon poke bowl with edamame & avocado",
+      "portion": "1 regular bowl",
+      "calories": 665,
+      "createdAtMillis": 1791265558000
+    },
+    {
+      "date": "2026-10-06",
+      "name": "Hummus with baby carrots & cucumber",
+      "portion": "60g hummus + veggies",
+      "calories": 190,
+      "createdAtMillis": 1791271862000
+    },
+    {
+      "date": "2026-10-06",
+      "name": "Thai green curry with chicken & steamed rice",
+      "portion": "1 bowl, 1 cup rice",
+      "calories": 740,
+      "createdAtMillis": 1791289315000
+    },
+    {
+      "date": "2026-10-07",
+      "name": "Banana whey protein smoothie",
+      "portion": "450ml",
+      "calories": 365,
+      "createdAtMillis": 1791329215000
+    },
+    {
+      "date": "2026-10-07",
+      "name": "Chicken Caesar salad with croutons",
+      "portion": "1 large bowl",
+      "calories": 510,
+      "createdAtMillis": 1791350499000
+    },
+    {
+      "date": "2026-10-07",
+      "name": "Trail mix (nuts & dried cranberries)",
+      "portion": "45g",
+      "calories": 220,
+      "createdAtMillis": 1791363283000
+    },
+    {
+      "date": "2026-10-07",
+      "name": "Grilled chicken fajitas with corn tortillas",
+      "portion": "3 tortillas",
+      "calories": 665,
+      "createdAtMillis": 1791377156000
+    },
+    {
+      "date": "2026-10-08",
+      "name": "Rolled oats with banana & honey",
+      "portion": "1 bowl (80g dry oats)",
+      "calories": 425,
+      "createdAtMillis": 1791416443000
+    },
+    {
+      "date": "2026-10-08",
+      "name": "Mediterranean quinoa bowl with falafel & hummus",
+      "portion": "1 bowl",
+      "calories": 640,
+      "createdAtMillis": 1791436008000
+    },
+    {
+      "date": "2026-10-08",
+      "name": "Dark chocolate (70% cacao)",
+      "portion": "25g",
+      "calories": 140,
+      "createdAtMillis": 1791445459000
+    },
+    {
+      "date": "2026-10-08",
+      "name": "Baked Atlantic salmon with sweet potato & asparagus",
+      "portion": "180g salmon + sides",
+      "calories": 605,
+      "createdAtMillis": 1791454702000
+    },
+    {
+      "date": "2026-10-08",
+      "name": "Honeycrisp apple with peanut butter",
+      "portion": "1 apple, 1 tbsp",
+      "calories": 185,
+      "createdAtMillis": 1791466603000
+    },
+    {
+      "date": "2026-10-09",
+      "name": "Greek yogurt parfait with blueberries & granola",
+      "portion": "250g",
+      "calories": 325,
+      "createdAtMillis": 1791510924000
+    },
+    {
+      "date": "2026-10-09",
+      "name": "Iced Americano",
+      "portion": "16 oz",
+      "calories": 15,
+      "createdAtMillis": 1791511117000
+    },
+    {
+      "date": "2026-10-09",
+      "name": "Chicken Caesar salad with croutons",
+      "portion": "1 large bowl",
+      "calories": 525,
+      "createdAtMillis": 1791523756000
+    },
+    {
+      "date": "2026-10-09",
+      "name": "Steamed edamame pods",
+      "portion": "1 cup",
+      "calories": 150,
+      "createdAtMillis": 1791535414000
+    },
+    {
+      "date": "2026-10-09",
+      "name": "Tonkotsu ramen with chashu pork & soft egg",
+      "portion": "1 large bowl",
+      "calories": 940,
+      "createdAtMillis": 1791549627000
+    },
+    {
+      "date": "2026-10-10",
+      "name": "Banana whey protein smoothie",
+      "portion": "450ml",
+      "calories": 370,
+      "createdAtMillis": 1791592582000
+    },
+    {
+      "date": "2026-10-10",
+      "name": "Cold brew with splash of milk",
+      "portion": "16 oz",
+      "calories": 35,
+      "createdAtMillis": 1791599117000
+    },
+    {
+      "date": "2026-10-10",
+      "name": "Chicken breast, grilled with brown rice & broccoli",
+      "portion": "200g chicken, 1 cup rice",
+      "calories": 595,
+      "createdAtMillis": 1791608318000
+    },
+    {
+      "date": "2026-10-10",
+      "name": "Dark chocolate (70% cacao)",
+      "portion": "25g",
+      "calories": 150,
+      "createdAtMillis": 1791622191000
+    },
+    {
+      "date": "2026-10-10",
+      "name": "Double cheeseburger & seasoned fries",
+      "portion": "1 burger, medium fries",
+      "calories": 1045,
+      "createdAtMillis": 1791632356000
+    },
+    {
+      "date": "2026-10-11",
+      "name": "Overnight oats with strawberries & almond milk",
+      "portion": "1 jar (300g)",
+      "calories": 360,
+      "createdAtMillis": 1791675606000
+    },
+    {
+      "date": "2026-10-11",
+      "name": "Salmon poke bowl with edamame & avocado",
+      "portion": "1 regular bowl",
+      "calories": 665,
+      "createdAtMillis": 1791694957000
+    },
+    {
+      "date": "2026-10-11",
+      "name": "Honeycrisp apple with peanut butter",
+      "portion": "1 apple, 1 tbsp",
+      "calories": 180,
+      "createdAtMillis": 1791706847000
+    },
+    {
+      "date": "2026-10-11",
+      "name": "Baked tofu & broccoli peanut noodle bowl",
+      "portion": "1 bowl",
+      "calories": 595,
+      "createdAtMillis": 1791715834000
+    },
+    {
+      "date": "2026-10-12",
+      "name": "Greek yogurt parfait with blueberries & granola",
+      "portion": "250g",
+      "calories": 330,
+      "createdAtMillis": 1791766278000
+    },
+    {
+      "date": "2026-10-12",
+      "name": "Lentil soup & half grilled cheese",
+      "portion": "1 bowl, 1/2 sandwich",
+      "calories": 570,
+      "createdAtMillis": 1791781449000
+    },
+    {
+      "date": "2026-10-12",
+      "name": "Roasted almonds",
+      "portion": "30g",
+      "calories": 185,
+      "createdAtMillis": 1791795291000
+    },
+    {
+      "date": "2026-10-12",
+      "name": "Homemade turkey chili with cheddar",
+      "portion": "1 large bowl (400g)",
+      "calories": 550,
+      "createdAtMillis": 1791802816000
+    },
+    {
+      "date": "2026-10-12",
+      "name": "Mixed berries",
+      "portion": "1 cup (150g)",
+      "calories": 85,
+      "createdAtMillis": 1791812244000
+    },
+    {
+      "date": "2026-10-13",
+      "name": "Whole-wheat bagel with cream cheese & smoked salmon",
+      "portion": "1 bagel",
+      "calories": 455,
+      "createdAtMillis": 1791847801000
+    },
+    {
+      "date": "2026-10-13",
+      "name": "Matcha latte (almond milk)",
+      "portion": "12 oz",
+      "calories": 90,
+      "createdAtMillis": 1791857681000
+    },
+    {
+      "date": "2026-10-13",
+      "name": "Turkey & swiss sandwich on whole wheat",
+      "portion": "1 sandwich",
+      "calories": 530,
+      "createdAtMillis": 1791871124000
+    },
+    {
+      "date": "2026-10-13",
+      "name": "Hummus with baby carrots & cucumber",
+      "portion": "60g hummus + veggies",
+      "calories": 170,
+      "createdAtMillis": 1791874939000
+    },
+    {
+      "date": "2026-10-13",
+      "name": "Beef & broccoli with steamed white rice",
+      "portion": "1 plate",
+      "calories": 620,
+      "createdAtMillis": 1791888994000
+    },
+    {
+      "date": "2026-10-13",
+      "name": "Mixed berries",
+      "portion": "1 cup (150g)",
+      "calories": 85,
+      "createdAtMillis": 1791898667000
+    },
+    {
+      "date": "2026-10-14",
+      "name": "Spinach & feta omelette",
+      "portion": "3 eggs",
+      "calories": 365,
+      "createdAtMillis": 1791938366000
+    },
+    {
+      "date": "2026-10-14",
+      "name": "Spicy tuna & salmon sushi rolls",
+      "portion": "12 pieces",
+      "calories": 530,
+      "createdAtMillis": 1791954808000
+    },
+    {
+      "date": "2026-10-14",
+      "name": "Roasted almonds",
+      "portion": "30g",
+      "calories": 180,
+      "createdAtMillis": 1791963803000
+    },
+    {
+      "date": "2026-10-14",
+      "name": "Homemade turkey chili with cheddar",
+      "portion": "1 large bowl (400g)",
+      "calories": 550,
+      "createdAtMillis": 1791976327000
+    },
+    {
+      "date": "2026-10-15",
+      "name": "Scrambled eggs & sourdough toast",
+      "portion": "3 large eggs, 2 slices",
+      "calories": 500,
+      "createdAtMillis": 1792028438000
+    },
+    {
+      "date": "2026-10-15",
+      "name": "Salmon poke bowl with edamame & avocado",
+      "portion": "1 regular bowl",
+      "calories": 705,
+      "createdAtMillis": 1792037330000
+    },
+    {
+      "date": "2026-10-15",
+      "name": "Banana",
+      "portion": "1 medium",
+      "calories": 110,
+      "createdAtMillis": 1792049833000
+    },
+    {
+      "date": "2026-10-15",
+      "name": "Chicken tikka masala with basmati rice",
+      "portion": "1 bowl, 3/4 cup rice",
+      "calories": 745,
+      "createdAtMillis": 1792061457000
+    },
+    {
+      "date": "2026-10-17",
+      "name": "Cottage cheese with pineapple & chia seeds",
+      "portion": "220g",
+      "calories": 280,
+      "createdAtMillis": 1792192062000
+    },
+    {
+      "date": "2026-10-17",
+      "name": "Chicken Caesar salad with croutons",
+      "portion": "1 large bowl",
+      "calories": 510,
+      "createdAtMillis": 1792211840000
+    },
+    {
+      "date": "2026-10-17",
+      "name": "Protein bar (chocolate peanut butter)",
+      "portion": "1 bar (60g)",
+      "calories": 210,
+      "createdAtMillis": 1792225987000
+    },
+    {
+      "date": "2026-10-17",
+      "name": "Beef & broccoli with steamed white rice",
+      "portion": "1 plate",
+      "calories": 645,
+      "createdAtMillis": 1792236757000
+    },
+    {
+      "date": "2026-10-17",
+      "name": "Rice cakes with almond butter",
+      "portion": "2 cakes, 1 tbsp",
+      "calories": 165,
+      "createdAtMillis": 1792241210000
+    },
+    {
+      "date": "2026-10-18",
+      "name": "Overnight oats with strawberries & almond milk",
+      "portion": "1 jar (300g)",
+      "calories": 350,
+      "createdAtMillis": 1792284061000
+    },
+    {
+      "date": "2026-10-18",
+      "name": "Flat white",
+      "portion": "8 oz",
+      "calories": 125,
+      "createdAtMillis": 1792287786000
+    },
+    {
+      "date": "2026-10-18",
+      "name": "Roast beef sub with provolone & veggies",
+      "portion": "6 inch",
+      "calories": 585,
+      "createdAtMillis": 1792299897000
+    },
+    {
+      "date": "2026-10-18",
+      "name": "Beef jerky",
+      "portion": "40g",
+      "calories": 115,
+      "createdAtMillis": 1792307859000
+    },
+    {
+      "date": "2026-10-18",
+      "name": "Shrimp scampi with linguine",
+      "portion": "1 plate",
+      "calories": 670,
+      "createdAtMillis": 1792326798000
+    },
+    {
+      "date": "2026-10-18",
+      "name": "Beef jerky",
+      "portion": "40g",
+      "calories": 120,
+      "createdAtMillis": 1792328081000
+    },
+    {
+      "date": "2026-10-19",
+      "name": "Avocado toast with poached eggs",
+      "portion": "2 slices, 2 eggs",
+      "calories": 505,
+      "createdAtMillis": 1792365981000
+    },
+    {
+      "date": "2026-10-19",
+      "name": "Grilled shrimp tacos with cabbage slaw",
+      "portion": "3 tacos",
+      "calories": 525,
+      "createdAtMillis": 1792383627000
+    },
+    {
+      "date": "2026-10-19",
+      "name": "Protein bar (chocolate peanut butter)",
+      "portion": "1 bar (60g)",
+      "calories": 215,
+      "createdAtMillis": 1792395839000
+    },
+    {
+      "date": "2026-10-19",
+      "name": "Beef & broccoli with steamed white rice",
+      "portion": "1 plate",
+      "calories": 615,
+      "createdAtMillis": 1792404327000
+    },
+    {
+      "date": "2026-10-19",
+      "name": "String cheese & whole-grain crackers",
+      "portion": "1 stick, 6 crackers",
+      "calories": 190,
+      "createdAtMillis": 1792413303000
+    },
+    {
+      "date": "2026-10-20",
+      "name": "Scrambled eggs & sourdough toast",
+      "portion": "3 large eggs, 2 slices",
+      "calories": 485,
+      "createdAtMillis": 1792460907000
+    },
+    {
+      "date": "2026-10-20",
+      "name": "Salmon poke bowl with edamame & avocado",
+      "portion": "1 regular bowl",
+      "calories": 720,
+      "createdAtMillis": 1792473726000
+    },
+    {
+      "date": "2026-10-20",
+      "name": "Roasted almonds",
+      "portion": "30g",
+      "calories": 170,
+      "createdAtMillis": 1792484094000
+    },
+    {
+      "date": "2026-10-20",
+      "name": "Spaghetti Bolognese (lean ground beef)",
+      "portion": "1.5 cups pasta + sauce",
+      "calories": 705,
+      "createdAtMillis": 1792498987000
+    },
+    {
+      "date": "2026-10-21",
+      "name": "Breakfast burrito (eggs, black beans, salsa)",
+      "portion": "1 medium",
+      "calories": 455,
+      "createdAtMillis": 1792544075000
+    },
+    {
+      "date": "2026-10-21",
+      "name": "Chicken breast, grilled with brown rice & broccoli",
+      "portion": "200g chicken, 1 cup rice",
+      "calories": 600,
+      "createdAtMillis": 1792558871000
+    },
+    {
+      "date": "2026-10-21",
+      "name": "Steamed edamame pods",
+      "portion": "1 cup",
+      "calories": 145,
+      "createdAtMillis": 1792570920000
+    },
+    {
+      "date": "2026-10-21",
+      "name": "Seared ribeye steak with green beans & baby potatoes",
+      "portion": "200g steak + sides",
+      "calories": 825,
+      "createdAtMillis": 1792586545000
+    },
+    {
+      "date": "2026-10-22",
+      "name": "French toast with maple syrup",
+      "portion": "2 slices",
+      "calories": 520,
+      "createdAtMillis": 1792628789000
+    },
+    {
+      "date": "2026-10-22",
+      "name": "Oat milk latte",
+      "portion": "12 oz",
+      "calories": 135,
+      "createdAtMillis": 1792633776000
+    },
+    {
+      "date": "2026-10-22",
+      "name": "Turkey & swiss sandwich on whole wheat",
+      "portion": "1 sandwich",
+      "calories": 545,
+      "createdAtMillis": 1792642248000
+    },
+    {
+      "date": "2026-10-22",
+      "name": "Trail mix (nuts & dried cranberries)",
+      "portion": "45g",
+      "calories": 220,
+      "createdAtMillis": 1792658547000
+    },
+    {
+      "date": "2026-10-22",
+      "name": "Beef & broccoli with steamed white rice",
+      "portion": "1 plate",
+      "calories": 660,
+      "createdAtMillis": 1792667833000
+    },
+    {
+      "date": "2026-10-23",
+      "name": "Scrambled eggs & sourdough toast",
+      "portion": "3 large eggs, 2 slices",
+      "calories": 480,
+      "createdAtMillis": 1792711123000
+    },
+    {
+      "date": "2026-10-23",
+      "name": "Roast beef sub with provolone & veggies",
+      "portion": "6 inch",
+      "calories": 570,
+      "createdAtMillis": 1792731734000
+    },
+    {
+      "date": "2026-10-23",
+      "name": "Beef jerky",
+      "portion": "40g",
+      "calories": 115,
+      "createdAtMillis": 1792739953000
+    },
+    {
+      "date": "2026-10-23",
+      "name": "Turkey meatballs with marinara & whole-wheat penne",
+      "portion": "1 bowl",
+      "calories": 635,
+      "createdAtMillis": 1792749631000
+    },
+    {
+      "date": "2026-10-24",
+      "name": "Cottage cheese with pineapple & chia seeds",
+      "portion": "220g",
+      "calories": 290,
+      "createdAtMillis": 1792806682000
+    },
+    {
+      "date": "2026-10-24",
+      "name": "Cold brew with splash of milk",
+      "portion": "16 oz",
+      "calories": 35,
+      "createdAtMillis": 1792801798000
+    },
+    {
+      "date": "2026-10-24",
+      "name": "Turkey & swiss sandwich on whole wheat",
+      "portion": "1 sandwich",
+      "calories": 545,
+      "createdAtMillis": 1792820185000
+    },
+    {
+      "date": "2026-10-24",
+      "name": "Hummus with baby carrots & cucumber",
+      "portion": "60g hummus + veggies",
+      "calories": 175,
+      "createdAtMillis": 1792828880000
+    },
+    {
+      "date": "2026-10-24",
+      "name": "Korean fried chicken & pickled radish",
+      "portion": "6 pieces",
+      "calories": 855,
+      "createdAtMillis": 1792843527000
+    },
+    {
+      "date": "2026-10-25",
+      "name": "Spinach & feta omelette",
+      "portion": "3 eggs",
+      "calories": 375,
+      "createdAtMillis": 1792891274000
+    },
+    {
+      "date": "2026-10-25",
+      "name": "Iced Americano",
+      "portion": "16 oz",
+      "calories": 15,
+      "createdAtMillis": 1792888360000
+    },
+    {
+      "date": "2026-10-25",
+      "name": "Beef pho with rice noodles & herbs",
+      "portion": "1 large bowl",
+      "calories": 580,
+      "createdAtMillis": 1792904269000
+    },
+    {
+      "date": "2026-10-25",
+      "name": "String cheese & whole-grain crackers",
+      "portion": "1 stick, 6 crackers",
+      "calories": 205,
+      "createdAtMillis": 1792912506000
+    },
+    {
+      "date": "2026-10-25",
+      "name": "Thai green curry with chicken & steamed rice",
+      "portion": "1 bowl, 1 cup rice",
+      "calories": 720,
+      "createdAtMillis": 1792924689000
+    },
+    {
+      "date": "2026-10-26",
+      "name": "Banana whey protein smoothie",
+      "portion": "450ml",
+      "calories": 390,
+      "createdAtMillis": 1792979317000
+    },
+    {
+      "date": "2026-10-26",
+      "name": "Matcha latte (almond milk)",
+      "portion": "12 oz",
+      "calories": 90,
+      "createdAtMillis": 1792981255000
+    },
+    {
+      "date": "2026-10-26",
+      "name": "Lentil soup & half grilled cheese",
+      "portion": "1 bowl, 1/2 sandwich",
+      "calories": 525,
+      "createdAtMillis": 1792989028000
+    },
+    {
+      "date": "2026-10-26",
+      "name": "Steamed edamame pods",
+      "portion": "1 cup",
+      "calories": 145,
+      "createdAtMillis": 1792999352000
+    },
+    {
+      "date": "2026-10-26",
+      "name": "Grilled chicken thighs with mashed potatoes & green beans",
+      "portion": "200g chicken + sides",
+      "calories": 655,
+      "createdAtMillis": 1793012523000
+    },
+    {
+      "date": "2026-10-26",
+      "name": "Protein bar (chocolate peanut butter)",
+      "portion": "1 bar (60g)",
+      "calories": 210,
+      "createdAtMillis": 1793018378000
+    },
+    {
+      "date": "2026-10-27",
+      "name": "French toast with maple syrup",
+      "portion": "2 slices",
+      "calories": 545,
+      "createdAtMillis": 1793062731000
+    },
+    {
+      "date": "2026-10-27",
+      "name": "Iced Americano",
+      "portion": "16 oz",
+      "calories": 15,
+      "createdAtMillis": 1793065110000
+    },
+    {
+      "date": "2026-10-27",
+      "name": "Chicken Caesar salad with croutons",
+      "portion": "1 large bowl",
+      "calories": 570,
+      "createdAtMillis": 1793077611000
+    },
+    {
+      "date": "2026-10-27",
+      "name": "Shrimp scampi with linguine",
+      "portion": "1 plate",
+      "calories": 720,
+      "createdAtMillis": 1793097161000
+    },
+    {
+      "date": "2026-10-27",
+      "name": "Roasted almonds",
+      "portion": "30g",
+      "calories": 180,
+      "createdAtMillis": 1793108013000
+    },
+    {
+      "date": "2026-10-28",
+      "name": "Spinach & feta omelette",
+      "portion": "3 eggs",
+      "calories": 355,
+      "createdAtMillis": 1793148218000
+    },
+    {
+      "date": "2026-10-28",
+      "name": "Cold brew with splash of milk",
+      "portion": "16 oz",
+      "calories": 35,
+      "createdAtMillis": 1793146866000
+    },
+    {
+      "date": "2026-10-28",
+      "name": "Grilled shrimp tacos with cabbage slaw",
+      "portion": "3 tacos",
+      "calories": 515,
+      "createdAtMillis": 1793161265000
+    },
+    {
+      "date": "2026-10-28",
+      "name": "Honeycrisp apple with peanut butter",
+      "portion": "1 apple, 1 tbsp",
+      "calories": 200,
+      "createdAtMillis": 1793176904000
+    },
+    {
+      "date": "2026-10-28",
+      "name": "Grilled chicken fajitas with corn tortillas",
+      "portion": "3 tortillas",
+      "calories": 600,
+      "createdAtMillis": 1793189119000
+    },
+    {
+      "date": "2026-10-29",
+      "name": "French toast with maple syrup",
+      "portion": "2 slices",
+      "calories": 540,
+      "createdAtMillis": 1793238238000
+    },
+    {
+      "date": "2026-10-29",
+      "name": "Cold brew with splash of milk",
+      "portion": "16 oz",
+      "calories": 35,
+      "createdAtMillis": 1793240581000
+    },
+    {
+      "date": "2026-10-29",
+      "name": "Beef bibimbap with fried egg",
+      "portion": "1 bowl",
+      "calories": 655,
+      "createdAtMillis": 1793247709000
+    },
+    {
+      "date": "2026-10-29",
+      "name": "Roasted almonds",
+      "portion": "30g",
+      "calories": 185,
+      "createdAtMillis": 1793257458000
+    },
+    {
+      "date": "2026-10-29",
+      "name": "Spaghetti Bolognese (lean ground beef)",
+      "portion": "1.5 cups pasta + sauce",
+      "calories": 720,
+      "createdAtMillis": 1793278427000
+    },
+    {
+      "date": "2026-10-30",
+      "name": "Rolled oats with banana & honey",
+      "portion": "1 bowl (80g dry oats)",
+      "calories": 430,
+      "createdAtMillis": 1793322518000
+    },
+    {
+      "date": "2026-10-30",
+      "name": "Iced Americano",
+      "portion": "16 oz",
+      "calories": 15,
+      "createdAtMillis": 1793321624000
+    },
+    {
+      "date": "2026-10-30",
+      "name": "Tuna salad wrap with mixed greens",
+      "portion": "1 wrap",
+      "calories": 505,
+      "createdAtMillis": 1793334383000
+    },
+    {
+      "date": "2026-10-30",
+      "name": "Roasted almonds",
+      "portion": "30g",
+      "calories": 185,
+      "createdAtMillis": 1793350127000
+    },
+    {
+      "date": "2026-10-30",
+      "name": "Chicken tikka masala with basmati rice",
+      "portion": "1 bowl, 3/4 cup rice",
+      "calories": 765,
+      "createdAtMillis": 1793361110000
+    },
+    {
+      "date": "2026-10-31",
+      "name": "Breakfast burrito (eggs, black beans, salsa)",
+      "portion": "1 medium",
+      "calories": 495,
+      "createdAtMillis": 1793407758000
+    },
+    {
+      "date": "2026-10-31",
+      "name": "Pesto chicken panini",
+      "portion": "1 panini",
+      "calories": 675,
+      "createdAtMillis": 1793422298000
+    },
+    {
+      "date": "2026-10-31",
+      "name": "Protein bar (chocolate peanut butter)",
+      "portion": "1 bar (60g)",
+      "calories": 210,
+      "createdAtMillis": 1793436923000
+    },
+    {
+      "date": "2026-10-31",
+      "name": "Margherita wood-fired pizza",
+      "portion": "3 slices",
+      "calories": 860,
+      "createdAtMillis": 1793445485000
+    },
+    {
+      "date": "2026-11-01",
+      "name": "Spinach & feta omelette",
+      "portion": "3 eggs",
+      "calories": 340,
+      "createdAtMillis": 1793490748000
+    },
+    {
+      "date": "2026-11-01",
+      "name": "Chicken breast, grilled with brown rice & broccoli",
+      "portion": "200g chicken, 1 cup rice",
+      "calories": 585,
+      "createdAtMillis": 1793511143000
+    },
+    {
+      "date": "2026-11-01",
+      "name": "Banana",
+      "portion": "1 medium",
+      "calories": 105,
+      "createdAtMillis": 1793517659000
+    },
+    {
+      "date": "2026-11-01",
+      "name": "Spaghetti Bolognese (lean ground beef)",
+      "portion": "1.5 cups pasta + sauce",
+      "calories": 750,
+      "createdAtMillis": 1793535710000
+    },
+    {
+      "date": "2026-11-01",
+      "name": "Whey protein shake with water",
+      "portion": "1 scoop (32g)",
+      "calories": 125,
+      "createdAtMillis": 1793540693000
+    },
+    {
+      "date": "2026-11-02",
+      "name": "Rolled oats with banana & honey",
+      "portion": "1 bowl (80g dry oats)",
+      "calories": 440,
+      "createdAtMillis": 1793574973000
+    },
+    {
+      "date": "2026-11-02",
+      "name": "Pesto chicken panini",
+      "portion": "1 panini",
+      "calories": 610,
+      "createdAtMillis": 1793596519000
+    },
+    {
+      "date": "2026-11-02",
+      "name": "Roasted almonds",
+      "portion": "30g",
+      "calories": 175,
+      "createdAtMillis": 1793606647000
+    },
+    {
+      "date": "2026-11-02",
+      "name": "Beef & broccoli with steamed white rice",
+      "portion": "1 plate",
+      "calories": 660,
+      "createdAtMillis": 1793616032000
+    },
+    {
+      "date": "2026-11-03",
+      "name": "Protein oatmeal with peanut butter",
+      "portion": "1 bowl",
+      "calories": 455,
+      "createdAtMillis": 1793668935000
+    },
+    {
+      "date": "2026-11-03",
+      "name": "Iced Americano",
+      "portion": "16 oz",
+      "calories": 15,
+      "createdAtMillis": 1793673725000
+    },
+    {
+      "date": "2026-11-03",
+      "name": "Beef bibimbap with fried egg",
+      "portion": "1 bowl",
+      "calories": 635,
+      "createdAtMillis": 1793679895000
+    },
+    {
+      "date": "2026-11-03",
+      "name": "Trail mix (nuts & dried cranberries)",
+      "portion": "45g",
+      "calories": 225,
+      "createdAtMillis": 1793693807000
+    },
+    {
+      "date": "2026-11-03",
+      "name": "Baked Atlantic salmon with sweet potato & asparagus",
+      "portion": "180g salmon + sides",
+      "calories": 630,
+      "createdAtMillis": 1793701335000
+    },
+    {
+      "date": "2026-11-04",
+      "name": "Overnight oats with strawberries & almond milk",
+      "portion": "1 jar (300g)",
+      "calories": 335,
+      "createdAtMillis": 1793756868000
+    },
+    {
+      "date": "2026-11-04",
+      "name": "Black coffee",
+      "portion": "",
+      "calories": 5,
+      "createdAtMillis": 1793756061000
+    },
+    {
+      "date": "2026-11-04",
+      "name": "Tuna salad wrap with mixed greens",
+      "portion": "1 wrap",
+      "calories": 510,
+      "createdAtMillis": 1793771070000
+    },
+    {
+      "date": "2026-11-04",
+      "name": "Steamed edamame pods",
+      "portion": "1 cup",
+      "calories": 145,
+      "createdAtMillis": 1793779338000
+    },
+    {
+      "date": "2026-11-04",
+      "name": "Baked cod with lemon herb quinoa & roasted zucchini",
+      "portion": "200g fish + sides",
+      "calories": 510,
+      "createdAtMillis": 1793789762000
+    },
+    {
+      "date": "2026-11-04",
+      "name": "Protein bar (chocolate peanut butter)",
+      "portion": "1 bar (60g)",
+      "calories": 220,
+      "createdAtMillis": 1793798162000
+    },
+    {
+      "date": "2026-11-05",
+      "name": "Avocado toast with poached eggs",
+      "portion": "2 slices, 2 eggs",
+      "calories": 495,
+      "createdAtMillis": 1793836541000
+    },
+    {
+      "date": "2026-11-05",
+      "name": "Black coffee",
+      "portion": "",
+      "calories": 5,
+      "createdAtMillis": 1793842076000
+    },
+    {
+      "date": "2026-11-05",
+      "name": "Grilled shrimp tacos with cabbage slaw",
+      "portion": "3 tacos",
+      "calories": 545,
+      "createdAtMillis": 1793856071000
+    },
+    {
+      "date": "2026-11-05",
+      "name": "Mixed berries",
+      "portion": "1 cup (150g)",
+      "calories": 85,
+      "createdAtMillis": 1793868665000
+    },
+    {
+      "date": "2026-11-05",
+      "name": "Baked tofu & broccoli peanut noodle bowl",
+      "portion": "1 bowl",
+      "calories": 590,
+      "createdAtMillis": 1793883131000
+    },
+    {
+      "date": "2026-11-05",
+      "name": "Greek yogurt (0% fat)",
+      "portion": "170g",
+      "calories": 95,
+      "createdAtMillis": 1793886138000
+    },
+    {
+      "date": "2026-11-06",
+      "name": "French toast with maple syrup",
+      "portion": "2 slices",
+      "calories": 515,
+      "createdAtMillis": 1793923366000
+    },
+    {
+      "date": "2026-11-06",
+      "name": "Beef bibimbap with fried egg",
+      "portion": "1 bowl",
+      "calories": 680,
+      "createdAtMillis": 1793942260000
+    },
+    {
+      "date": "2026-11-06",
+      "name": "Grilled chicken thighs with mashed potatoes & green beans",
+      "portion": "200g chicken + sides",
+      "calories": 685,
+      "createdAtMillis": 1793964212000
+    },
+    {
+      "date": "2026-11-07",
+      "name": "Breakfast burrito (eggs, black beans, salsa)",
+      "portion": "1 medium",
+      "calories": 480,
+      "createdAtMillis": 1794009728000
+    },
+    {
+      "date": "2026-11-07",
+      "name": "Cold brew with splash of milk",
+      "portion": "16 oz",
+      "calories": 35,
+      "createdAtMillis": 1794015362000
+    },
+    {
+      "date": "2026-11-07",
+      "name": "Chicken Caesar salad with croutons",
+      "portion": "1 large bowl",
+      "calories": 550,
+      "createdAtMillis": 1794029008000
+    },
+    {
+      "date": "2026-11-07",
+      "name": "Beef jerky",
+      "portion": "40g",
+      "calories": 115,
+      "createdAtMillis": 1794039920000
+    },
+    {
+      "date": "2026-11-07",
+      "name": "Chicken tikka masala with basmati rice",
+      "portion": "1 bowl, 3/4 cup rice",
+      "calories": 800,
+      "createdAtMillis": 1794048431000
+    },
+    {
+      "date": "2026-11-08",
+      "name": "Protein oatmeal with peanut butter",
+      "portion": "1 bowl",
+      "calories": 475,
+      "createdAtMillis": 1794101293000
+    },
+    {
+      "date": "2026-11-08",
+      "name": "Chicken burrito bowl (rice, beans, salsa, guac)",
+      "portion": "1 bowl",
+      "calories": 725,
+      "createdAtMillis": 1794114727000
+    },
+    {
+      "date": "2026-11-08",
+      "name": "Banana",
+      "portion": "1 medium",
+      "calories": 105,
+      "createdAtMillis": 1794125151000
+    },
+    {
+      "date": "2026-11-08",
+      "name": "Shrimp scampi with linguine",
+      "portion": "1 plate",
+      "calories": 695,
+      "createdAtMillis": 1794139475000
+    },
+    {
+      "date": "2026-11-09",
+      "name": "French toast with maple syrup",
+      "portion": "2 slices",
+      "calories": 535,
+      "createdAtMillis": 1794188411000
+    },
+    {
+      "date": "2026-11-09",
+      "name": "Mediterranean quinoa bowl with falafel & hummus",
+      "portion": "1 bowl",
+      "calories": 590,
+      "createdAtMillis": 1794199808000
+    },
+    {
+      "date": "2026-11-09",
+      "name": "Mixed berries",
+      "portion": "1 cup (150g)",
+      "calories": 80,
+      "createdAtMillis": 1794212991000
+    },
+    {
+      "date": "2026-11-09",
+      "name": "Thai green curry with chicken & steamed rice",
+      "portion": "1 bowl, 1 cup rice",
+      "calories": 750,
+      "createdAtMillis": 1794218659000
+    },
+    {
+      "date": "2026-11-10",
+      "name": "Spinach & feta omelette",
+      "portion": "3 eggs",
+      "calories": 370,
+      "createdAtMillis": 1794272648000
+    },
+    {
+      "date": "2026-11-10",
+      "name": "Turkey & swiss sandwich on whole wheat",
+      "portion": "1 sandwich",
+      "calories": 515,
+      "createdAtMillis": 1794287336000
+    },
+    {
+      "date": "2026-11-10",
+      "name": "Rice cakes with almond butter",
+      "portion": "2 cakes, 1 tbsp",
+      "calories": 175,
+      "createdAtMillis": 1794296948000
+    },
+    {
+      "date": "2026-11-10",
+      "name": "Baked tofu & broccoli peanut noodle bowl",
+      "portion": "1 bowl",
+      "calories": 620,
+      "createdAtMillis": 1794307987000
+    },
+    {
+      "date": "2026-11-10",
+      "name": "Protein bar (chocolate peanut butter)",
+      "portion": "1 bar (60g)",
+      "calories": 210,
+      "createdAtMillis": 1794319185000
+    },
+    {
+      "date": "2026-11-11",
+      "name": "Protein oatmeal with peanut butter",
+      "portion": "1 bowl",
+      "calories": 480,
+      "createdAtMillis": 1794355960000
+    },
+    {
+      "date": "2026-11-11",
+      "name": "Spicy tuna & salmon sushi rolls",
+      "portion": "12 pieces",
+      "calories": 535,
+      "createdAtMillis": 1794375574000
+    },
+    {
+      "date": "2026-11-11",
+      "name": "Trail mix (nuts & dried cranberries)",
+      "portion": "45g",
+      "calories": 220,
+      "createdAtMillis": 1794381042000
+    },
+    {
+      "date": "2026-11-11",
+      "name": "Shrimp scampi with linguine",
+      "portion": "1 plate",
+      "calories": 710,
+      "createdAtMillis": 1794398572000
+    },
+    {
+      "date": "2026-11-12",
+      "name": "Scrambled eggs & sourdough toast",
+      "portion": "3 large eggs, 2 slices",
+      "calories": 465,
+      "createdAtMillis": 1794448176000
+    },
+    {
+      "date": "2026-11-12",
+      "name": "Iced Americano",
+      "portion": "16 oz",
+      "calories": 15,
+      "createdAtMillis": 1794450399000
+    },
+    {
+      "date": "2026-11-12",
+      "name": "Chicken breast, grilled with brown rice & broccoli",
+      "portion": "200g chicken, 1 cup rice",
+      "calories": 590,
+      "createdAtMillis": 1794462079000
+    },
+    {
+      "date": "2026-11-12",
+      "name": "Steamed edamame pods",
+      "portion": "1 cup",
+      "calories": 155,
+      "createdAtMillis": 1794471569000
+    },
+    {
+      "date": "2026-11-12",
+      "name": "Grilled chicken thighs with mashed potatoes & green beans",
+      "portion": "200g chicken + sides",
+      "calories": 685,
+      "createdAtMillis": 1794479306000
+    },
+    {
+      "date": "2026-11-13",
+      "name": "Whole-wheat bagel with cream cheese & smoked salmon",
+      "portion": "1 bagel",
+      "calories": 500,
+      "createdAtMillis": 1794530815000
+    },
+    {
+      "date": "2026-11-13",
+      "name": "Flat white",
+      "portion": "8 oz",
+      "calories": 115,
+      "createdAtMillis": 1794533555000
+    },
+    {
+      "date": "2026-11-13",
+      "name": "Beef pho with rice noodles & herbs",
+      "portion": "1 large bowl",
+      "calories": 565,
+      "createdAtMillis": 1794546437000
+    },
+    {
+      "date": "2026-11-13",
+      "name": "Honeycrisp apple with peanut butter",
+      "portion": "1 apple, 1 tbsp",
+      "calories": 180,
+      "createdAtMillis": 1794558295000
+    },
+    {
+      "date": "2026-11-13",
+      "name": "Chicken tikka masala with basmati rice",
+      "portion": "1 bowl, 3/4 cup rice",
+      "calories": 800,
+      "createdAtMillis": 1794567140000
+    },
+    {
+      "date": "2026-11-14",
+      "name": "French toast with maple syrup",
+      "portion": "2 slices",
+      "calories": 510,
+      "createdAtMillis": 1794612692000
+    },
+    {
+      "date": "2026-11-14",
+      "name": "Oat milk latte",
+      "portion": "12 oz",
+      "calories": 140,
+      "createdAtMillis": 1794615932000
+    },
+    {
+      "date": "2026-11-14",
+      "name": "Tofu & vegetable pad thai",
+      "portion": "1 plate (320g)",
+      "calories": 645,
+      "createdAtMillis": 1794631042000
+    },
+    {
+      "date": "2026-11-14",
+      "name": "Protein bar (chocolate peanut butter)",
+      "portion": "1 bar (60g)",
+      "calories": 220,
+      "createdAtMillis": 1794644314000
+    },
+    {
+      "date": "2026-11-14",
+      "name": "Margherita wood-fired pizza",
+      "portion": "3 slices",
+      "calories": 835,
+      "createdAtMillis": 1794660383000
+    },
+    {
+      "date": "2026-11-15",
+      "name": "Avocado toast with poached eggs",
+      "portion": "2 slices, 2 eggs",
+      "calories": 500,
+      "createdAtMillis": 1794701064000
+    },
+    {
+      "date": "2026-11-15",
+      "name": "Matcha latte (almond milk)",
+      "portion": "12 oz",
+      "calories": 90,
+      "createdAtMillis": 1794710619000
+    },
+    {
+      "date": "2026-11-15",
+      "name": "Beef pho with rice noodles & herbs",
+      "portion": "1 large bowl",
+      "calories": 555,
+      "createdAtMillis": 1794716723000
+    },
+    {
+      "date": "2026-11-15",
+      "name": "Greek yogurt (0% fat)",
+      "portion": "170g",
+      "calories": 100,
+      "createdAtMillis": 1794732489000
+    },
+    {
+      "date": "2026-11-15",
+      "name": "Baked cod with lemon herb quinoa & roasted zucchini",
+      "portion": "200g fish + sides",
+      "calories": 545,
+      "createdAtMillis": 1794742322000
+    },
+    {
+      "date": "2026-11-15",
+      "name": "Honeycrisp apple with peanut butter",
+      "portion": "1 apple, 1 tbsp",
+      "calories": 195,
+      "createdAtMillis": 1794749609000
+    },
+    {
+      "date": "2026-11-16",
+      "name": "Breakfast burrito (eggs, black beans, salsa)",
+      "portion": "1 medium",
+      "calories": 460,
+      "createdAtMillis": 1794789587000
+    },
+    {
+      "date": "2026-11-16",
+      "name": "Lentil soup & half grilled cheese",
+      "portion": "1 bowl, 1/2 sandwich",
+      "calories": 550,
+      "createdAtMillis": 1794807936000
+    },
+    {
+      "date": "2026-11-16",
+      "name": "Dark chocolate (70% cacao)",
+      "portion": "25g",
+      "calories": 135,
+      "createdAtMillis": 1794818587000
+    },
+    {
+      "date": "2026-11-16",
+      "name": "Baked tofu & broccoli peanut noodle bowl",
+      "portion": "1 bowl",
+      "calories": 625,
+      "createdAtMillis": 1794833744000
+    },
+    {
+      "date": "2026-11-17",
+      "name": "Hard-boiled eggs & whole-grain toast",
+      "portion": "2 eggs, 1 slice",
+      "calories": 315,
+      "createdAtMillis": 1794872763000
+    },
+    {
+      "date": "2026-11-17",
+      "name": "Iced Americano",
+      "portion": "16 oz",
+      "calories": 15,
+      "createdAtMillis": 1794883246000
+    },
+    {
+      "date": "2026-11-17",
+      "name": "Grilled shrimp tacos with cabbage slaw",
+      "portion": "3 tacos",
+      "calories": 510,
+      "createdAtMillis": 1794888156000
+    },
+    {
+      "date": "2026-11-17",
+      "name": "Spaghetti Bolognese (lean ground beef)",
+      "portion": "1.5 cups pasta + sauce",
+      "calories": 695,
+      "createdAtMillis": 1794914426000
+    },
+    {
+      "date": "2026-11-17",
+      "name": "String cheese & whole-grain crackers",
+      "portion": "1 stick, 6 crackers",
+      "calories": 190,
+      "createdAtMillis": 1794923754000
+    },
+    {
+      "date": "2026-11-18",
+      "name": "Rolled oats with banana & honey",
+      "portion": "1 bowl (80g dry oats)",
+      "calories": 430,
+      "createdAtMillis": 1794964415000
+    },
+    {
+      "date": "2026-11-18",
+      "name": "Cold brew with splash of milk",
+      "portion": "16 oz",
+      "calories": 35,
+      "createdAtMillis": 1794964811000
+    },
+    {
+      "date": "2026-11-18",
+      "name": "Tofu & vegetable pad thai",
+      "portion": "1 plate (320g)",
+      "calories": 640,
+      "createdAtMillis": 1794980062000
+    },
+    {
+      "date": "2026-11-18",
+      "name": "Dark chocolate (70% cacao)",
+      "portion": "25g",
+      "calories": 150,
+      "createdAtMillis": 1794991170000
+    },
+    {
+      "date": "2026-11-18",
+      "name": "Baked cod with lemon herb quinoa & roasted zucchini",
+      "portion": "200g fish + sides",
+      "calories": 570,
+      "createdAtMillis": 1795001719000
+    },
+    {
+      "date": "2026-11-18",
+      "name": "Protein bar (chocolate peanut butter)",
+      "portion": "1 bar (60g)",
+      "calories": 225,
+      "createdAtMillis": 1795005885000
+    },
+    {
+      "date": "2026-11-19",
+      "name": "Cottage cheese with pineapple & chia seeds",
+      "portion": "220g",
+      "calories": 305,
+      "createdAtMillis": 1795051038000
+    },
+    {
+      "date": "2026-11-19",
+      "name": "Cold brew with splash of milk",
+      "portion": "16 oz",
+      "calories": 35,
+      "createdAtMillis": 1795053142000
+    },
+    {
+      "date": "2026-11-19",
+      "name": "Chicken Caesar salad with croutons",
+      "portion": "1 large bowl",
+      "calories": 525,
+      "createdAtMillis": 1795067105000
+    },
+    {
+      "date": "2026-11-19",
+      "name": "Mixed berries",
+      "portion": "1 cup (150g)",
+      "calories": 85,
+      "createdAtMillis": 1795075992000
+    },
+    {
+      "date": "2026-11-19",
+      "name": "Turkey meatballs with marinara & whole-wheat penne",
+      "portion": "1 bowl",
+      "calories": 685,
+      "createdAtMillis": 1795090628000
+    },
+    {
+      "date": "2026-11-19",
+      "name": "String cheese & whole-grain crackers",
+      "portion": "1 stick, 6 crackers",
+      "calories": 195,
+      "createdAtMillis": 1795089822000
+    },
+    {
+      "date": "2026-11-20",
+      "name": "Avocado toast with poached eggs",
+      "portion": "2 slices, 2 eggs",
+      "calories": 485,
+      "createdAtMillis": 1795134105000
+    },
+    {
+      "date": "2026-11-20",
+      "name": "Cold brew with splash of milk",
+      "portion": "16 oz",
+      "calories": 35,
+      "createdAtMillis": 1795134959000
+    },
+    {
+      "date": "2026-11-20",
+      "name": "Tuna salad wrap with mixed greens",
+      "portion": "1 wrap",
+      "calories": 485,
+      "createdAtMillis": 1795152641000
+    },
+    {
+      "date": "2026-11-20",
+      "name": "Protein bar (chocolate peanut butter)",
+      "portion": "1 bar (60g)",
+      "calories": 215,
+      "createdAtMillis": 1795161529000
+    },
+    {
+      "date": "2026-11-20",
+      "name": "Korean fried chicken & pickled radish",
+      "portion": "6 pieces",
+      "calories": 830,
+      "createdAtMillis": 1795175938000
+    },
+    {
+      "date": "2026-11-20",
+      "name": "Red wine (Cabernet Sauvignon)",
+      "portion": "1 glass (150ml)",
+      "calories": 130,
+      "createdAtMillis": 1795179205000
+    },
+    {
+      "date": "2026-11-21",
+      "name": "French toast with maple syrup",
+      "portion": "2 slices",
+      "calories": 550,
+      "createdAtMillis": 1795222562000
+    },
+    {
+      "date": "2026-11-21",
+      "name": "Matcha latte (almond milk)",
+      "portion": "12 oz",
+      "calories": 90,
+      "createdAtMillis": 1795223909000
+    },
+    {
+      "date": "2026-11-21",
+      "name": "Roast beef sub with provolone & veggies",
+      "portion": "6 inch",
+      "calories": 595,
+      "createdAtMillis": 1795236872000
+    },
+    {
+      "date": "2026-11-21",
+      "name": "Roasted almonds",
+      "portion": "30g",
+      "calories": 180,
+      "createdAtMillis": 1795248646000
+    },
+    {
+      "date": "2026-11-21",
+      "name": "Double cheeseburger & seasoned fries",
+      "portion": "1 burger, medium fries",
+      "calories": 1110,
+      "createdAtMillis": 1795261641000
+    },
+    {
+      "date": "2026-11-22",
+      "name": "Greek yogurt parfait with blueberries & granola",
+      "portion": "250g",
+      "calories": 345,
+      "createdAtMillis": 1795312645000
+    },
+    {
+      "date": "2026-11-22",
+      "name": "Lentil soup & half grilled cheese",
+      "portion": "1 bowl, 1/2 sandwich",
+      "calories": 525,
+      "createdAtMillis": 1795320668000
+    },
+    {
+      "date": "2026-11-22",
+      "name": "Roasted almonds",
+      "portion": "30g",
+      "calories": 165,
+      "createdAtMillis": 1795335328000
+    },
+    {
+      "date": "2026-11-22",
+      "name": "Turkey meatballs with marinara & whole-wheat penne",
+      "portion": "1 bowl",
+      "calories": 685,
+      "createdAtMillis": 1795347466000
+    },
+    {
+      "date": "2026-11-23",
+      "name": "Avocado toast with poached eggs",
+      "portion": "2 slices, 2 eggs",
+      "calories": 485,
+      "createdAtMillis": 1795390159000
+    },
+    {
+      "date": "2026-11-23",
+      "name": "Cold brew with splash of milk",
+      "portion": "16 oz",
+      "calories": 35,
+      "createdAtMillis": 1795402159000
+    },
+    {
+      "date": "2026-11-23",
+      "name": "Beef pho with rice noodles & herbs",
+      "portion": "1 large bowl",
+      "calories": 590,
+      "createdAtMillis": 1795411419000
+    },
+    {
+      "date": "2026-11-23",
+      "name": "Honeycrisp apple with peanut butter",
+      "portion": "1 apple, 1 tbsp",
+      "calories": 190,
+      "createdAtMillis": 1795423658000
+    },
+    {
+      "date": "2026-11-23",
+      "name": "Homemade turkey chili with cheddar",
+      "portion": "1 large bowl (400g)",
+      "calories": 575,
+      "createdAtMillis": 1795438710000
+    },
+    {
+      "date": "2026-11-24",
+      "name": "Hard-boiled eggs & whole-grain toast",
+      "portion": "2 eggs, 1 slice",
+      "calories": 300,
+      "createdAtMillis": 1795485350000
+    },
+    {
+      "date": "2026-11-24",
+      "name": "Flat white",
+      "portion": "8 oz",
+      "calories": 120,
+      "createdAtMillis": 1795482298000
+    },
+    {
+      "date": "2026-11-24",
+      "name": "Beef pho with rice noodles & herbs",
+      "portion": "1 large bowl",
+      "calories": 550,
+      "createdAtMillis": 1795494994000
+    },
+    {
+      "date": "2026-11-24",
+      "name": "Greek yogurt (0% fat)",
+      "portion": "170g",
+      "calories": 105,
+      "createdAtMillis": 1795507663000
+    },
+    {
+      "date": "2026-11-24",
+      "name": "Baked cod with lemon herb quinoa & roasted zucchini",
+      "portion": "200g fish + sides",
+      "calories": 555,
+      "createdAtMillis": 1795518357000
+    },
+    {
+      "date": "2026-11-24",
+      "name": "Steamed edamame pods",
+      "portion": "1 cup",
+      "calories": 140,
+      "createdAtMillis": 1795523546000
+    },
+    {
+      "date": "2026-11-25",
+      "name": "Banana whey protein smoothie",
+      "portion": "450ml",
+      "calories": 400,
+      "createdAtMillis": 1795567561000
+    },
+    {
+      "date": "2026-11-25",
+      "name": "Black coffee",
+      "portion": "",
+      "calories": 5,
+      "createdAtMillis": 1795572817000
+    },
+    {
+      "date": "2026-11-25",
+      "name": "Turkey & swiss sandwich on whole wheat",
+      "portion": "1 sandwich",
+      "calories": 490,
+      "createdAtMillis": 1795585444000
+    },
+    {
+      "date": "2026-11-25",
+      "name": "Whey protein shake with water",
+      "portion": "1 scoop (32g)",
+      "calories": 135,
+      "createdAtMillis": 1795593570000
+    },
+    {
+      "date": "2026-11-25",
+      "name": "Lean beef stir-fry with jasmine rice & bok choy",
+      "portion": "1 plate (400g)",
+      "calories": 670,
+      "createdAtMillis": 1795603748000
+    },
+    {
+      "date": "2026-11-26",
+      "name": "Whole-wheat bagel with cream cheese & smoked salmon",
+      "portion": "1 bagel",
+      "calories": 510,
+      "createdAtMillis": 1795652935000
+    },
+    {
+      "date": "2026-11-26",
+      "name": "Grilled shrimp tacos with cabbage slaw",
+      "portion": "3 tacos",
+      "calories": 520,
+      "createdAtMillis": 1795668115000
+    },
+    {
+      "date": "2026-11-26",
+      "name": "Honeycrisp apple with peanut butter",
+      "portion": "1 apple, 1 tbsp",
+      "calories": 200,
+      "createdAtMillis": 1795681988000
+    },
+    {
+      "date": "2026-11-26",
+      "name": "Chicken tikka masala with basmati rice",
+      "portion": "1 bowl, 3/4 cup rice",
+      "calories": 790,
+      "createdAtMillis": 1795688369000
+    },
+    {
+      "date": "2026-11-27",
+      "name": "Scrambled eggs & sourdough toast",
+      "portion": "3 large eggs, 2 slices",
+      "calories": 490,
+      "createdAtMillis": 1795738354000
+    },
+    {
+      "date": "2026-11-27",
+      "name": "Black coffee",
+      "portion": "",
+      "calories": 5,
+      "createdAtMillis": 1795739124000
+    },
+    {
+      "date": "2026-11-27",
+      "name": "Salmon poke bowl with edamame & avocado",
+      "portion": "1 regular bowl",
+      "calories": 680,
+      "createdAtMillis": 1795754452000
+    },
+    {
+      "date": "2026-11-27",
+      "name": "Whey protein shake with water",
+      "portion": "1 scoop (32g)",
+      "calories": 130,
+      "createdAtMillis": 1795767314000
+    },
+    {
+      "date": "2026-11-27",
+      "name": "Baked Atlantic salmon with sweet potato & asparagus",
+      "portion": "180g salmon + sides",
+      "calories": 640,
+      "createdAtMillis": 1795778415000
+    }
+  ],
+  "weightEntries": [
+    {
+      "date": "2026-08-30",
+      "weightKg": 82.4,
+      "updatedAtMillis": 1788045044000
+    },
+    {
+      "date": "2026-09-01",
+      "weightKg": 82.2,
+      "updatedAtMillis": 1788217984000
+    },
+    {
+      "date": "2026-09-02",
+      "weightKg": 82.3,
+      "updatedAtMillis": 1788304773000
+    },
+    {
+      "date": "2026-09-03",
+      "weightKg": 82.3,
+      "updatedAtMillis": 1788391900000
+    },
+    {
+      "date": "2026-09-04",
+      "weightKg": 82.3,
+      "updatedAtMillis": 1788477105000
+    },
+    {
+      "date": "2026-09-05",
+      "weightKg": 82.0,
+      "updatedAtMillis": 1788563286000
+    },
+    {
+      "date": "2026-09-08",
+      "weightKg": 81.7,
+      "updatedAtMillis": 1788824016000
+    },
+    {
+      "date": "2026-09-09",
+      "weightKg": 81.7,
+      "updatedAtMillis": 1788909188000
+    },
+    {
+      "date": "2026-09-10",
+      "weightKg": 81.9,
+      "updatedAtMillis": 1788996736000
+    },
+    {
+      "date": "2026-09-14",
+      "weightKg": 81.4,
+      "updatedAtMillis": 1789342399000
+    },
+    {
+      "date": "2026-09-15",
+      "weightKg": 81.4,
+      "updatedAtMillis": 1789428050000
+    },
+    {
+      "date": "2026-09-16",
+      "weightKg": 81.4,
+      "updatedAtMillis": 1789513781000
+    },
+    {
+      "date": "2026-09-17",
+      "weightKg": 81.6,
+      "updatedAtMillis": 1789600948000
+    },
+    {
+      "date": "2026-09-21",
+      "weightKg": 81.1,
+      "updatedAtMillis": 1789946996000
+    },
+    {
+      "date": "2026-09-22",
+      "weightKg": 81.3,
+      "updatedAtMillis": 1790033363000
+    },
+    {
+      "date": "2026-09-29",
+      "weightKg": 80.7,
+      "updatedAtMillis": 1790638058000
+    },
+    {
+      "date": "2026-10-02",
+      "weightKg": 80.6,
+      "updatedAtMillis": 1790896516000
+    },
+    {
+      "date": "2026-10-05",
+      "weightKg": 80.7,
+      "updatedAtMillis": 1791156732000
+    },
+    {
+      "date": "2026-10-06",
+      "weightKg": 80.6,
+      "updatedAtMillis": 1791241713000
+    },
+    {
+      "date": "2026-10-09",
+      "weightKg": 80.1,
+      "updatedAtMillis": 1791501474000
+    },
+    {
+      "date": "2026-10-11",
+      "weightKg": 80.1,
+      "updatedAtMillis": 1791674033000
+    },
+    {
+      "date": "2026-10-15",
+      "weightKg": 79.8,
+      "updatedAtMillis": 1792019348000
+    },
+    {
+      "date": "2026-10-18",
+      "weightKg": 79.9,
+      "updatedAtMillis": 1792279735000
+    },
+    {
+      "date": "2026-10-19",
+      "weightKg": 79.7,
+      "updatedAtMillis": 1792365342000
+    },
+    {
+      "date": "2026-10-21",
+      "weightKg": 79.7,
+      "updatedAtMillis": 1792537505000
+    },
+    {
+      "date": "2026-10-23",
+      "weightKg": 79.4,
+      "updatedAtMillis": 1792711634000
+    },
+    {
+      "date": "2026-10-24",
+      "weightKg": 79.5,
+      "updatedAtMillis": 1792797665000
+    },
+    {
+      "date": "2026-10-25",
+      "weightKg": 79.2,
+      "updatedAtMillis": 1792884580000
+    },
+    {
+      "date": "2026-10-26",
+      "weightKg": 79.3,
+      "updatedAtMillis": 1792970570000
+    },
+    {
+      "date": "2026-10-27",
+      "weightKg": 79.2,
+      "updatedAtMillis": 1793057658000
+    },
+    {
+      "date": "2026-10-28",
+      "weightKg": 79.1,
+      "updatedAtMillis": 1793142582000
+    },
+    {
+      "date": "2026-10-30",
+      "weightKg": 79.3,
+      "updatedAtMillis": 1793315803000
+    },
+    {
+      "date": "2026-10-31",
+      "weightKg": 79.3,
+      "updatedAtMillis": 1793401793000
+    },
+    {
+      "date": "2026-11-01",
+      "weightKg": 79.1,
+      "updatedAtMillis": 1793488779000
+    },
+    {
+      "date": "2026-11-05",
+      "weightKg": 78.8,
+      "updatedAtMillis": 1793834290000
+    },
+    {
+      "date": "2026-11-06",
+      "weightKg": 79.0,
+      "updatedAtMillis": 1793920194000
+    },
+    {
+      "date": "2026-11-07",
+      "weightKg": 78.6,
+      "updatedAtMillis": 1794007327000
+    },
+    {
+      "date": "2026-11-08",
+      "weightKg": 78.8,
+      "updatedAtMillis": 1794094330000
+    },
+    {
+      "date": "2026-11-09",
+      "weightKg": 78.7,
+      "updatedAtMillis": 1794180033000
+    },
+    {
+      "date": "2026-11-10",
+      "weightKg": 78.8,
+      "updatedAtMillis": 1794266517000
+    },
+    {
+      "date": "2026-11-12",
+      "weightKg": 78.2,
+      "updatedAtMillis": 1794439449000
+    },
+    {
+      "date": "2026-11-14",
+      "weightKg": 78.2,
+      "updatedAtMillis": 1794612215000
+    },
+    {
+      "date": "2026-11-15",
+      "weightKg": 78.5,
+      "updatedAtMillis": 1794697760000
+    },
+    {
+      "date": "2026-11-16",
+      "weightKg": 78.1,
+      "updatedAtMillis": 1794785150000
+    },
+    {
+      "date": "2026-11-18",
+      "weightKg": 78.1,
+      "updatedAtMillis": 1794957622000
+    },
+    {
+      "date": "2026-11-19",
+      "weightKg": 78.3,
+      "updatedAtMillis": 1795043560000
+    },
+    {
+      "date": "2026-11-20",
+      "weightKg": 78.1,
+      "updatedAtMillis": 1795129859000
+    },
+    {
+      "date": "2026-11-21",
+      "weightKg": 78.0,
+      "updatedAtMillis": 1795217352000
+    },
+    {
+      "date": "2026-11-22",
+      "weightKg": 78.0,
+      "updatedAtMillis": 1795303004000
+    },
+    {
+      "date": "2026-11-23",
+      "weightKg": 78.0,
+      "updatedAtMillis": 1795390273000
+    },
+    {
+      "date": "2026-11-24",
+      "weightKg": 77.7,
+      "updatedAtMillis": 1795475195000
+    },
+    {
+      "date": "2026-11-25",
+      "weightKg": 78.0,
+      "updatedAtMillis": 1795562726000
+    },
+    {
+      "date": "2026-11-26",
+      "weightKg": 77.8,
+      "updatedAtMillis": 1795648947000
+    },
+    {
+      "date": "2026-11-27",
+      "weightKg": 77.6,
+      "updatedAtMillis": 1795735162000
+    }
+  ]
+}

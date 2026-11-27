@@ -7,6 +7,7 @@ import org.json.JSONObject
 import java.io.OutputStreamWriter
 import java.net.HttpURLConnection
 import java.net.URL
+import java.util.Locale
 
 data class ParsedFoodItem(
     val id: Long,
@@ -128,7 +129,7 @@ class GeminiCalorieClient {
     }
 
     companion object {
-        const val DEFAULT_MODEL = "gemini-2.5-flash"
+        const val DEFAULT_MODEL = "gemini-3.5-flash-lite"
         private val VALID_MODEL_REGEX = Regex("^[A-Za-z0-9._-]+$")
 
         fun normalizeModelId(raw: String): String {
@@ -138,6 +139,18 @@ class GeminiCalorieClient {
                 "Invalid Gemini model ID \"$cleaned\". Use IDs like gemini-3.5-flash-lite or gemini-2.5-flash."
             }
             return cleaned
+        }
+
+        fun formatModelDisplayName(modelId: String): String {
+            val cleaned = modelId.trim().removePrefix("models/").ifEmpty { DEFAULT_MODEL }
+            return cleaned
+                .split('-', '_', ' ')
+                .filter { it.isNotEmpty() }
+                .joinToString(" ") { token ->
+                    token.replaceFirstChar { ch ->
+                        if (ch.isLowerCase()) ch.titlecase(Locale.US) else ch.toString()
+                    }
+                }
         }
 
         fun extractCandidateText(apiResponseJson: String): String {

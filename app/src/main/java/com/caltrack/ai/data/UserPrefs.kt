@@ -18,7 +18,7 @@ import kotlinx.coroutines.flow.map
 
 private val Context.dataStore by preferencesDataStore(name = "caltrack_prefs")
 
-const val DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
+const val DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
 
 data class UserProfile(
     val onboardingCompleted: Boolean = false,
