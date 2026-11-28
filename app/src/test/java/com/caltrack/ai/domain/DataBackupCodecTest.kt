@@ -89,4 +89,46 @@ class DataBackupCodecTest {
         assertTrue(DataBackupCodec.importAuto("date,name,portion,calories\n").isFailure)
         assertTrue(DataBackupCodec.importAuto("{}").isFailure)
     }
+
+    @Test
+    fun exportCsvNeutralizesSpreadsheetFormulaPrefixes() {
+        val day = LocalDate.of(2026, 11, 23).toEpochDay()
+        val entries = listOf(
+            CalorieEntry(dateEpochDay = day, name = "=HYPERLINK(\"https://example.com\",\"x\")", portion = "+100g", calories = 200),
+            CalorieEntry(dateEpochDay = day, name = "-Oats", portion = "@bowl", calories = 150)
+        )
+
+        val csv = DataBackupCodec.exportCsv(entries)
+        assertTrue(csv.contains("\"'=HYPERLINK(\"\"https://example.com\"\",\"\"x\"\")\""))
+        assertTrue(csv.contains(",'+100g,"))
+        assertTrue(csv.contains(",'-Oats,'@bowl,"))
+    }
+
+    @Test
+    fun importEnforcesFirestoreSchemaBounds() {
+        val longName = "A".repeat(400)
+        val longPortion = "B".repeat(250)
+        val json = """
+            {
+              "version": 1,
+              "calorieEntries": [
+                {"date": "1969-12-31", "name": "Too old", "portion": "1", "calories": 100, "createdAtMillis": 1000},
+                {"date": "2026-11-23", "name": "Too high kcal", "portion": "1", "calories": 100001, "createdAtMillis": 1000},
+                {"date": "2026-11-23", "name": "$longName", "portion": "$longPortion", "calories": 500, "createdAtMillis": -50}
+              ],
+              "weightEntries": [
+                {"date": "1969-12-31", "weightKg": 70.0, "updatedAtMillis": 1000},
+                {"date": "2026-11-23", "weightKg": 70.0, "updatedAtMillis": -10}
+              ]
+            }
+        """.trimIndent()
+
+        val parsed = DataBackupCodec.importAuto(json).getOrThrow()
+        assertEquals(1, parsed.calorieEntries.size)
+        assertEquals(300, parsed.calorieEntries.single().name.length)
+        assertEquals(200, parsed.calorieEntries.single().portion.length)
+        assertEquals(0L, parsed.calorieEntries.single().createdAtMillis)
+        assertEquals(1, parsed.weightEntries.size)
+        assertEquals(0L, parsed.weightEntries.single().updatedAtMillis)
+    }
 }

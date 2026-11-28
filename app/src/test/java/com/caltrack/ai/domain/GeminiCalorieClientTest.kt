@@ -76,4 +76,21 @@ class GeminiCalorieClientTest {
         assertEquals("Gemini 2.5 Pro", GeminiCalorieClient.formatModelDisplayName("models/gemini-2.5-pro"))
         assertEquals("Gemini 3.5 Flash Lite", GeminiCalorieClient.formatModelDisplayName("   "))
     }
+
+    @Test
+    fun `clamps oversized llm fields and rejects non-finite calories`() {
+        val longName = "X".repeat(350)
+        val longPortion = "Y".repeat(250)
+        val raw = """
+            {"items":[
+              {"name":"$longName","portion":"$longPortion","calories":250000},
+              {"name":"Bad","portion":"1","calories":1e400}
+            ]}
+        """.trimIndent()
+        val items = GeminiCalorieClient.parseFoodItemsJson(raw)
+        assertEquals(1, items.size)
+        assertEquals(300, items[0].name.length)
+        assertEquals(200, items[0].portion.length)
+        assertEquals(100_000, items[0].calories)
+    }
 }

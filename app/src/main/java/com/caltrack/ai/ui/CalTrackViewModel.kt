@@ -209,9 +209,9 @@ class CalTrackViewModel(
                 items.mapIndexed { idx, item ->
                     CalorieEntry(
                         dateEpochDay = epochDay,
-                        name = item.name.trim(),
-                        portion = item.portion.trim().ifEmpty { "1 serving" },
-                        calories = item.calories.coerceAtLeast(0),
+                        name = item.name.trim().take(300),
+                        portion = item.portion.trim().ifEmpty { "1 serving" }.take(200),
+                        calories = item.calories.coerceIn(0, 100_000),
                         createdAtMillis = now + idx
                     )
                 }
@@ -223,7 +223,7 @@ class CalTrackViewModel(
     }
 
     fun addManualEntry(name: String, portion: String, calories: Int) {
-        val cleanName = name.trim()
+        val cleanName = name.trim().take(300)
         if (cleanName.isEmpty()) return
         val epochDay = selectedDateFlow.value.toEpochDay()
         viewModelScope.launch {
@@ -231,8 +231,8 @@ class CalTrackViewModel(
                 CalorieEntry(
                     dateEpochDay = epochDay,
                     name = cleanName,
-                    portion = portion.trim(),
-                    calories = calories.coerceAtLeast(0)
+                    portion = portion.trim().take(200),
+                    calories = calories.coerceIn(0, 100_000)
                 )
             )
             scheduleCloudSync()
@@ -240,8 +240,17 @@ class CalTrackViewModel(
     }
 
     fun updateEntry(entry: CalorieEntry) {
+        val cleanName = entry.name.trim().take(300)
+        if (cleanName.isEmpty()) return
         viewModelScope.launch {
-            dao.update(entry.copy(updatedAtMillis = System.currentTimeMillis()))
+            dao.update(
+                entry.copy(
+                    name = cleanName,
+                    portion = entry.portion.trim().take(200),
+                    calories = entry.calories.coerceIn(0, 100_000),
+                    updatedAtMillis = System.currentTimeMillis()
+                )
+            )
             scheduleCloudSync()
         }
     }

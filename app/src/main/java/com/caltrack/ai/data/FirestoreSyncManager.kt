@@ -160,6 +160,8 @@ class FirestoreSyncManager(
         return try {
             user.reload().await()
             if (user.isEmailVerified) {
+                // Force-refresh ID token so Firestore rules see email_verified == true immediately.
+                user.getIdToken(true).await()
                 finishAuthAndSync()
             } else {
                 val msg = "Email not verified yet. Open the link in your inbox (check spam too), then try again."
@@ -378,8 +380,12 @@ class FirestoreSyncManager(
     suspend fun uploadEncryptedApiKey(apiKey: String, passphrase: String): Result<String> {
         val firebaseAuth = auth ?: return Result.failure(IllegalStateException(NOT_CONFIGURED_MSG))
         val db = firestore ?: return Result.failure(IllegalStateException(NOT_CONFIGURED_MSG))
-        val uid = firebaseAuth.currentUser?.uid
+        val user = firebaseAuth.currentUser
             ?: return Result.failure(IllegalStateException("Sign in to sync your API key."))
+        if (!user.isEmailVerified) {
+            return Result.failure(IllegalStateException("Verify your email address before syncing your API key."))
+        }
+        val uid = user.uid
 
         return runCatching {
             val envelope = withContext(Dispatchers.Default) {
@@ -406,8 +412,12 @@ class FirestoreSyncManager(
     suspend fun restoreEncryptedApiKey(passphrase: String): Result<String> {
         val firebaseAuth = auth ?: return Result.failure(IllegalStateException(NOT_CONFIGURED_MSG))
         val db = firestore ?: return Result.failure(IllegalStateException(NOT_CONFIGURED_MSG))
-        val uid = firebaseAuth.currentUser?.uid
+        val user = firebaseAuth.currentUser
             ?: return Result.failure(IllegalStateException("Sign in to restore your API key."))
+        if (!user.isEmailVerified) {
+            return Result.failure(IllegalStateException("Verify your email address before restoring your API key."))
+        }
+        val uid = user.uid
 
         return runCatching {
             val snap = withContext(Dispatchers.IO) {
@@ -437,8 +447,12 @@ class FirestoreSyncManager(
     suspend fun deleteSyncedApiKey(): Result<String> {
         val firebaseAuth = auth ?: return Result.failure(IllegalStateException(NOT_CONFIGURED_MSG))
         val db = firestore ?: return Result.failure(IllegalStateException(NOT_CONFIGURED_MSG))
-        val uid = firebaseAuth.currentUser?.uid
+        val user = firebaseAuth.currentUser
             ?: return Result.failure(IllegalStateException("Sign in to manage synced API keys."))
+        if (!user.isEmailVerified) {
+            return Result.failure(IllegalStateException("Verify your email address before managing synced API keys."))
+        }
+        val uid = user.uid
 
         return runCatching {
             withContext(Dispatchers.IO) {

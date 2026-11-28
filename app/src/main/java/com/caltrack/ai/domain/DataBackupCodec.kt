@@ -16,6 +16,11 @@ data class BackupPayload(
 
 object DataBackupCodec {
     private const val BACKUP_VERSION = 1
+    private const val MAX_NAME_LENGTH = 300
+    private const val MAX_PORTION_LENGTH = 200
+    private const val MAX_CALORIES = 100_000
+    private const val MIN_EPOCH_DAY = 0L
+    private const val MAX_EPOCH_DAY = 100_000L
 
     fun exportJson(
         profile: UserProfile,
@@ -113,14 +118,16 @@ object DataBackupCodec {
             for (i in 0 until caloriesArr.length()) {
                 val obj = caloriesArr.optJSONObject(i) ?: continue
                 val date = runCatching { LocalDate.parse(obj.optString("date")) }.getOrNull() ?: continue
-                val name = obj.optString("name", "").trim()
-                val portion = obj.optString("portion", "").trim()
+                val epochDay = date.toEpochDay()
+                if (epochDay !in MIN_EPOCH_DAY..MAX_EPOCH_DAY) continue
+                val name = obj.optString("name", "").trim().take(MAX_NAME_LENGTH)
+                val portion = obj.optString("portion", "").trim().take(MAX_PORTION_LENGTH)
                 val kcal = obj.optInt("calories", -1)
-                if (name.isEmpty() || kcal < 0) continue
-                val createdAt = obj.optLong("createdAtMillis", System.currentTimeMillis() + i)
+                if (name.isEmpty() || kcal !in 0..MAX_CALORIES) continue
+                val createdAt = obj.optLong("createdAtMillis", System.currentTimeMillis() + i).coerceAtLeast(0L)
                 calories.add(
                     CalorieEntry(
-                        dateEpochDay = date.toEpochDay(),
+                        dateEpochDay = epochDay,
                         name = name,
                         portion = portion,
                         calories = kcal,
@@ -136,12 +143,14 @@ object DataBackupCodec {
             for (i in 0 until weightsArr.length()) {
                 val obj = weightsArr.optJSONObject(i) ?: continue
                 val date = runCatching { LocalDate.parse(obj.optString("date")) }.getOrNull() ?: continue
+                val epochDay = date.toEpochDay()
+                if (epochDay !in MIN_EPOCH_DAY..MAX_EPOCH_DAY) continue
                 val kg = obj.optDouble("weightKg", Double.NaN)
                 if (kg.isNaN() || kg !in 20.0..400.0) continue
-                val updatedAt = obj.optLong("updatedAtMillis", System.currentTimeMillis() + i)
+                val updatedAt = obj.optLong("updatedAtMillis", System.currentTimeMillis() + i).coerceAtLeast(0L)
                 weights.add(
                     WeightEntry(
-                        dateEpochDay = date.toEpochDay(),
+                        dateEpochDay = epochDay,
                         weightKg = kg,
                         updatedAtMillis = updatedAt
                     )
@@ -164,13 +173,16 @@ object DataBackupCodec {
             val dateStr = cols[0].trim()
             if (idx == 0 && dateStr.equals("date", ignoreCase = true)) return@forEachIndexed
             val date = runCatching { LocalDate.parse(dateStr) }.getOrNull() ?: return@forEachIndexed
-            val name = cols[1].trim()
-            val portion = cols[2].trim()
-            val kcal = cols[3].trim().toDoubleOrNull()?.toInt() ?: return@forEachIndexed
-            if (name.isEmpty() || kcal < 0) return@forEachIndexed
+            val epochDay = date.toEpochDay()
+            if (epochDay !in MIN_EPOCH_DAY..MAX_EPOCH_DAY) return@forEachIndexed
+            val name = cols[1].trim().take(MAX_NAME_LENGTH)
+            val portion = cols[2].trim().take(MAX_PORTION_LENGTH)
+            val rawKcal = cols[3].trim().toDoubleOrNull()?.takeIf { it.isFinite() } ?: return@forEachIndexed
+            val kcal = rawKcal.toInt()
+            if (name.isEmpty() || kcal !in 0..MAX_CALORIES) return@forEachIndexed
             entries.add(
                 CalorieEntry(
-                    dateEpochDay = date.toEpochDay(),
+                    dateEpochDay = epochDay,
                     name = name,
                     portion = portion,
                     calories = kcal,
@@ -185,9 +197,13 @@ object DataBackupCodec {
     }
 
     private fun escapeCsv(value: String): String {
-        val needsQuotes = value.any { it == ',' || it == '"' || it == '\n' || it == '\r' }
-        return if (needsQuotes) "\"${value.replace("\"", "\"\"")}\"" else value
+        // Prefix spreadsheet formula triggers so exported CSV cells cannot execute when opened in Excel/Sheets.
+        val safe = if (value.isNotEmpty() && value[0] in FORMULA_PREFIXES) "'$value" else value
+        val needsQuotes = safe.any { it == ',' || it == '"' || it == '\n' || it == '\r' }
+        return if (needsQuotes) "\"${safe.replace("\"", "\"\"")}\"" else safe
     }
+
+    private val FORMULA_PREFIXES = charArrayOf('=', '+', '-', '@', '\t', '\r')
 
     private fun parseCsvRows(text: String): List<List<String>> {
         val rows = mutableListOf<List<String>>()

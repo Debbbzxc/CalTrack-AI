@@ -39,9 +39,9 @@
 - **Inline review & manual entry** — Edit, adjust, or remove AI-parsed items before saving, or add/edit entries manually.
 - **TDEE & goal calculator** — Onboarding wizard calculates BMR, TDEE, and daily calorie targets (Lose / Maintain / Gain) in Metric or Imperial units.
 - **Daily dashboard & 7-day history** — Track progress with the `CalorieRing` gauge, browse previous days, and log body weight trends.
-- **Offline-first with cloud sync** — Local persistence via Room & DataStore, with optional Firebase Auth (Email/Password & Google Sign-In) and Firestore sync.
+- **Offline-first with cloud sync** — Local persistence via Room & DataStore (excluded from Android cloud backup/device transfer), with optional Firebase Auth (verified Email/Password & Google Sign-In) and Firestore sync.
 - **Zero-knowledge API key sync** — Optionally sync your Gemini API key across devices using client-side PBKDF2-HMAC-SHA256 + AES-256-GCM encryption.
-- **Backup & export** — Export your data to JSON or CSV and restore from backups anytime.
+- **Backup & export** — Export your data to JSON or CSV (with spreadsheet formula sanitization) and restore from backups anytime.
 - **Material 3 light & dark themes** — Adaptive Emerald & Citrus Amber palette with frosted-glass bars (via Haze), following the official brand guidelines.
 
 ## Tech Stack
@@ -72,10 +72,11 @@
    sdk.dir=/path/to/Android/Sdk
    GEMINI_API_KEY=your_gemini_api_key_here
    ```
+   *(Optional for debug builds; release builds intentionally leave `BuildConfig.GEMINI_API_KEY` empty so keys are never embedded in distributed APKs — users enter their own key in **Settings**.)*
 
 3. *(Optional)* Enable Firebase Auth & Firestore sync:
    - Place your Firebase `google-services.json` in `app/google-services.json` (the Gradle build skips the Google Services plugin automatically if this file is absent).
-   - Deploy the included security rules from [`firestore.rules`](firestore.rules).
+   - Deploy the included security rules from [`firestore.rules`](firestore.rules) (enforces verified-email, owner-only access and field validation).
 
 4. Build and run unit tests:
    ```bash

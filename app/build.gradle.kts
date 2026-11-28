@@ -19,6 +19,8 @@ val localProps = Properties().apply {
     }
 }
 val geminiApiKey = (localProps.getProperty("GEMINI_API_KEY") ?: System.getenv("GEMINI_API_KEY") ?: "")
+    .replace("\r", "")
+    .replace("\n", "")
     .replace("\\", "\\\\")
     .replace("\"", "\\\"")
 
@@ -39,8 +41,8 @@ android {
         applicationId = "com.caltrack.ai"
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
-        versionName = "1.1.0"
+        versionCode = 5
+        versionName = "1.2.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "GEMINI_API_KEY", "\"$geminiApiKey\"")
@@ -59,6 +61,8 @@ android {
 
     buildTypes {
         release {
+            // Never embed developer/operator local.properties or env GEMINI_API_KEY into distributed release APKs.
+            buildConfigField("String", "GEMINI_API_KEY", "\"\"")
             isMinifyEnabled = false
             if (hasReleaseSigning) {
                 signingConfig = signingConfigs.getByName("release")

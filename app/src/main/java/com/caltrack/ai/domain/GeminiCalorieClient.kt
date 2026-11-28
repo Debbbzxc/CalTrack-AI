@@ -131,6 +131,9 @@ class GeminiCalorieClient {
     companion object {
         const val DEFAULT_MODEL = "gemini-3.5-flash-lite"
         private val VALID_MODEL_REGEX = Regex("^[A-Za-z0-9._-]+$")
+        private const val MAX_NAME_LENGTH = 300
+        private const val MAX_PORTION_LENGTH = 200
+        private const val MAX_CALORIES = 100_000
 
         fun normalizeModelId(raw: String): String {
             val cleaned = raw.trim().removePrefix("models/")
@@ -186,16 +189,16 @@ class GeminiCalorieClient {
             val result = mutableListOf<ParsedFoodItem>()
             for (i in 0 until itemsArray.length()) {
                 val obj = itemsArray.optJSONObject(i) ?: continue
-                val name = obj.optString("name", "").trim()
-                val portion = obj.optString("portion", "").trim()
+                val name = obj.optString("name", "").trim().take(MAX_NAME_LENGTH)
+                val portion = obj.optString("portion", "").trim().take(MAX_PORTION_LENGTH)
                 val calories = obj.optDouble("calories", Double.NaN)
-                if (name.isNotEmpty() && !calories.isNaN() && calories >= 0) {
+                if (name.isNotEmpty() && calories.isFinite() && calories >= 0.0) {
                     result.add(
                         ParsedFoodItem(
                             id = baseId + i,
                             name = name,
                             portion = portion.ifEmpty { "1 serving" },
-                            calories = calories.toInt()
+                            calories = calories.toInt().coerceIn(0, MAX_CALORIES)
                         )
                     )
                 }

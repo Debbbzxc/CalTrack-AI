@@ -5,9 +5,8 @@ rules_version = '2';
 // ===============================================================
 //
 // All user data is scoped under /users/{userId} and accessible only
-// to the authenticated owner (request.auth.uid == userId).
-// Email verification is intentionally not required because the app's
-// email/password signup flow does not yet include email verification.
+// to the authenticated owner (request.auth.uid == userId) with a
+// verified email address (request.auth.token.email_verified == true).
 //
 // Document: /users/{userId}/meta/profile
 // Fields (all required, no extraneous fields):
@@ -35,7 +34,7 @@ rules_version = '2';
 //
 // Collection: /users/{userId}/weightEntries/{dayId}
 // Fields (all required, no extraneous fields):
-//   - dateEpochDay: int (0..100000, immutable on update)
+//   - dateEpochDay: int (0..100000, string(dateEpochDay) must equal dayId, immutable on update)
 //   - weightKg: number (10..500)
 //   - updatedAtMillis: int (>= 0)
 //   - deletedAtMillis: null | int (>= 0)
@@ -65,7 +64,9 @@ service cloud.firestore {
     }
 
     function isOwner(userId) {
-      return isAuthenticated() && request.auth.uid == userId;
+      return isAuthenticated() &&
+             request.auth.uid == userId &&
+             request.auth.token.email_verified == true;
     }
 
     function hasExactFields(data, fields) {
@@ -135,7 +136,7 @@ service cloud.firestore {
              isValidOptionalTimestampMillis(data.deletedAtMillis);
     }
 
-    function isValidWeightEntry(data) {
+    function isValidWeightEntry(data, dayId) {
       return hasExactFields(data, [
                'dateEpochDay',
                'weightKg',
@@ -143,6 +144,7 @@ service cloud.firestore {
                'deletedAtMillis'
              ]) &&
              data.dateEpochDay is int && data.dateEpochDay >= 0 && data.dateEpochDay <= 100000 &&
+             dayId == string(data.dateEpochDay) &&
              data.weightKg is number && data.weightKg >= 10 && data.weightKg <= 500 &&
              data.updatedAtMillis is int && data.updatedAtMillis >= 0 &&
              isValidOptionalTimestampMillis(data.deletedAtMillis);
@@ -189,9 +191,9 @@ service cloud.firestore {
 
       match /weightEntries/{dayId} {
         allow read, delete: if isOwner(userId);
-        allow create: if isOwner(userId) && isValidWeightEntry(request.resource.data);
+        allow create: if isOwner(userId) && isValidWeightEntry(request.resource.data, dayId);
         allow update: if isOwner(userId) &&
-                         isValidWeightEntry(request.resource.data) &&
+                         isValidWeightEntry(request.resource.data, dayId) &&
                          areImmutableFieldsUnchanged(['dateEpochDay']);
       }
 
