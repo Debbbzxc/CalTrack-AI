@@ -23,10 +23,6 @@
   Download the latest APK from <a href="https://github.com/Debbbzxc/CalTrack-AI/releases/latest">GitHub Releases</a> or install &amp; auto-update via <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Debbbzxc/CalTrack-AI">Obtainium</a>.
 </p>
 
----
-
-https://github.com/user-attachments/assets/74533a26-c80a-4046-8c91-661d348f4953
-
 ## Screenshots
 
 <p align="center">
