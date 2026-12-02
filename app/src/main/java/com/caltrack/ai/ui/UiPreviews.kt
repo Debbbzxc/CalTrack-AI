@@ -94,6 +94,7 @@ fun DashboardPreview() {
 }
 
 @Preview(name = "History Calories", showSystemUi = true)
+@Preview(name = "History Calories Dark", uiMode = Configuration.UI_MODE_NIGHT_YES, showSystemUi = true)
 @Composable
 fun HistoryPreview() {
     CalTrackTheme {
@@ -124,6 +125,7 @@ fun HistoryPreview() {
 }
 
 @Preview(name = "History Weight", showSystemUi = true)
+@Preview(name = "History Weight Dark", uiMode = Configuration.UI_MODE_NIGHT_YES, showSystemUi = true)
 @Composable
 fun HistoryWeightPreview() {
     CalTrackTheme {
