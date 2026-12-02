@@ -413,14 +413,16 @@ fun AuthScreen(
                                 localError = null
                             },
                             enabled = !cloudSync.isSyncing,
-                            modifier = Modifier.align(Alignment.CenterHorizontally)
+                            modifier = Modifier.fillMaxWidth()
                         ) {
                             Text(
-                                if (isSignUpMode) {
+                                text = if (isSignUpMode) {
                                     "Already have an account? Sign In"
                                 } else {
                                     "Don't have an account? Create Account"
-                                }
+                                },
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.fillMaxWidth()
                             )
                         }
                     }

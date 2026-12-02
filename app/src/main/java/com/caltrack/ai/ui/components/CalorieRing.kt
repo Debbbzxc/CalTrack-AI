@@ -44,7 +44,8 @@ import kotlin.math.roundToInt
 fun CalorieRingCard(
     consumed: Int,
     goal: Int,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    headerContent: (@Composable () -> Unit)? = null
 ) {
     val safeGoal = goal.coerceAtLeast(1)
     val rawProgress = consumed.toFloat() / safeGoal.toFloat()
@@ -88,9 +89,18 @@ fun CalorieRingCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 22.dp),
+                .padding(
+                    start = 20.dp,
+                    end = 20.dp,
+                    top = if (headerContent != null) 16.dp else 22.dp,
+                    bottom = 22.dp
+                ),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            if (headerContent != null) {
+                headerContent()
+                Spacer(modifier = Modifier.height(16.dp))
+            }
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier

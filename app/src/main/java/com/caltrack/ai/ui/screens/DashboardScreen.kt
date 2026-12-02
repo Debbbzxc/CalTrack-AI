@@ -203,65 +203,50 @@ fun DashboardScreen(
                         .fillMaxWidth()
                         .padding(horizontal = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Row(
-                        modifier = Modifier.weight(1f),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    Box(
+                        modifier = Modifier
+                            .size(56.dp)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(EmeraldPrimary),
+                        contentAlignment = Alignment.Center
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .size(56.dp)
-                                .clip(RoundedCornerShape(14.dp))
-                                .background(EmeraldPrimary),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Image(
-                                painter = painterResource(R.drawable.ic_caltrack_mark),
-                                contentDescription = "CalTrack AI",
-                                modifier = Modifier.size(34.dp)
-                            )
-                        }
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = dateLabel,
-                                style = MaterialTheme.typography.displayLarge,
-                                color = MaterialTheme.colorScheme.onBackground,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                            Spacer(modifier = Modifier.height(2.dp))
-                            Text(
-                                text = dateSubLabel,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = if (isToday) {
-                                    MaterialTheme.colorScheme.onSurfaceVariant
-                                } else {
-                                    MaterialTheme.colorScheme.primary
-                                },
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = if (!isToday) {
-                                    Modifier
-                                        .clip(RoundedCornerShape(8.dp))
-                                        .clickable(onClick = onJumpToToday)
-                                        .padding(vertical = 2.dp)
-                                } else {
-                                    Modifier
-                                }
-                            )
-                        }
+                        Image(
+                            painter = painterResource(R.drawable.ic_caltrack_mark),
+                            contentDescription = "CalTrack AI",
+                            modifier = Modifier.size(34.dp)
+                        )
                     }
-                    Spacer(modifier = Modifier.width(12.dp))
-                    DateStepperCapsule(
-                        hazeState = hazeState,
-                        dateLabel = dateLabel,
-                        isToday = isToday,
-                        canGoNext = state.selectedDate < today,
-                        onShiftDate = onShiftDate,
-                        onJumpToToday = onJumpToToday
-                    )
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = dateLabel,
+                            style = MaterialTheme.typography.displayLarge,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = dateSubLabel,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = if (isToday) {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            } else {
+                                MaterialTheme.colorScheme.primary
+                            },
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = if (!isToday) {
+                                Modifier
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .clickable(onClick = onJumpToToday)
+                                    .padding(vertical = 2.dp)
+                            } else {
+                                Modifier
+                            }
+                        )
+                    }
                 }
                 Spacer(modifier = Modifier.height(14.dp))
             }
@@ -269,7 +254,17 @@ fun DashboardScreen(
             item(key = "ring") {
                 CalorieRingCard(
                     consumed = state.totalCaloriesToday,
-                    goal = state.profile.dailyGoal
+                    goal = state.profile.dailyGoal,
+                    headerContent = {
+                        DateStepperCapsule(
+                            hazeState = null,
+                            dateLabel = dateLabel,
+                            isToday = isToday,
+                            canGoNext = state.selectedDate < today,
+                            onShiftDate = onShiftDate,
+                            onJumpToToday = onJumpToToday
+                        )
+                    }
                 )
                 Spacer(modifier = Modifier.height(16.dp))
             }
@@ -434,22 +429,33 @@ private fun DashboardTopBar(
 
 @Composable
 private fun DateStepperCapsule(
-    hazeState: HazeState,
+    hazeState: HazeState?,
     dateLabel: String,
     isToday: Boolean,
     canGoNext: Boolean,
     onShiftDate: (Long) -> Unit,
-    onJumpToToday: () -> Unit
+    onJumpToToday: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
+    val capsuleShape = RoundedCornerShape(999.dp)
+    val surfaceModifier = if (hazeState != null) {
+        Modifier.liquidGlassSurface(
+            hazeState = hazeState,
+            shape = capsuleShape,
+            elevated = true
+        )
+    } else {
+        Modifier
+            .clip(capsuleShape)
+            .background(MaterialTheme.colorScheme.surfaceContainer)
+    }
+
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
+        modifier = modifier
+            .width(216.dp)
             .height(44.dp)
-            .liquidGlassSurface(
-                hazeState = hazeState,
-                shape = RoundedCornerShape(999.dp),
-                elevated = true
-            )
+            .then(surfaceModifier)
             .padding(horizontal = 2.dp)
     ) {
         IconButton(
@@ -466,15 +472,19 @@ private fun DateStepperCapsule(
             text = dateLabel,
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = FontWeight.SemiBold,
+            textAlign = TextAlign.Center,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
             color = if (isToday) {
                 MaterialTheme.colorScheme.onSurface
             } else {
                 MaterialTheme.colorScheme.primary
             },
             modifier = Modifier
-                .clip(RoundedCornerShape(999.dp))
+                .weight(1f)
+                .clip(capsuleShape)
                 .clickable(enabled = !isToday, onClick = onJumpToToday)
-                .padding(horizontal = 6.dp, vertical = 8.dp)
+                .padding(horizontal = 4.dp, vertical = 8.dp)
         )
         IconButton(
             onClick = { onShiftDate(1) },
