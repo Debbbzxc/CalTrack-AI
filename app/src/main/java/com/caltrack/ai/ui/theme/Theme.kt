@@ -16,145 +16,141 @@ import androidx.compose.ui.unit.sp
 
 val EmeraldPrimary = Color(0xFF047857)
 val EmeraldBright = Color(0xFF34D399)
-val EmeraldDark = Color(0xFF065F46)
-val EmeraldContainer = Color(0xFFD1FAE5)
-val CitrusAmber = Color(0xFFD97706)
-val CitrusGlow = Color(0xFFFBBF24)
-val CitrusContainer = Color(0xFFFEF3C7)
-val CoralOver = Color(0xFFE11D48)
-val CoralContainer = Color(0xFFFFE4E6)
-val SkyAccent = Color(0xFF0284C7)
-val SkyContainer = Color(0xFFE0F2FE)
 
 private val LightColors = lightColorScheme(
     primary = EmeraldPrimary,
     onPrimary = Color.White,
-    primaryContainer = EmeraldContainer,
+    primaryContainer = Color(0xFFD1FAE5),
     onPrimaryContainer = Color(0xFF064E3B),
-    secondary = CitrusAmber,
+    secondary = Color(0xFFC96A00),
     onSecondary = Color.White,
-    secondaryContainer = CitrusContainer,
-    onSecondaryContainer = Color(0xFF78350F),
-    tertiary = SkyAccent,
+    secondaryContainer = Color(0xFFFFF3E0),
+    onSecondaryContainer = Color(0xFF7C3A00),
+    tertiary = Color(0xFF007AFF),
     onTertiary = Color.White,
-    tertiaryContainer = SkyContainer,
-    onTertiaryContainer = Color(0xFF0C4A6E),
-    error = CoralOver,
+    tertiaryContainer = Color(0xFFE3F0FF),
+    onTertiaryContainer = Color(0xFF004080),
+    error = Color(0xFFD70015),
     onError = Color.White,
-    errorContainer = CoralContainer,
-    onErrorContainer = Color(0xFF881337),
-    background = Color(0xFFEEF5F1),
-    onBackground = Color(0xFF0F172A),
-    surface = Color(0xFFF8FCFA),
-    onSurface = Color(0xFF0F172A),
-    surfaceVariant = Color(0xFFE1ECE6),
-    onSurfaceVariant = Color(0xFF475569),
+    errorContainer = Color(0xFFFFE5E7),
+    onErrorContainer = Color(0xFF8A000E),
+    background = Color(0xFFF2F2F7),
+    onBackground = Color(0xFF000000),
+    surface = Color(0xFFFFFFFF),
+    onSurface = Color(0xFF000000),
+    surfaceVariant = Color(0xFFE5E5EA),
+    onSurfaceVariant = Color(0xFF636366),
     surfaceContainerLowest = Color(0xFFFFFFFF),
-    surfaceContainerLow = Color(0xFFF4F9F6),
-    surfaceContainer = Color(0xFFECF4EF),
-    surfaceContainerHigh = Color(0xFFE3EFE8),
-    surfaceContainerHighest = Color(0xFFD8E8DF),
-    outline = Color(0xFFCBD5E1),
-    outlineVariant = Color(0xFFD5E2DC)
+    surfaceContainerLow = Color(0xFFF9F9FB),
+    surfaceContainer = Color(0xFFEFEFF4),
+    surfaceContainerHigh = Color(0xFFE5E5EA),
+    surfaceContainerHighest = Color(0xFFD1D1D6),
+    outline = Color(0xFFC6C6C8),
+    outlineVariant = Color(0x2E3C3C43)
 )
 
 private val DarkColors = darkColorScheme(
     primary = EmeraldBright,
-    onPrimary = Color(0xFF022C22),
-    primaryContainer = Color(0xFF064E3B),
-    onPrimaryContainer = EmeraldContainer,
-    secondary = CitrusGlow,
-    onSecondary = Color(0xFF451A03),
-    secondaryContainer = Color(0xFF78350F),
-    onSecondaryContainer = CitrusContainer,
-    tertiary = Color(0xFF38BDF8),
-    onTertiary = Color(0xFF082F49),
-    tertiaryContainer = Color(0xFF0C4A6E),
-    onTertiaryContainer = SkyContainer,
-    error = Color(0xFFFB7185),
-    onError = Color(0xFF4C0519),
-    errorContainer = Color(0xFF881337),
-    onErrorContainer = CoralContainer,
-    background = Color(0xFF081015),
-    onBackground = Color(0xFFF1F5F9),
-    surface = Color(0xFF101C24),
-    onSurface = Color(0xFFF1F5F9),
-    surfaceVariant = Color(0xFF1B2B36),
-    onSurfaceVariant = Color(0xFFA3B6C6),
-    surfaceContainerLowest = Color(0xFF0B141A),
-    surfaceContainerLow = Color(0xFF111E26),
-    surfaceContainer = Color(0xFF162630),
-    surfaceContainerHigh = Color(0xFF1E313E),
-    surfaceContainerHighest = Color(0xFF263D4C),
-    outline = Color(0xFF334857),
-    outlineVariant = Color(0xFF223440)
+    onPrimary = Color(0xFF002419),
+    primaryContainer = Color(0xFF0A3D2E),
+    onPrimaryContainer = Color(0xFFA7F3D0),
+    secondary = Color(0xFFFF9F0A),
+    onSecondary = Color(0xFF331D00),
+    secondaryContainer = Color(0xFF4A2E00),
+    onSecondaryContainer = Color(0xFFFFD699),
+    tertiary = Color(0xFF0A84FF),
+    onTertiary = Color.White,
+    tertiaryContainer = Color(0xFF002E5C),
+    onTertiaryContainer = Color(0xFFB3D7FF),
+    error = Color(0xFFFF453A),
+    onError = Color(0xFF3B0005),
+    errorContainer = Color(0xFF4D1014),
+    onErrorContainer = Color(0xFFFFB4B8),
+    background = Color(0xFF000000),
+    onBackground = Color(0xFFFFFFFF),
+    surface = Color(0xFF1C1C1E),
+    onSurface = Color(0xFFFFFFFF),
+    surfaceVariant = Color(0xFF2C2C2E),
+    onSurfaceVariant = Color(0xFF98989F),
+    surfaceContainerLowest = Color(0xFF1C1C1E),
+    surfaceContainerLow = Color(0xFF242426),
+    surfaceContainer = Color(0xFF2C2C2E),
+    surfaceContainerHigh = Color(0xFF3A3A3C),
+    surfaceContainerHighest = Color(0xFF48484A),
+    outline = Color(0xFF48484A),
+    outlineVariant = Color(0xFF38383A)
 )
 
 private val CalTrackTypography = Typography(
+    displayLarge = TextStyle(
+        fontWeight = FontWeight.Bold,
+        fontSize = 34.sp,
+        lineHeight = 41.sp,
+        letterSpacing = (-0.4).sp
+    ),
     displaySmall = TextStyle(
-        fontWeight = FontWeight.ExtraBold,
-        fontSize = 38.sp,
+        fontWeight = FontWeight.Bold,
+        fontSize = 36.sp,
         lineHeight = 42.sp,
-        letterSpacing = (-0.75).sp,
+        letterSpacing = (-0.5).sp,
         fontFeatureSettings = "tnum"
     ),
     headlineSmall = TextStyle(
         fontWeight = FontWeight.Bold,
-        fontSize = 23.sp,
-        lineHeight = 29.sp,
+        fontSize = 28.sp,
+        lineHeight = 34.sp,
         letterSpacing = (-0.3).sp
     ),
     titleLarge = TextStyle(
-        fontWeight = FontWeight.Bold,
-        fontSize = 19.sp,
-        lineHeight = 24.sp,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 20.sp,
+        lineHeight = 25.sp,
         letterSpacing = (-0.2).sp
     ),
     titleMedium = TextStyle(
         fontWeight = FontWeight.SemiBold,
-        fontSize = 16.sp,
-        lineHeight = 22.sp
+        fontSize = 17.sp,
+        lineHeight = 22.sp,
+        letterSpacing = (-0.2).sp
     ),
     bodyLarge = TextStyle(
         fontWeight = FontWeight.Normal,
-        fontSize = 15.sp,
+        fontSize = 17.sp,
         lineHeight = 22.sp
     ),
     bodyMedium = TextStyle(
         fontWeight = FontWeight.Normal,
-        fontSize = 13.sp,
-        lineHeight = 19.sp
+        fontSize = 15.sp,
+        lineHeight = 20.sp
     ),
     bodySmall = TextStyle(
         fontWeight = FontWeight.Normal,
-        fontSize = 12.sp,
-        lineHeight = 16.sp
+        fontSize = 13.sp,
+        lineHeight = 18.sp
     ),
     labelLarge = TextStyle(
         fontWeight = FontWeight.SemiBold,
-        fontSize = 14.sp,
-        lineHeight = 20.sp
+        fontSize = 16.sp,
+        lineHeight = 21.sp
     ),
     labelMedium = TextStyle(
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 12.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.2.sp
+        fontWeight = FontWeight.Medium,
+        fontSize = 13.sp,
+        lineHeight = 18.sp
     ),
     labelSmall = TextStyle(
         fontWeight = FontWeight.Medium,
-        fontSize = 11.sp,
-        lineHeight = 14.sp,
-        letterSpacing = 0.2.sp
+        fontSize = 12.sp,
+        lineHeight = 16.sp
     )
 )
 
 private val CalTrackShapes = Shapes(
     extraSmall = RoundedCornerShape(10.dp),
-    small = RoundedCornerShape(14.dp),
-    medium = RoundedCornerShape(20.dp),
-    large = RoundedCornerShape(26.dp),
-    extraLarge = RoundedCornerShape(32.dp)
+    small = RoundedCornerShape(12.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(20.dp),
+    extraLarge = RoundedCornerShape(26.dp)
 )
 
 @Composable

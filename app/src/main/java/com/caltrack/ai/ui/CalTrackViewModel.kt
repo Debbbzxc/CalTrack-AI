@@ -9,6 +9,7 @@ import com.caltrack.ai.data.CalorieDao
 import com.caltrack.ai.data.CalorieEntry
 import com.caltrack.ai.data.CloudSyncState
 import com.caltrack.ai.data.FirestoreSyncManager
+import com.caltrack.ai.data.ThemeMode
 import com.caltrack.ai.data.UserPrefs
 import com.caltrack.ai.data.UserProfile
 import com.caltrack.ai.data.WeightDao
@@ -374,6 +375,12 @@ class CalTrackViewModel(
         viewModelScope.launch {
             prefs.updateGeminiModel(model)
             scheduleCloudSync()
+        }
+    }
+
+    fun updateThemeMode(mode: ThemeMode) {
+        viewModelScope.launch {
+            prefs.updateThemeMode(mode)
         }
     }
 

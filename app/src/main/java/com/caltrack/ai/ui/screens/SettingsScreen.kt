@@ -4,63 +4,67 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.rounded.Logout
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
-import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.CloudDone
-import androidx.compose.material.icons.rounded.Code
+import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.Person
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -69,9 +73,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -80,16 +85,24 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.caltrack.ai.data.DEFAULT_GEMINI_MODEL
+import com.caltrack.ai.data.ThemeMode
 import com.caltrack.ai.domain.GeminiCalorieClient
 import com.caltrack.ai.domain.TdeeCalculator
 import com.caltrack.ai.domain.UnitSystem
 import com.caltrack.ai.ui.CalTrackUiState
-import com.caltrack.ai.ui.components.AmbientGlassBackdrop
-import com.caltrack.ai.ui.components.GlassCard
-import com.caltrack.ai.ui.components.frostedBar
-import com.caltrack.ai.ui.components.glassBorderColor
+import com.caltrack.ai.ui.components.IosGroupedBackdrop
+import com.caltrack.ai.ui.components.IosGroupedSection
+import com.caltrack.ai.ui.components.IosInsetDivider
+import com.caltrack.ai.ui.components.IosSectionFooter
+import com.caltrack.ai.ui.components.IosSectionHeader
+import com.caltrack.ai.ui.components.IosSegmentedControl
+import com.caltrack.ai.ui.components.LiquidGlassBackButton
+import com.caltrack.ai.ui.components.TopFadeBlur
+import com.caltrack.ai.ui.components.iosLargeTitleTopPadding
+import com.caltrack.ai.ui.components.rememberReduceMotion
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.Dispatchers
@@ -111,15 +124,15 @@ private enum class SettingsSection(val title: String) {
     MENU("Settings"),
     PROFILE("Profile"),
     GEMINI_AI("Gemini AI"),
-    CLOUD_SYNC("Cloud Sync"),
+    CLOUD_SYNC("Cloud Sync & Backup"),
     ABOUT("About")
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
     state: CalTrackUiState,
     onUpdateGoal: (Int) -> Unit,
+    onUpdateThemeMode: (ThemeMode) -> Unit,
     onUpdateApiKey: (String) -> Unit,
     onUpdateGeminiModel: (String) -> Unit,
     onSyncEncryptedApiKey: suspend (String, String) -> Result<String>,
@@ -131,11 +144,20 @@ fun SettingsScreen(
     onBuildJsonExport: suspend () -> String,
     onBuildCsvExport: suspend () -> String,
     onImportBackup: suspend (String) -> Result<String>,
-    onBack: () -> Unit
+    onBack: () -> Unit = {},
+    hazeState: HazeState = remember { HazeState() },
+    bottomTabBarClearance: Dp = 0.dp,
+    onSubSectionChanged: (Boolean) -> Unit = {}
 ) {
     var activeSection by rememberSaveable { mutableStateOf(SettingsSection.MENU) }
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    val reduceMotion = rememberReduceMotion()
+    val density = LocalDensity.current
+
+    LaunchedEffect(activeSection) {
+        onSubSectionChanged(activeSection != SettingsSection.MENU)
+    }
 
     fun showFeedback(message: String) {
         scope.launch {
@@ -148,166 +170,239 @@ fun SettingsScreen(
         activeSection = SettingsSection.MENU
     }
 
-    val hazeState = remember { HazeState() }
-
-    AmbientGlassBackdrop {
-    Scaffold(
-        containerColor = Color.Transparent,
-        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
-        topBar = {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .frostedBar(hazeState = hazeState, progressiveTopToBottom = true)
-            ) {
-                TopAppBar(
-                    title = {
-                        AnimatedContent(
-                            targetState = activeSection.title,
-                            transitionSpec = { fadeIn(tween(200)) togetherWith fadeOut(tween(140)) },
-                            label = "settingsTitle"
-                        ) { title ->
-                            Text(title, style = MaterialTheme.typography.titleLarge)
-                        }
-                    },
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = Color.Transparent
-                    ),
-                    navigationIcon = {
-                        IconButton(
-                            onClick = {
-                                if (activeSection == SettingsSection.MENU) {
-                                    onBack()
-                                } else {
-                                    activeSection = SettingsSection.MENU
-                                }
-                            }
-                        ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                                contentDescription = "Back"
-                            )
-                        }
-                    }
-                )
-                HorizontalDivider(thickness = 0.75.dp, color = glassBorderColor())
-            }
-        },
-        bottomBar = {
-            if (activeSection == SettingsSection.MENU) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .navigationBarsPadding()
-                ) {
-                    HorizontalDivider(thickness = 0.75.dp, color = glassBorderColor())
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 14.dp)
-                    ) {
-                        OutlinedButton(
-                            onClick = onSignOutCloud,
-                            enabled = !state.cloudSync.isSyncing,
-                            colors = ButtonDefaults.outlinedButtonColors(
-                                contentColor = MaterialTheme.colorScheme.error
-                            ),
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.45f)),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(50.dp),
-                            shape = RoundedCornerShape(16.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Rounded.Logout,
-                                contentDescription = null,
-                                modifier = Modifier.size(18.dp)
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text("Sign Out", maxLines = 1)
-                        }
-                    }
-                }
-            }
+    var topBarHeightPx by remember { mutableIntStateOf(0) }
+    val topBarHeightDp = with(density) { topBarHeightPx.toDp() }
+    val menuListState = rememberLazyListState()
+    val isMenuScrolled by remember {
+        derivedStateOf {
+            menuListState.firstVisibleItemIndex > 0 || menuListState.firstVisibleItemScrollOffset > 28
         }
-    ) { innerPadding ->
+    }
+    val showTopBlur = activeSection != SettingsSection.MENU || isMenuScrolled
+
+    IosGroupedBackdrop {
         AnimatedContent(
             targetState = activeSection,
             modifier = Modifier.fillMaxSize(),
             transitionSpec = {
-                fadeIn(tween(200)) togetherWith fadeOut(tween(150))
+                val duration = if (reduceMotion) 0 else 240
+                when {
+                    !reduceMotion && targetState != SettingsSection.MENU ->
+                        (slideInHorizontally(tween(duration)) { it } + fadeIn(tween(duration))) togetherWith
+                            (slideOutHorizontally(tween(duration)) { -it / 4 } + fadeOut(tween(150)))
+                    !reduceMotion && targetState == SettingsSection.MENU ->
+                        (slideInHorizontally(tween(duration)) { -it / 4 } + fadeIn(tween(duration))) togetherWith
+                            (slideOutHorizontally(tween(duration)) { it } + fadeOut(tween(150)))
+                    else ->
+                        fadeIn(tween(if (reduceMotion) 0 else 160)) togetherWith
+                            fadeOut(tween(if (reduceMotion) 0 else 120))
+                }
             },
             label = "settingsSectionTransition"
         ) { section ->
-            Column(
+            val sectionListState = if (section == SettingsSection.MENU) menuListState else rememberLazyListState()
+            LazyColumn(
+                state = sectionListState,
                 modifier = Modifier
                     .fillMaxSize()
-                    .hazeSource(state = hazeState)
-                    .verticalScroll(rememberScrollState())
-                    .navigationBarsPadding()
-                    .imePadding()
-                    .padding(
-                        start = 16.dp,
-                        end = 16.dp,
-                        top = innerPadding.calculateTopPadding() + 12.dp,
-                        bottom = innerPadding.calculateBottomPadding() + 16.dp
-                    ),
+                    .hazeSource(state = hazeState),
+                contentPadding = PaddingValues(
+                    start = 16.dp,
+                    end = 16.dp,
+                    top = if (section == SettingsSection.MENU) iosLargeTitleTopPadding() else topBarHeightDp + 6.dp,
+                    bottom = bottomTabBarClearance + 24.dp
+                ),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 when (section) {
-                    SettingsSection.MENU -> SettingsMenuList(
-                        state = state,
-                        onSelectSection = { activeSection = it }
-                    )
+                    SettingsSection.MENU -> {
+                        item(key = "menu_title") {
+                            Text(
+                                text = "Settings",
+                                style = MaterialTheme.typography.displayLarge,
+                                color = MaterialTheme.colorScheme.onBackground,
+                                modifier = Modifier.padding(horizontal = 4.dp)
+                            )
+                        }
+                        item(key = "menu_content") {
+                            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                                SettingsMenuList(
+                                    state = state,
+                                    onUpdateThemeMode = onUpdateThemeMode,
+                                    onSelectSection = { activeSection = it }
+                                )
+                            }
+                        }
+                        item(key = "menu_sign_out") {
+                            IosGroupedSection {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .heightIn(min = 50.dp)
+                                        .clickable(enabled = !state.cloudSync.isSyncing) {
+                                            onSignOutCloud()
+                                        },
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(
+                                        text = "Sign Out",
+                                        style = MaterialTheme.typography.labelLarge,
+                                        color = if (state.cloudSync.isSyncing) {
+                                            MaterialTheme.colorScheme.onSurfaceVariant
+                                        } else {
+                                            MaterialTheme.colorScheme.error
+                                        }
+                                    )
+                                }
+                            }
+                        }
+                    }
 
-                    SettingsSection.PROFILE -> ProfileSectionContent(
-                        state = state,
-                        onUpdateGoal = onUpdateGoal,
-                        onRecalculateTdee = onRecalculateTdee,
-                        onFeedback = ::showFeedback
-                    )
+                    SettingsSection.PROFILE -> {
+                        item(key = "profile_content") {
+                            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                                ProfileSectionContent(
+                                    state = state,
+                                    onUpdateGoal = onUpdateGoal,
+                                    onRecalculateTdee = onRecalculateTdee,
+                                    onFeedback = ::showFeedback
+                                )
+                            }
+                        }
+                    }
 
-                    SettingsSection.GEMINI_AI -> GeminiAiSectionContent(
-                        state = state,
-                        onUpdateApiKey = onUpdateApiKey,
-                        onUpdateGeminiModel = onUpdateGeminiModel,
-                        onSyncEncryptedApiKey = onSyncEncryptedApiKey,
-                        onRestoreEncryptedApiKey = onRestoreEncryptedApiKey,
-                        onDeleteSyncedApiKey = onDeleteSyncedApiKey,
-                        onFeedback = ::showFeedback
-                    )
+                    SettingsSection.GEMINI_AI -> {
+                        item(key = "gemini_content") {
+                            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                                GeminiAiSectionContent(
+                                    state = state,
+                                    onUpdateApiKey = onUpdateApiKey,
+                                    onUpdateGeminiModel = onUpdateGeminiModel,
+                                    onSyncEncryptedApiKey = onSyncEncryptedApiKey,
+                                    onRestoreEncryptedApiKey = onRestoreEncryptedApiKey,
+                                    onDeleteSyncedApiKey = onDeleteSyncedApiKey,
+                                    onFeedback = ::showFeedback
+                                )
+                            }
+                        }
+                    }
 
-                    SettingsSection.CLOUD_SYNC -> CloudSyncSectionContent(
-                        state = state,
-                        onSyncCloudNow = onSyncCloudNow,
-                        onBuildJsonExport = onBuildJsonExport,
-                        onBuildCsvExport = onBuildCsvExport,
-                        onImportBackup = onImportBackup,
-                        onFeedback = ::showFeedback
-                    )
+                    SettingsSection.CLOUD_SYNC -> {
+                        item(key = "cloud_content") {
+                            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                                CloudSyncSectionContent(
+                                    state = state,
+                                    onSyncCloudNow = onSyncCloudNow,
+                                    onBuildJsonExport = onBuildJsonExport,
+                                    onBuildCsvExport = onBuildCsvExport,
+                                    onImportBackup = onImportBackup,
+                                    onFeedback = ::showFeedback
+                                )
+                            }
+                        }
+                    }
 
-                    SettingsSection.ABOUT -> AboutSectionContent(
-                        onFeedback = ::showFeedback
-                    )
+                    SettingsSection.ABOUT -> {
+                        item(key = "about_content") {
+                            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                                AboutSectionContent(
+                                    onFeedback = ::showFeedback
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }
+
+        if (showTopBlur && topBarHeightDp > 0.dp) {
+            TopFadeBlur(
+                hazeState = hazeState,
+                height = topBarHeightDp + 16.dp,
+                modifier = Modifier.align(Alignment.TopCenter)
+            )
+        }
+
+        SettingsTopBar(
+            hazeState = hazeState,
+            activeSection = activeSection,
+            isMenuScrolled = isMenuScrolled,
+            onBackToMenu = { activeSection = SettingsSection.MENU },
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .onSizeChanged { topBarHeightPx = it.height }
+        )
+
+        SnackbarHost(
+            hostState = snackbarHostState,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(horizontal = 16.dp, vertical = bottomTabBarClearance + 12.dp)
+                .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime))
+        )
     }
+}
+
+@Composable
+private fun SettingsTopBar(
+    hazeState: HazeState,
+    activeSection: SettingsSection,
+    isMenuScrolled: Boolean,
+    onBackToMenu: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val inSubSection = activeSection != SettingsSection.MENU
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .statusBarsPadding()
+            .padding(horizontal = 16.dp, vertical = 10.dp)
+            .heightIn(min = 44.dp)
+    ) {
+        if (inSubSection) {
+            LiquidGlassBackButton(
+                hazeState = hazeState,
+                label = "Settings",
+                onClick = onBackToMenu,
+                modifier = Modifier.align(Alignment.CenterStart)
+            )
+            Text(
+                text = activeSection.title,
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.align(Alignment.Center)
+            )
+        } else {
+            AnimatedVisibility(
+                visible = isMenuScrolled,
+                enter = fadeIn(),
+                exit = fadeOut(),
+                modifier = Modifier.align(Alignment.CenterStart)
+            ) {
+                Text(
+                    text = "Settings",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+            }
+        }
     }
 }
 
 @Composable
 private fun SettingsMenuList(
     state: CalTrackUiState,
+    onUpdateThemeMode: (ThemeMode) -> Unit,
     onSelectSection: (SettingsSection) -> Unit
 ) {
     val numberFmt = NumberFormat.getIntegerInstance(Locale.getDefault())
-    val email = state.cloudSync.userEmail ?: "Signed in"
-    val goalSummary = "${numberFmt.format(state.profile.dailyGoal)} kcal/day"
+    val email = state.cloudSync.userEmail
+    val initial = email?.trim()?.firstOrNull()?.uppercaseChar()
+    val goalSummary = "Daily goal · ${numberFmt.format(state.profile.dailyGoal)} kcal"
 
     val hasKey = state.effectiveApiKey.isNotBlank()
     val modelLabel = GeminiCalorieClient.formatModelDisplayName(state.profile.geminiModel)
-    val geminiSubtitle = "$modelLabel • ${if (hasKey) "Key active" else "Key not set"}"
+    val geminiSubtitle = "$modelLabel · ${if (hasKey) "Key active" else "Key not set"}"
 
     val sync = state.cloudSync
     val syncSubtitle = when {
@@ -318,77 +413,53 @@ private fun SettingsMenuList(
                 .format(Instant.ofEpochMilli(sync.lastSyncedAtMillis))
             "Last synced $formatted"
         }
-        sync.isSignedIn -> "Connected • Backup & export"
+        sync.isSignedIn -> "Connected · Backup & export"
         else -> "Signed out"
     }
 
-    SettingsMenuCard(
-        icon = Icons.Rounded.Person,
-        title = "Profile",
-        subtitle = "$email • $goalSummary",
-        onClick = { onSelectSection(SettingsSection.PROFILE) }
-    )
-    SettingsMenuCard(
-        icon = Icons.Rounded.AutoAwesome,
-        title = "Gemini AI",
-        subtitle = geminiSubtitle,
-        onClick = { onSelectSection(SettingsSection.GEMINI_AI) }
-    )
-    SettingsMenuCard(
-        icon = Icons.Rounded.CloudDone,
-        title = "Cloud Sync",
-        subtitle = syncSubtitle,
-        onClick = { onSelectSection(SettingsSection.CLOUD_SYNC) }
-    )
-    SettingsMenuCard(
-        icon = Icons.Rounded.Info,
-        title = "About",
-        subtitle = "Privacy, sources & GitHub",
-        onClick = { onSelectSection(SettingsSection.ABOUT) }
-    )
-}
-
-@Composable
-private fun SettingsMenuCard(
-    icon: ImageVector,
-    title: String,
-    subtitle: String,
-    onClick: () -> Unit
-) {
-    GlassCard(
-        onClick = onClick,
-        shape = RoundedCornerShape(24.dp)
-    ) {
+    // Account & Profile summary card (Apple Account style)
+    IosGroupedSection {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 16.dp),
+                .clickable { onSelectSection(SettingsSection.PROFILE) }
+                .padding(horizontal = 16.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
                 modifier = Modifier
-                    .size(42.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.75f)),
+                    .size(48.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.primaryContainer),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = Modifier.size(22.dp)
-                )
+                if (initial != null) {
+                    Text(
+                        text = initial.toString(),
+                        style = MaterialTheme.typography.titleLarge,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                } else {
+                    Icon(
+                        imageVector = Icons.Rounded.Person,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                        modifier = Modifier.size(24.dp)
+                    )
+                }
             }
             Spacer(modifier = Modifier.width(14.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = title,
+                    text = email ?: "CalTrack Account",
                     style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    text = subtitle,
-                    style = MaterialTheme.typography.bodyMedium,
+                    text = goalSummary,
+                    style = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = "tnum"),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -398,9 +469,130 @@ private fun SettingsMenuCard(
             Icon(
                 imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f),
+                modifier = Modifier.size(18.dp)
             )
         }
+    }
+
+    // Appearance (Light / Dark / System)
+    IosSectionHeader(title = "Appearance")
+    IosGroupedSection {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    imageVector = if (state.profile.themeMode == ThemeMode.LIGHT) {
+                        Icons.Rounded.LightMode
+                    } else {
+                        Icons.Rounded.DarkMode
+                    },
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(22.dp)
+                )
+                Spacer(modifier = Modifier.width(12.dp))
+                Text(
+                    text = "Theme",
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.weight(1f)
+                )
+                Text(
+                    text = state.profile.themeMode.label,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            IosSegmentedControl(
+                options = ThemeMode.entries.map { it.label },
+                selectedIndex = ThemeMode.entries.indexOf(state.profile.themeMode),
+                onSelect = { idx -> onUpdateThemeMode(ThemeMode.entries[idx]) }
+            )
+        }
+    }
+
+    // AI & Data
+    IosSectionHeader(title = "AI & Data")
+    IosGroupedSection {
+        SettingsMenuRow(
+            icon = Icons.Rounded.Tune,
+            title = "Gemini AI",
+            subtitle = geminiSubtitle,
+            onClick = { onSelectSection(SettingsSection.GEMINI_AI) }
+        )
+        IosInsetDivider(startIndent = 52.dp)
+        SettingsMenuRow(
+            icon = Icons.Rounded.CloudDone,
+            title = "Cloud Sync & Backup",
+            subtitle = syncSubtitle,
+            onClick = { onSelectSection(SettingsSection.CLOUD_SYNC) }
+        )
+    }
+
+    // About
+    IosGroupedSection {
+        SettingsMenuRow(
+            icon = Icons.Rounded.Info,
+            title = "About CalTrack AI",
+            subtitle = "Privacy, formulas & open source",
+            onClick = { onSelectSection(SettingsSection.ABOUT) }
+        )
+    }
+}
+
+@Composable
+private fun SettingsMenuRow(
+    icon: ImageVector,
+    title: String,
+    subtitle: String,
+    onClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 60.dp)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(22.dp)
+        )
+        Spacer(modifier = Modifier.width(14.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        Spacer(modifier = Modifier.width(8.dp))
+        Icon(
+            imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f),
+            modifier = Modifier.size(18.dp)
+        )
     }
 }
 
@@ -429,58 +621,52 @@ private fun ProfileSectionContent(
         String.format(Locale.getDefault(), "%.1f lbs", TdeeCalculator.kgToLbs(profile.weightKg))
     }
 
-    // Account Card
-    GlassCard(
-        shape = RoundedCornerShape(24.dp)
-    ) {
-        Column(
-            modifier = Modifier.padding(18.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+    IosSectionHeader(title = "Account")
+    IosGroupedSection {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 14.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text("Account", style = MaterialTheme.typography.titleMedium)
-                StatusPill(
-                    active = state.cloudSync.isSignedIn,
-                    label = if (state.cloudSync.isSignedIn) "Signed in" else "Signed out"
-                )
-            }
             Text(
                 text = state.cloudSync.userEmail ?: "No email linked",
                 style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.onSurface
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.weight(1f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            InlineStatusText(
+                active = state.cloudSync.isSignedIn,
+                label = if (state.cloudSync.isSignedIn) "Signed in" else "Signed out"
             )
         }
     }
 
-    // Body Stats & Daily Calorie Goal
-    GlassCard(
-        shape = RoundedCornerShape(24.dp)
-    ) {
+    IosSectionHeader(title = "Body Stats")
+    IosGroupedSection {
+        ProfileStatRow("Biological Sex", profile.sex.label)
+        IosInsetDivider(startIndent = 16.dp)
+        ProfileStatRow("Age", "${profile.age} years")
+        IosInsetDivider(startIndent = 16.dp)
+        ProfileStatRow("Height", heightDisplay)
+        IosInsetDivider(startIndent = 16.dp)
+        ProfileStatRow("Weight", weightDisplay)
+        IosInsetDivider(startIndent = 16.dp)
+        ProfileStatRow("Activity", profile.activityLevel.label)
+        IosInsetDivider(startIndent = 16.dp)
+        ProfileStatRow("Goal", profile.goalType.label)
+    }
+
+    IosSectionHeader(title = "Daily Calorie Goal")
+    IosGroupedSection {
         Column(
-            modifier = Modifier.padding(18.dp),
+            modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text("Body Stats & Daily Goal", style = MaterialTheme.typography.titleMedium)
-
-            ProfileStatRow("Biological Sex", profile.sex.label)
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            ProfileStatRow("Age", "${profile.age} years")
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            ProfileStatRow("Height", heightDisplay)
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            ProfileStatRow("Weight", weightDisplay)
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            ProfileStatRow("Activity", profile.activityLevel.label)
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            ProfileStatRow("Goal", profile.goalType.label)
-
-            Spacer(modifier = Modifier.height(2.dp))
-
             OutlinedTextField(
                 value = goalText,
                 onValueChange = {
@@ -491,6 +677,7 @@ private fun ProfileSectionContent(
                 isError = goalError != null,
                 supportingText = goalError?.let { err -> { Text(err) } },
                 singleLine = true,
+                shape = RoundedCornerShape(12.dp),
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Number,
                     imeAction = ImeAction.Done
@@ -531,25 +718,26 @@ private fun ProfileSectionContent(
 @Composable
 private fun ProfileStatRow(label: String, value: String) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
             text = label,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurface
         )
         Text(
             text = value,
-            style = MaterialTheme.typography.bodyMedium,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurface
+            style = MaterialTheme.typography.bodyLarge.copy(fontFeatureSettings = "tnum"),
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun GeminiAiSectionContent(
     state: CalTrackUiState,
@@ -584,15 +772,12 @@ private fun GeminiAiSectionContent(
         else -> "Add a Gemini API key to enable AI logging"
     }
 
-    // Gemini Model (Manual Entry)
-    GlassCard(
-        shape = RoundedCornerShape(24.dp)
-    ) {
+    IosSectionHeader(title = "Gemini Model")
+    IosGroupedSection {
         Column(
-            modifier = Modifier.padding(18.dp),
+            modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Text("Gemini Model", style = MaterialTheme.typography.titleMedium)
             Text(
                 text = "Defaults to $DEFAULT_GEMINI_MODEL. Enter any Gemini API model ID to override.",
                 style = MaterialTheme.typography.bodyMedium,
@@ -610,6 +795,7 @@ private fun GeminiAiSectionContent(
                 isError = modelError != null,
                 supportingText = modelError?.let { err -> { Text(err) } },
                 singleLine = true,
+                shape = RoundedCornerShape(12.dp),
                 modifier = Modifier.fillMaxWidth()
             )
 
@@ -655,22 +841,17 @@ private fun GeminiAiSectionContent(
         }
     }
 
-    // Gemini API Key
-    GlassCard(
-        shape = RoundedCornerShape(24.dp)
-    ) {
+    IosSectionHeader(
+        title = "Gemini API Key",
+        trailing = {
+            InlineStatusText(active = hasKey, label = if (hasKey) "Active" else "Not set")
+        }
+    )
+    IosGroupedSection {
         Column(
-            modifier = Modifier.padding(18.dp),
+            modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text("Gemini API Key", style = MaterialTheme.typography.titleMedium)
-                StatusPill(active = hasKey, label = if (hasKey) "Active" else "Not set")
-            }
             Text(
                 text = keyStatus,
                 style = MaterialTheme.typography.bodyMedium,
@@ -697,13 +878,17 @@ private fun GeminiAiSectionContent(
                 label = { Text("API Key") },
                 placeholder = { Text("AIza...") },
                 singleLine = true,
+                shape = RoundedCornerShape(12.dp),
                 visualTransformation = if (showKey) {
                     VisualTransformation.None
                 } else {
                     PasswordVisualTransformation()
                 },
                 trailingIcon = {
-                    IconButton(onClick = { showKey = !showKey }) {
+                    IconButton(
+                        onClick = { showKey = !showKey },
+                        modifier = Modifier.size(44.dp)
+                    ) {
                         Icon(
                             imageVector = if (showKey) {
                                 Icons.Rounded.VisibilityOff
@@ -746,13 +931,9 @@ private fun GeminiAiSectionContent(
                     Text("Save Key")
                 }
             }
-            Text(
-                text = "Encrypted locally via Android Keystore (AES-256-GCM).",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
         }
     }
+    IosSectionFooter(text = "Encrypted locally via Android Keystore (AES-256-GCM).")
 
     if (state.cloudSync.isSignedIn) {
         val sync = state.cloudSync
@@ -763,24 +944,20 @@ private fun GeminiAiSectionContent(
             "Encrypted copy synced $formatted. Enter your passphrase to restore on any device."
         } ?: "Optionally encrypt your API key with a sync passphrase so you can restore it on another device. Only ciphertext is stored in Firestore."
 
-        GlassCard(
-            shape = RoundedCornerShape(24.dp)
-        ) {
+        IosSectionHeader(
+            title = "Encrypted Key Sync",
+            trailing = {
+                InlineStatusText(
+                    active = sync.hasSyncedApiKey,
+                    label = if (sync.hasSyncedApiKey) "Synced" else "Local only"
+                )
+            }
+        )
+        IosGroupedSection {
             Column(
-                modifier = Modifier.padding(18.dp),
+                modifier = Modifier.padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text("Encrypted Key Sync", style = MaterialTheme.typography.titleMedium)
-                    StatusPill(
-                        active = sync.hasSyncedApiKey,
-                        label = if (sync.hasSyncedApiKey) "Synced" else "Local only"
-                    )
-                }
                 Text(
                     text = syncedLabel,
                     style = MaterialTheme.typography.bodyMedium,
@@ -794,6 +971,7 @@ private fun GeminiAiSectionContent(
                     },
                     label = { Text("Sync Passphrase (6+ chars)") },
                     singleLine = true,
+                    shape = RoundedCornerShape(12.dp),
                     enabled = !syncKeyBusy,
                     isError = syncKeyError != null,
                     supportingText = syncKeyError?.let { err -> { Text(err) } },
@@ -803,7 +981,10 @@ private fun GeminiAiSectionContent(
                         PasswordVisualTransformation()
                     },
                     trailingIcon = {
-                        IconButton(onClick = { showPassphrase = !showPassphrase }) {
+                        IconButton(
+                            onClick = { showPassphrase = !showPassphrase },
+                            modifier = Modifier.size(44.dp)
+                        ) {
                             Icon(
                                 imageVector = if (showPassphrase) {
                                     Icons.Rounded.VisibilityOff
@@ -916,13 +1097,11 @@ private fun GeminiAiSectionContent(
                         Text("Remove Synced Key from Cloud", maxLines = 1)
                     }
                 }
-                Text(
-                    text = "If you forget your sync passphrase, re-enter your Gemini key above and tap Update Cloud Key.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
             }
         }
+        IosSectionFooter(
+            text = "If you forget your sync passphrase, re-enter your Gemini key above and tap Update Cloud Key."
+        )
     }
 }
 
@@ -997,30 +1176,24 @@ private fun CloudSyncSectionContent(
         }
     }
 
-    // Cloud Sync (Firestore)
-    GlassCard(
-        shape = RoundedCornerShape(24.dp)
-    ) {
+    IosSectionHeader(
+        title = "Cloud Sync (Firestore)",
+        trailing = {
+            InlineStatusText(
+                active = sync.isSignedIn,
+                label = when {
+                    !sync.isConfigured -> "Setup needed"
+                    sync.isSignedIn -> "Connected"
+                    else -> "Signed out"
+                }
+            )
+        }
+    )
+    IosGroupedSection {
         Column(
-            modifier = Modifier.padding(18.dp),
+            modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text("Cloud Sync (Firestore)", style = MaterialTheme.typography.titleMedium)
-                StatusPill(
-                    active = sync.isSignedIn,
-                    label = when {
-                        !sync.isConfigured -> "Setup needed"
-                        sync.isSignedIn -> "Connected"
-                        else -> "Signed out"
-                    }
-                )
-            }
-
             if (!sync.isConfigured) {
                 Text(
                     text = "Add app/google-services.json from your Firebase project and rebuild to enable cloud sync.",
@@ -1079,20 +1252,12 @@ private fun CloudSyncSectionContent(
         }
     }
 
-    // Data Backup & Export
-    GlassCard(
-        shape = RoundedCornerShape(24.dp)
-    ) {
+    IosSectionHeader(title = "Data Backup & Export")
+    IosGroupedSection {
         Column(
-            modifier = Modifier.padding(18.dp),
+            modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Text("Data Backup & Export", style = MaterialTheme.typography.titleMedium)
-            Text(
-                text = "Export your diary and weight history as JSON (full backup) or CSV (food log). API keys are never included.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -1141,6 +1306,9 @@ private fun CloudSyncSectionContent(
             }
         }
     }
+    IosSectionFooter(
+        text = "Export your diary and weight history as JSON (full backup) or CSV (food log). API keys are never included."
+    )
 }
 
 @Composable
@@ -1154,38 +1322,27 @@ private fun AboutSectionContent(
             .onFailure { onFeedback("Could not open browser.") }
     }
 
-    // Privacy & Security
-    GlassCard(
-        shape = RoundedCornerShape(24.dp)
-    ) {
+    IosSectionHeader(title = "Privacy & Security")
+    IosGroupedSection {
         Column(
-            modifier = Modifier.padding(18.dp),
+            modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Lock,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(18.dp)
-                )
-                Text("Privacy & Security", style = MaterialTheme.typography.titleMedium)
-            }
             AboutInfoRow(
                 title = "Local-first storage",
                 body = "Your food diary, weight history, and profile preferences are stored locally on your device using Android Room and DataStore so logging works fast and offline."
             )
+            IosInsetDivider(startIndent = 0.dp)
             AboutInfoRow(
                 title = "API key encryption",
                 body = "Your Gemini API key is encrypted at rest via Android Keystore (AES-256-GCM) and is never included in JSON/CSV exports. If you enable Encrypted Key Sync, it is encrypted client-side with your passphrase (PBKDF2-HMAC-SHA256 + AES-256-GCM) so only ciphertext is stored in Firestore."
             )
+            IosInsetDivider(startIndent = 0.dp)
             AboutInfoRow(
                 title = "Network & cloud sync",
                 body = "CalTrack AI only contacts generativelanguage.googleapis.com when you submit a meal prompt, and Firebase Authentication/Firestore to sync your account data. There are no ads, trackers, or third-party analytics SDKs."
             )
+            IosInsetDivider(startIndent = 0.dp)
             AboutInfoRow(
                 title = "Data control",
                 body = "Export your full backup as JSON or food log as CSV anytime from Cloud Sync, or delete your synced cloud API key whenever you choose."
@@ -1193,30 +1350,17 @@ private fun AboutSectionContent(
         }
     }
 
-    // Sources & Formulas
-    GlassCard(
-        shape = RoundedCornerShape(24.dp)
-    ) {
+    IosSectionHeader(title = "Sources & Formulas")
+    IosGroupedSection {
         Column(
-            modifier = Modifier.padding(18.dp),
+            modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Info,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(18.dp)
-                )
-                Text("Sources & Formulas", style = MaterialTheme.typography.titleMedium)
-            }
             AboutInfoRow(
                 title = "BMR & TDEE calculation",
                 body = "Daily calorie targets use the Mifflin-St Jeor (1990) Basal Metabolic Rate equation scaled by standard activity multipliers (Sedentary 1.2x through Very Active 1.9x), adjusted for your weight goal with a 1,200 kcal/day minimum safety floor."
             )
+            IosInsetDivider(startIndent = 0.dp)
             AboutInfoRow(
                 title = "AI calorie estimation",
                 body = "Natural-language meal prompts are parsed by Google Gemini using USDA FoodData Central-aligned reference portions. Estimates are approximations for personal tracking and are not medical or dietary advice."
@@ -1224,26 +1368,12 @@ private fun AboutSectionContent(
         }
     }
 
-    // Developer & Open Source
-    GlassCard(
-        shape = RoundedCornerShape(24.dp)
-    ) {
+    IosSectionHeader(title = "Open Source & Developer")
+    IosGroupedSection {
         Column(
-            modifier = Modifier.padding(18.dp),
+            modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Code,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(18.dp)
-                )
-                Text("Open Source & Developer", style = MaterialTheme.typography.titleMedium)
-            }
             Text(
                 text = "CalTrack AI is open source. View the code, report issues, or explore more projects on GitHub.",
                 style = MaterialTheme.typography.bodyMedium,
@@ -1284,39 +1414,27 @@ private fun AboutSectionContent(
 }
 
 @Composable
-private fun StatusPill(active: Boolean, label: String) {
+private fun InlineStatusText(active: Boolean, label: String) {
+    val color = if (active) {
+        MaterialTheme.colorScheme.primary
+    } else {
+        MaterialTheme.colorScheme.onSurfaceVariant
+    }
     Row(
-        modifier = Modifier
-            .clip(RoundedCornerShape(999.dp))
-            .background(
-                if (active) {
-                    MaterialTheme.colorScheme.primaryContainer
-                } else {
-                    MaterialTheme.colorScheme.secondaryContainer
-                }
-            )
-            .padding(horizontal = 10.dp, vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         Icon(
             imageVector = if (active) Icons.Rounded.CheckCircle else Icons.Rounded.Info,
             contentDescription = null,
-            tint = if (active) {
-                MaterialTheme.colorScheme.onPrimaryContainer
-            } else {
-                MaterialTheme.colorScheme.onSecondaryContainer
-            },
-            modifier = Modifier.size(14.dp)
+            tint = color,
+            modifier = Modifier.size(15.dp)
         )
-        Spacer(modifier = Modifier.width(4.dp))
         Text(
             text = label,
-            style = MaterialTheme.typography.labelMedium,
-            color = if (active) {
-                MaterialTheme.colorScheme.onPrimaryContainer
-            } else {
-                MaterialTheme.colorScheme.onSecondaryContainer
-            }
+            style = MaterialTheme.typography.bodySmall,
+            fontWeight = FontWeight.Medium,
+            color = color
         )
     }
 }
@@ -1326,7 +1444,7 @@ private fun AboutInfoRow(title: String, body: String) {
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(
             text = title,
-            style = MaterialTheme.typography.labelLarge,
+            style = MaterialTheme.typography.bodyLarge,
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurface
         )

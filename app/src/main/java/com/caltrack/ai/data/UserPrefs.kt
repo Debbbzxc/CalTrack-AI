@@ -20,6 +20,12 @@ private val Context.dataStore by preferencesDataStore(name = "caltrack_prefs")
 
 const val DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
 
+enum class ThemeMode(val label: String) {
+    SYSTEM("System"),
+    LIGHT("Light"),
+    DARK("Dark")
+}
+
 data class UserProfile(
     val onboardingCompleted: Boolean = false,
     val dailyGoal: Int = 2000,
@@ -32,6 +38,7 @@ data class UserProfile(
     val goalType: GoalType = GoalType.MAINTAIN,
     val customApiKey: String = "",
     val geminiModel: String = DEFAULT_GEMINI_MODEL,
+    val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val profileUpdatedAtMillis: Long = 0L
 )
 
@@ -49,6 +56,7 @@ class UserPrefs(private val context: Context) {
         val GOAL_TYPE = stringPreferencesKey("goal_type")
         val CUSTOM_API_KEY = stringPreferencesKey("custom_api_key")
         val GEMINI_MODEL = stringPreferencesKey("gemini_model")
+        val THEME_MODE = stringPreferencesKey("theme_mode")
         val PROFILE_UPDATED_AT = longPreferencesKey("profile_updated_at")
         val LAST_SIGNED_IN_UID = stringPreferencesKey("last_signed_in_uid")
     }
@@ -70,6 +78,8 @@ class UserPrefs(private val context: Context) {
                 ?: GoalType.MAINTAIN,
             customApiKey = ApiKeyCipher.decrypt(prefs[Keys.CUSTOM_API_KEY] ?: ""),
             geminiModel = prefs[Keys.GEMINI_MODEL]?.takeIf { it.isNotBlank() } ?: DEFAULT_GEMINI_MODEL,
+            themeMode = prefs[Keys.THEME_MODE]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() }
+                ?: ThemeMode.SYSTEM,
             profileUpdatedAtMillis = prefs[Keys.PROFILE_UPDATED_AT] ?: 0L
         )
     }
@@ -127,6 +137,12 @@ class UserPrefs(private val context: Context) {
         context.dataStore.edit { prefs ->
             prefs[Keys.GEMINI_MODEL] = cleaned.ifEmpty { DEFAULT_GEMINI_MODEL }
             prefs[Keys.PROFILE_UPDATED_AT] = System.currentTimeMillis()
+        }
+    }
+
+    suspend fun updateThemeMode(mode: ThemeMode) {
+        context.dataStore.edit { prefs ->
+            prefs[Keys.THEME_MODE] = mode.name
         }
     }
 

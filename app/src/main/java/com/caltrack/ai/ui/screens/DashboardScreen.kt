@@ -1,11 +1,6 @@
 package com.caltrack.ai.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -19,17 +14,22 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
@@ -37,64 +37,72 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.BarChart
+import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DeleteOutline
-import androidx.compose.material.icons.rounded.Restaurant
-import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledIconButton
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilledTonalIconButton
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.Surface
+import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.caltrack.ai.R
 import com.caltrack.ai.data.CalorieEntry
-import com.caltrack.ai.domain.GeminiCalorieClient
 import com.caltrack.ai.domain.ParsedFoodItem
 import com.caltrack.ai.ui.CalTrackUiState
-import com.caltrack.ai.ui.components.AmbientGlassBackdrop
 import com.caltrack.ai.ui.components.CalorieRingCard
-import com.caltrack.ai.ui.components.GlassCard
 import com.caltrack.ai.ui.components.InlineConfirmCard
-import com.caltrack.ai.ui.components.frostedBar
-import com.caltrack.ai.ui.components.frostedPill
-import com.caltrack.ai.ui.components.glassBorderColor
+import com.caltrack.ai.ui.components.IosGroupedBackdrop
+import com.caltrack.ai.ui.components.IosGroupedSection
+import com.caltrack.ai.ui.components.IosInsetDivider
+import com.caltrack.ai.ui.components.IosSectionHeader
+import com.caltrack.ai.ui.components.LiquidGlassIconButton
+import com.caltrack.ai.ui.components.TopFadeBlur
+import com.caltrack.ai.ui.components.iosGroupedItemShape
+import com.caltrack.ai.ui.components.iosLargeTitleTopPadding
+import com.caltrack.ai.ui.components.liquidGlassSurface
 import com.caltrack.ai.ui.theme.EmeraldPrimary
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
@@ -109,8 +117,6 @@ fun DashboardScreen(
     state: CalTrackUiState,
     onShiftDate: (Long) -> Unit,
     onJumpToToday: () -> Unit,
-    onOpenHistory: () -> Unit,
-    onOpenSettings: () -> Unit,
     onSubmitPrompt: (String) -> Unit,
     onUpdatePending: (ParsedFoodItem) -> Unit,
     onRemovePending: (Long) -> Unit,
@@ -119,15 +125,30 @@ fun DashboardScreen(
     onClearError: () -> Unit,
     onAddManual: (name: String, portion: String, calories: Int) -> Unit,
     onUpdateEntry: (CalorieEntry) -> Unit,
-    onDeleteEntry: (CalorieEntry) -> Unit
+    onDeleteEntry: (CalorieEntry) -> Unit,
+    hazeState: HazeState = remember { HazeState() },
+    bottomTabBarClearance: Dp = 0.dp
 ) {
     var promptText by remember { mutableStateOf("") }
-    var showManualDialog by remember { mutableStateOf(false) }
+    var showManualSheet by remember { mutableStateOf(false) }
     var editingEntry by remember { mutableStateOf<CalorieEntry?>(null) }
     val focusManager = LocalFocusManager.current
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
-    val hazeState = remember { HazeState() }
+    val haptic = LocalHapticFeedback.current
+    val listState = rememberLazyListState()
+    val density = LocalDensity.current
+
+    var topBarHeightPx by remember { mutableIntStateOf(0) }
+    var bottomDockHeightPx by remember { mutableIntStateOf(0) }
+    val topBarHeightDp = with(density) { topBarHeightPx.toDp() }
+    val bottomDockHeightDp = with(density) { bottomDockHeightPx.toDp() }
+
+    val isScrolled by remember {
+        derivedStateOf {
+            listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 28
+        }
+    }
 
     val today = LocalDate.now()
     val isToday = state.selectedDate == today
@@ -141,200 +162,222 @@ fun DashboardScreen(
     }
     val dateSubLabel = remember(state.selectedDate, today) {
         if (state.selectedDate == today) {
-            state.selectedDate.format(DateTimeFormatter.ofPattern("EEE, MMM d"))
+            state.selectedDate.format(DateTimeFormatter.ofPattern("EEEE, MMM d"))
         } else {
-            "Tap for Today"
+            "Tap to return to Today"
         }
     }
 
-    AmbientGlassBackdrop {
-        Scaffold(
-            containerColor = Color.Transparent,
-            snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
-            topBar = {
-                TelegramFrostedTopBar(
-                    hazeState = hazeState,
-                    dateLabel = dateLabel,
-                    dateSubLabel = dateSubLabel,
-                    isToday = isToday,
-                    canGoNext = state.selectedDate < today,
-                    onOpenHistory = onOpenHistory,
-                    onShiftDate = onShiftDate,
-                    onJumpToToday = onJumpToToday,
-                    onOpenSettings = onOpenSettings
-                )
-            },
-            bottomBar = {
-                TelegramAiBottomDock(
-                    hazeState = hazeState,
-                    promptText = promptText,
-                    onPromptChange = { promptText = it },
-                    isAiLoading = state.isAiLoading,
-                    geminiModel = state.profile.geminiModel,
-                    aiError = state.aiError,
-                    pendingItems = state.pendingItems,
-                    onSubmitPrompt = {
-                        focusManager.clearFocus()
-                        onSubmitPrompt(promptText)
-                    },
-                    onUpdatePending = onUpdatePending,
-                    onRemovePending = onRemovePending,
-                    onConfirmPending = {
-                        onConfirmPending()
-                        promptText = ""
-                    },
-                    onDismissPending = onDismissPending,
-                    onClearError = onClearError
-                )
+    fun triggerDeleteWithUndo(entry: CalorieEntry) {
+        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+        onDeleteEntry(entry)
+        scope.launch {
+            snackbarHostState.currentSnackbarData?.dismiss()
+            val result = snackbarHostState.showSnackbar(
+                message = "Deleted ${entry.name}",
+                actionLabel = "Undo",
+                duration = SnackbarDuration.Short
+            )
+            if (result == SnackbarResult.ActionPerformed) {
+                onAddManual(entry.name, entry.portion, entry.calories)
             }
-        ) { innerPadding ->
-            // Pass innerPadding as contentPadding so items scroll behind the frosted top & bottom bars.
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .hazeSource(state = hazeState),
-                contentPadding = PaddingValues(
-                    start = 16.dp,
-                    end = 16.dp,
-                    top = innerPadding.calculateTopPadding() + 12.dp,
-                    bottom = innerPadding.calculateBottomPadding() + 14.dp
-                ),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                item(key = "brand") {
+        }
+    }
+
+    IosGroupedBackdrop {
+        LazyColumn(
+            state = listState,
+            modifier = Modifier
+                .fillMaxSize()
+                .hazeSource(state = hazeState),
+            contentPadding = PaddingValues(
+                start = 16.dp,
+                end = 16.dp,
+                top = iosLargeTitleTopPadding(),
+                bottom = bottomDockHeightDp + 16.dp
+            )
+        ) {
+            item(key = "large_title") {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
                     Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 2.dp),
-                        horizontalArrangement = Arrangement.Center,
-                        verticalAlignment = Alignment.CenterVertically
+                        modifier = Modifier.weight(1f),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         Box(
                             modifier = Modifier
-                                .size(28.dp)
-                                .clip(RoundedCornerShape(9.dp))
+                                .size(56.dp)
+                                .clip(RoundedCornerShape(14.dp))
                                 .background(EmeraldPrimary),
                             contentAlignment = Alignment.Center
                         ) {
                             Image(
                                 painter = painterResource(R.drawable.ic_caltrack_mark),
                                 contentDescription = "CalTrack AI",
-                                modifier = Modifier.size(18.dp)
+                                modifier = Modifier.size(34.dp)
                             )
                         }
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = "CalTrack AI",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onBackground
-                        )
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = dateLabel,
+                                style = MaterialTheme.typography.displayLarge,
+                                color = MaterialTheme.colorScheme.onBackground,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Spacer(modifier = Modifier.height(2.dp))
+                            Text(
+                                text = dateSubLabel,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = if (isToday) {
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                } else {
+                                    MaterialTheme.colorScheme.primary
+                                },
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = if (!isToday) {
+                                    Modifier
+                                        .clip(RoundedCornerShape(8.dp))
+                                        .clickable(onClick = onJumpToToday)
+                                        .padding(vertical = 2.dp)
+                                } else {
+                                    Modifier
+                                }
+                            )
+                        }
                     }
-                }
-
-                item(key = "ring") {
-                    CalorieRingCard(
-                        consumed = state.totalCaloriesToday,
-                        goal = state.profile.dailyGoal
+                    Spacer(modifier = Modifier.width(12.dp))
+                    DateStepperCapsule(
+                        hazeState = hazeState,
+                        dateLabel = dateLabel,
+                        isToday = isToday,
+                        canGoNext = state.selectedDate < today,
+                        onShiftDate = onShiftDate,
+                        onJumpToToday = onJumpToToday
                     )
                 }
+                Spacer(modifier = Modifier.height(14.dp))
+            }
 
-                item(key = "header") {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 6.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Text(
-                                text = "Food Log",
-                                style = MaterialTheme.typography.titleMedium,
-                                color = MaterialTheme.colorScheme.onBackground
-                            )
-                            if (state.entries.isNotEmpty()) {
-                                Box(
-                                    modifier = Modifier
-                                        .clip(RoundedCornerShape(999.dp))
-                                        .background(MaterialTheme.colorScheme.primaryContainer)
-                                        .padding(horizontal = 9.dp, vertical = 2.dp)
-                                ) {
-                                    Text(
-                                        text = "${state.entries.size}",
-                                        style = MaterialTheme.typography.labelMedium,
-                                        color = MaterialTheme.colorScheme.onPrimaryContainer
-                                    )
-                                }
-                            }
-                        }
-                        FilledTonalButton(
-                            onClick = { showManualDialog = true },
-                            shape = RoundedCornerShape(999.dp),
-                            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.Add,
-                                contentDescription = null,
-                                modifier = Modifier.size(18.dp)
-                            )
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text("Manual")
-                        }
-                    }
+            item(key = "ring") {
+                CalorieRingCard(
+                    consumed = state.totalCaloriesToday,
+                    goal = state.profile.dailyGoal
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+            }
+
+            item(key = "header") {
+                IosSectionHeader(
+                    title = if (state.entries.isEmpty()) "Meals" else "Meals · ${state.entries.size}",
+                    modifier = Modifier.padding(bottom = 8.dp)
+                )
+            }
+
+            if (state.entries.isEmpty()) {
+                item(key = "empty") {
+                    EmptyDaySection()
                 }
-
-                if (state.entries.isEmpty()) {
-                    item(key = "empty") {
-                        EmptyDayCard()
-                    }
-                } else {
-                    items(state.entries, key = { it.id }) { entry ->
-                        FoodEntryRow(
-                            entry = entry,
-                            onClick = { editingEntry = entry },
-                            onDelete = {
-                                onDeleteEntry(entry)
-                                scope.launch {
-                                    snackbarHostState.currentSnackbarData?.dismiss()
-                                    val result = snackbarHostState.showSnackbar(
-                                        message = "Deleted ${entry.name}",
-                                        actionLabel = "Undo",
-                                        duration = SnackbarDuration.Short
-                                    )
-                                    if (result == SnackbarResult.ActionPerformed) {
-                                        onAddManual(entry.name, entry.portion, entry.calories)
-                                    }
-                                }
-                            }
-                        )
-                    }
+            } else {
+                itemsIndexed(state.entries, key = { _, item -> item.id }) { index, entry ->
+                    FoodEntryRow(
+                        entry = entry,
+                        showTopDivider = index > 0,
+                        shape = iosGroupedItemShape(index, state.entries.size),
+                        onClick = { editingEntry = entry },
+                        onDelete = { triggerDeleteWithUndo(entry) }
+                    )
                 }
             }
         }
+
+        if (isScrolled && topBarHeightDp > 0.dp) {
+            TopFadeBlur(
+                hazeState = hazeState,
+                height = topBarHeightDp + 16.dp,
+                modifier = Modifier.align(Alignment.TopCenter)
+            )
+        }
+
+        AnimatedVisibility(
+            visible = isScrolled,
+            enter = fadeIn(),
+            exit = fadeOut(),
+            modifier = Modifier.align(Alignment.TopCenter)
+        ) {
+            DashboardTopBar(
+                hazeState = hazeState,
+                dateLabel = dateLabel,
+                isToday = isToday,
+                canGoNext = state.selectedDate < today,
+                onShiftDate = onShiftDate,
+                onJumpToToday = onJumpToToday,
+                modifier = Modifier.onSizeChanged { topBarHeightPx = it.height }
+            )
+        }
+
+        Column(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .onSizeChanged { bottomDockHeightPx = it.height }
+                .padding(bottom = bottomTabBarClearance)
+                .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime)),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            SnackbarHost(
+                hostState = snackbarHostState,
+                modifier = Modifier.padding(horizontal = 16.dp)
+            )
+            LiquidGlassComposerDock(
+                hazeState = hazeState,
+                promptText = promptText,
+                onPromptChange = { promptText = it },
+                isAiLoading = state.isAiLoading,
+                aiError = state.aiError,
+                pendingItems = state.pendingItems,
+                onOpenManual = { showManualSheet = true },
+                onSubmitPrompt = {
+                    focusManager.clearFocus()
+                    onSubmitPrompt(promptText)
+                },
+                onUpdatePending = onUpdatePending,
+                onRemovePending = onRemovePending,
+                onConfirmPending = {
+                    onConfirmPending()
+                    promptText = ""
+                },
+                onDismissPending = onDismissPending,
+                onClearError = onClearError
+            )
+        }
     }
 
-    if (showManualDialog) {
-        FoodEntryDialog(
-            title = "Add Food Manually",
+    if (showManualSheet) {
+        FoodEntrySheet(
+            title = "Add Meal",
             initialName = "",
             initialPortion = "",
             initialCalories = "",
             confirmLabel = "Add",
-            onDismiss = { showManualDialog = false },
+            onDismiss = { showManualSheet = false },
             onSave = { name, portion, kcal ->
                 onAddManual(name, portion, kcal)
-                showManualDialog = false
+                showManualSheet = false
             }
         )
     }
 
     editingEntry?.let { entry ->
-        FoodEntryDialog(
-            title = "Edit Entry",
+        FoodEntrySheet(
+            title = "Edit Meal",
             initialName = entry.name,
             initialPortion = entry.portion,
             initialCalories = entry.calories.toString(),
@@ -343,128 +386,123 @@ fun DashboardScreen(
             onSave = { name, portion, kcal ->
                 onUpdateEntry(entry.copy(name = name, portion = portion, calories = kcal))
                 editingEntry = null
+            },
+            onDelete = {
+                editingEntry = null
+                triggerDeleteWithUndo(entry)
             }
         )
     }
 }
 
 @Composable
-private fun TelegramFrostedTopBar(
+private fun DashboardTopBar(
     hazeState: HazeState,
     dateLabel: String,
-    dateSubLabel: String,
     isToday: Boolean,
     canGoNext: Boolean,
-    onOpenHistory: () -> Unit,
     onShiftDate: (Long) -> Unit,
     onJumpToToday: () -> Unit,
-    onOpenSettings: () -> Unit
+    modifier: Modifier = Modifier
 ) {
-    Column(
-        modifier = Modifier
+    Row(
+        modifier = modifier
             .fillMaxWidth()
-            .frostedBar(hazeState = hazeState, progressiveTopToBottom = true)
+            .statusBarsPadding()
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .statusBarsPadding()
-                .padding(horizontal = 12.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            FilledTonalIconButton(
-                onClick = onOpenHistory,
-                colors = IconButtonDefaults.filledTonalIconButtonColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.75f),
-                    contentColor = MaterialTheme.colorScheme.primary
-                )
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.BarChart,
-                    contentDescription = "7-day history"
-                )
-            }
-
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .clip(RoundedCornerShape(999.dp))
-                    .background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.65f))
-                    .padding(horizontal = 4.dp, vertical = 2.dp)
-            ) {
-                IconButton(
-                    onClick = { onShiftDate(-1) },
-                    modifier = Modifier.size(36.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
-                        contentDescription = "Previous day"
-                    )
-                }
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(14.dp))
-                        .clickable(enabled = !isToday, onClick = onJumpToToday)
-                        .padding(horizontal = 10.dp, vertical = 2.dp)
-                ) {
-                    Text(
-                        text = dateLabel,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Text(
-                        text = dateSubLabel,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = if (isToday) {
-                            MaterialTheme.colorScheme.onSurfaceVariant
-                        } else {
-                            MaterialTheme.colorScheme.primary
-                        }
-                    )
-                }
-                IconButton(
-                    onClick = { onShiftDate(1) },
-                    enabled = canGoNext,
-                    modifier = Modifier.size(36.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-                        contentDescription = "Next day"
-                    )
-                }
-            }
-
-            FilledTonalIconButton(
-                onClick = onOpenSettings,
-                colors = IconButtonDefaults.filledTonalIconButtonColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.75f),
-                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Settings,
-                    contentDescription = "Settings"
-                )
-            }
-        }
-        HorizontalDivider(
-            thickness = 0.75.dp,
-            color = glassBorderColor()
+        Text(
+            text = dateLabel,
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f)
+        )
+        DateStepperCapsule(
+            hazeState = hazeState,
+            dateLabel = dateLabel,
+            isToday = isToday,
+            canGoNext = canGoNext,
+            onShiftDate = onShiftDate,
+            onJumpToToday = onJumpToToday
         )
     }
 }
 
 @Composable
-private fun TelegramAiBottomDock(
+private fun DateStepperCapsule(
+    hazeState: HazeState,
+    dateLabel: String,
+    isToday: Boolean,
+    canGoNext: Boolean,
+    onShiftDate: (Long) -> Unit,
+    onJumpToToday: () -> Unit
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .height(44.dp)
+            .liquidGlassSurface(
+                hazeState = hazeState,
+                shape = RoundedCornerShape(999.dp),
+                elevated = true
+            )
+            .padding(horizontal = 2.dp)
+    ) {
+        IconButton(
+            onClick = { onShiftDate(-1) },
+            modifier = Modifier.size(44.dp)
+        ) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
+                contentDescription = "Previous day",
+                tint = MaterialTheme.colorScheme.primary
+            )
+        }
+        Text(
+            text = dateLabel,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.SemiBold,
+            color = if (isToday) {
+                MaterialTheme.colorScheme.onSurface
+            } else {
+                MaterialTheme.colorScheme.primary
+            },
+            modifier = Modifier
+                .clip(RoundedCornerShape(999.dp))
+                .clickable(enabled = !isToday, onClick = onJumpToToday)
+                .padding(horizontal = 6.dp, vertical = 8.dp)
+        )
+        IconButton(
+            onClick = { onShiftDate(1) },
+            enabled = canGoNext,
+            modifier = Modifier.size(44.dp)
+        ) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                contentDescription = "Next day",
+                tint = if (canGoNext) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f)
+                }
+            )
+        }
+    }
+}
+
+@Composable
+private fun LiquidGlassComposerDock(
     hazeState: HazeState,
     promptText: String,
     onPromptChange: (String) -> Unit,
     isAiLoading: Boolean,
-    geminiModel: String,
     aiError: String?,
     pendingItems: List<ParsedFoodItem>,
+    onOpenManual: () -> Unit,
     onSubmitPrompt: () -> Unit,
     onUpdatePending: (ParsedFoodItem) -> Unit,
     onRemovePending: (Long) -> Unit,
@@ -472,163 +510,96 @@ private fun TelegramAiBottomDock(
     onDismissPending: () -> Unit,
     onClearError: () -> Unit
 ) {
-    val pulseAlpha = if (isAiLoading) {
-        val transition = rememberInfiniteTransition(label = "aiSparklePulse")
-        val animated by transition.animateFloat(
-            initialValue = 0.45f,
-            targetValue = 1f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(durationMillis = 700),
-                repeatMode = RepeatMode.Reverse
-            ),
-            label = "aiSparkleAlpha"
-        )
-        animated
-    } else {
-        1f
-    }
-
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .frostedBar(
-                hazeState = hazeState,
-                containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                progressiveTopToBottom = false
-            )
+            .padding(horizontal = 16.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        HorizontalDivider(
-            thickness = 0.75.dp,
-            color = glassBorderColor(emphasized = isAiLoading || pendingItems.isNotEmpty())
-        )
-
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .navigationBarsPadding()
-                .imePadding()
-                .padding(horizontal = 14.dp, vertical = 10.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+        AnimatedVisibility(
+            visible = aiError != null,
+            enter = fadeIn() + expandVertically(),
+            exit = fadeOut() + shrinkVertically()
         ) {
-            AnimatedVisibility(
-                visible = aiError != null,
-                enter = fadeIn() + expandVertically(),
-                exit = fadeOut() + shrinkVertically()
-            ) {
-                aiError?.let { errorMsg ->
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(18.dp))
-                            .background(MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.92f))
-                            .padding(start = 14.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
-                        verticalAlignment = Alignment.CenterVertically
+            aiError?.let { errorMsg ->
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(MaterialTheme.colorScheme.errorContainer)
+                        .padding(start = 14.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = errorMsg,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onErrorContainer,
+                        modifier = Modifier.weight(1f)
+                    )
+                    IconButton(
+                        onClick = onClearError,
+                        modifier = Modifier.size(44.dp)
                     ) {
-                        Text(
-                            text = errorMsg,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onErrorContainer,
-                            modifier = Modifier.weight(1f)
+                        Icon(
+                            imageVector = Icons.Rounded.Close,
+                            contentDescription = "Dismiss error",
+                            tint = MaterialTheme.colorScheme.onErrorContainer,
+                            modifier = Modifier.size(18.dp)
                         )
-                        IconButton(onClick = onClearError) {
-                            Icon(
-                                imageVector = Icons.Rounded.Close,
-                                contentDescription = "Dismiss error",
-                                tint = MaterialTheme.colorScheme.onErrorContainer,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
                     }
                 }
             }
+        }
 
-            AnimatedVisibility(
-                visible = pendingItems.isNotEmpty(),
-                enter = fadeIn() + expandVertically(),
-                exit = fadeOut() + shrinkVertically()
-            ) {
-                InlineConfirmCard(
-                    items = pendingItems,
-                    onUpdateItem = onUpdatePending,
-                    onRemoveItem = onRemovePending,
-                    onConfirm = onConfirmPending,
-                    onCancel = onDismissPending,
-                    hazeState = hazeState
-                )
-            }
+        AnimatedVisibility(
+            visible = pendingItems.isNotEmpty(),
+            enter = fadeIn() + expandVertically(),
+            exit = fadeOut() + shrinkVertically()
+        ) {
+            InlineConfirmCard(
+                items = pendingItems,
+                onUpdateItem = onUpdatePending,
+                onRemoveItem = onRemovePending,
+                onConfirm = onConfirmPending,
+                onCancel = onDismissPending,
+                hazeState = hazeState
+            )
+        }
 
-            // Material 3 AI Context Strip
+        val composerHeight = 60.dp
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            LiquidGlassIconButton(
+                hazeState = hazeState,
+                onClick = onOpenManual,
+                contentDescription = "Add meal manually",
+                icon = Icons.Rounded.Add,
+                size = composerHeight,
+                iconSize = 24.dp
+            )
+
             Row(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.AutoAwesome,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier
-                            .size(14.dp)
-                            .alpha(pulseAlpha)
-                    )
-                    Text(
-                        text = if (isAiLoading) "Estimating meal..." else "Gemini Quick-Log",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(999.dp))
-                        .background(MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.85f))
-                        .padding(horizontal = 8.dp, vertical = 2.dp)
-                ) {
-                    Text(
-                        text = GeminiCalorieClient.formatModelDisplayName(geminiModel),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-            }
-
-            // Telegram-style Frosted M3 Composer Pill
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .frostedPill(
+                    .weight(1f)
+                    .heightIn(min = composerHeight)
+                    .liquidGlassSurface(
                         hazeState = hazeState,
-                        shape = RoundedCornerShape(28.dp),
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
-                        emphasizedBorder = promptText.isNotBlank() || isAiLoading
+                        shape = RoundedCornerShape(30.dp),
+                        emphasized = promptText.isNotBlank() || isAiLoading,
+                        elevated = true
                     )
-                    .padding(start = 6.dp, end = 6.dp, top = 3.dp, bottom = 3.dp),
+                    .padding(start = 12.dp, end = 6.dp, top = 2.dp, bottom = 2.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Box(
-                    modifier = Modifier
-                        .padding(start = 4.dp)
-                        .size(36.dp)
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.9f)),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.AutoAwesome,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                        modifier = Modifier
-                            .size(18.dp)
-                            .alpha(pulseAlpha)
-                    )
-                }
+                Icon(
+                    painter = painterResource(R.drawable.ic_gemini_logo),
+                    contentDescription = "Gemini AI",
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(20.dp)
+                )
 
                 OutlinedTextField(
                     value = promptText,
@@ -639,7 +610,7 @@ private fun TelegramAiBottomDock(
                             text = if (isAiLoading) {
                                 "Estimating calories..."
                             } else {
-                                "300g cooked white rice..."
+                                "e.g. 100g Rice"
                             },
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
@@ -672,22 +643,22 @@ private fun TelegramAiBottomDock(
                     colors = IconButtonDefaults.filledIconButtonColors(
                         containerColor = MaterialTheme.colorScheme.primary,
                         contentColor = MaterialTheme.colorScheme.onPrimary,
-                        disabledContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                        disabledContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                         disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant
                     ),
                     modifier = Modifier.size(44.dp)
                 ) {
                     if (isAiLoading) {
                         CircularProgressIndicator(
-                            modifier = Modifier.size(20.dp),
-                            strokeWidth = 2.5.dp,
+                            modifier = Modifier.size(18.dp),
+                            strokeWidth = 2.dp,
                             color = MaterialTheme.colorScheme.primary
                         )
                     } else {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.Send,
+                            imageVector = Icons.Rounded.ArrowUpward,
                             contentDescription = "Estimate calories with Gemini",
-                            modifier = Modifier.size(19.dp)
+                            modifier = Modifier.size(20.dp)
                         )
                     }
                 }
@@ -699,191 +670,241 @@ private fun TelegramAiBottomDock(
 @Composable
 private fun FoodEntryRow(
     entry: CalorieEntry,
+    showTopDivider: Boolean,
+    shape: RoundedCornerShape,
     onClick: () -> Unit,
     onDelete: () -> Unit
 ) {
     val numberFmt = NumberFormat.getIntegerInstance(Locale.getDefault())
+    val currentOnDelete by rememberUpdatedState(onDelete)
+    val dismissState = rememberSwipeToDismissBoxState(
+        confirmValueChange = { value ->
+            if (value == SwipeToDismissBoxValue.EndToStart) {
+                currentOnDelete()
+                true
+            } else {
+                false
+            }
+        }
+    )
 
-    GlassCard(
-        onClick = onClick,
-        shape = RoundedCornerShape(22.dp)
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(start = 14.dp, end = 6.dp, top = 12.dp, bottom = 12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
+    SwipeToDismissBox(
+        state = dismissState,
+        enableDismissFromStartToEnd = false,
+        enableDismissFromEndToStart = true,
+        backgroundContent = {
             Box(
                 modifier = Modifier
-                    .size(42.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.85f)),
-                contentAlignment = Alignment.Center
+                    .fillMaxSize()
+                    .clip(shape)
+                    .background(MaterialTheme.colorScheme.error)
+                    .padding(horizontal = 20.dp),
+                contentAlignment = Alignment.CenterEnd
             ) {
-                Icon(
-                    imageVector = Icons.Rounded.Restaurant,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = Modifier.size(20.dp)
-                )
-            }
-            Spacer(modifier = Modifier.width(12.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = entry.name,
-                    style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                if (entry.portion.isNotBlank()) {
-                    Text(
-                        text = entry.portion,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-            }
-            Spacer(modifier = Modifier.width(8.dp))
-            Box(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(999.dp))
-                    .background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.85f))
-                    .padding(horizontal = 10.dp, vertical = 5.dp)
-            ) {
-                Text(
-                    text = "${numberFmt.format(entry.calories)} kcal",
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.primary
-                )
-            }
-            IconButton(onClick = onDelete) {
                 Icon(
                     imageVector = Icons.Rounded.DeleteOutline,
                     contentDescription = "Delete ${entry.name}",
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    tint = MaterialTheme.colorScheme.onError
                 )
+            }
+        }
+    ) {
+        Surface(
+            onClick = onClick,
+            modifier = Modifier.fillMaxWidth(),
+            shape = shape,
+            color = MaterialTheme.colorScheme.surface,
+            tonalElevation = 0.dp,
+            shadowElevation = 0.dp
+        ) {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                if (showTopDivider) {
+                    IosInsetDivider(startIndent = 16.dp)
+                }
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 58.dp)
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = entry.name,
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontWeight = FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        if (entry.portion.isNotBlank()) {
+                            Text(
+                                text = entry.portion,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Text(
+                        text = "${numberFmt.format(entry.calories)} kcal",
+                        style = MaterialTheme.typography.bodyLarge.copy(fontFeatureSettings = "tnum"),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f),
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
             }
         }
     }
 }
 
 @Composable
-private fun EmptyDayCard() {
-    GlassCard(shape = RoundedCornerShape(24.dp)) {
-        Row(
+private fun EmptyDaySection() {
+    IosGroupedSection {
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(18.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp)
+                .padding(horizontal = 20.dp, vertical = 28.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            Box(
-                modifier = Modifier
-                    .size(42.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(MaterialTheme.colorScheme.primaryContainer),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.AutoAwesome,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = Modifier.size(20.dp)
-                )
-            }
-            Column {
-                Text(
-                    text = "Nothing logged yet",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Text(
-                    text = "Type a meal in the Gemini bar below or tap Manual.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
+            Text(
+                text = "No meals logged",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                text = "Type a meal below or tap + to add manually.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
         }
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun FoodEntryDialog(
+private fun FoodEntrySheet(
     title: String,
     initialName: String,
     initialPortion: String,
     initialCalories: String,
     confirmLabel: String,
     onDismiss: () -> Unit,
-    onSave: (name: String, portion: String, calories: Int) -> Unit
+    onSave: (name: String, portion: String, calories: Int) -> Unit,
+    onDelete: (() -> Unit)? = null
 ) {
     var name by remember { mutableStateOf(initialName) }
     var caloriesText by remember { mutableStateOf(initialCalories) }
     var portion by remember { mutableStateOf(initialPortion) }
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     val calories = caloriesText.toIntOrNull()
     val canSave = name.isNotBlank() && calories != null && calories >= 0
 
-    AlertDialog(
+    ModalBottomSheet(
         onDismissRequest = onDismiss,
-        shape = RoundedCornerShape(28.dp),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-        title = { Text(title) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                OutlinedTextField(
-                    value = name,
-                    onValueChange = { name = it },
-                    label = { Text("Food name") },
-                    singleLine = true,
-                    shape = RoundedCornerShape(14.dp),
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
-                    modifier = Modifier.fillMaxWidth()
+        sheetState = sheetState,
+        containerColor = MaterialTheme.colorScheme.background,
+        shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime))
+                .padding(horizontal = 16.dp)
+                .padding(bottom = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                TextButton(onClick = onDismiss) {
+                    Text("Cancel")
+                }
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
-                OutlinedTextField(
-                    value = caloriesText,
-                    onValueChange = { caloriesText = it.filter(Char::isDigit).take(5) },
-                    label = { Text("Calories (kcal)") },
-                    singleLine = true,
-                    shape = RoundedCornerShape(14.dp),
-                    keyboardOptions = KeyboardOptions(
-                        keyboardType = KeyboardType.Number,
-                        imeAction = ImeAction.Next
-                    ),
-                    modifier = Modifier.fillMaxWidth()
-                )
-                OutlinedTextField(
-                    value = portion,
-                    onValueChange = { portion = it },
-                    label = { Text("Portion (optional)") },
-                    placeholder = { Text("e.g. 300g, 1 bowl") },
-                    singleLine = true,
-                    shape = RoundedCornerShape(14.dp),
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    modifier = Modifier.fillMaxWidth()
-                )
+                TextButton(
+                    enabled = canSave,
+                    onClick = {
+                        if (canSave) {
+                            onSave(name.trim(), portion.trim(), calories)
+                        }
+                    }
+                ) {
+                    Text(confirmLabel, fontWeight = FontWeight.SemiBold)
+                }
             }
-        },
-        confirmButton = {
-            Button(
-                enabled = canSave,
-                shape = RoundedCornerShape(14.dp),
-                onClick = {
-                    if (canSave && calories != null) {
-                        onSave(name.trim(), portion.trim(), calories)
+
+            IosGroupedSection {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    OutlinedTextField(
+                        value = name,
+                        onValueChange = { name = it },
+                        label = { Text("Food name") },
+                        singleLine = true,
+                        shape = RoundedCornerShape(12.dp),
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    OutlinedTextField(
+                        value = caloriesText,
+                        onValueChange = { caloriesText = it.filter(Char::isDigit).take(5) },
+                        label = { Text("Calories (kcal)") },
+                        singleLine = true,
+                        shape = RoundedCornerShape(12.dp),
+                        keyboardOptions = KeyboardOptions(
+                            keyboardType = KeyboardType.Number,
+                            imeAction = ImeAction.Next
+                        ),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    OutlinedTextField(
+                        value = portion,
+                        onValueChange = { portion = it },
+                        label = { Text("Portion (optional)") },
+                        placeholder = { Text("e.g. 300g, 1 bowl") },
+                        singleLine = true,
+                        shape = RoundedCornerShape(12.dp),
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            }
+
+            if (onDelete != null) {
+                IosGroupedSection(onClick = onDelete) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 50.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = "Delete Entry",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.error
+                        )
                     }
                 }
-            ) {
-                Text(confirmLabel)
             }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
         }
-    )
+    }
 }
