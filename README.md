@@ -45,8 +45,6 @@
 
 ## Screenshots
 
-<sub>Previews automatically adapt to your GitHub Light or Dark theme.</sub>
-
 <table>
   <tr>
     <td align="center" width="25%">
