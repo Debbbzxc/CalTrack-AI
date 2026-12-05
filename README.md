@@ -1,7 +1,12 @@
 <div align="center">
-  <img src="app/src/main/res/drawable-nodpi/chompmunk_mascot.png" alt="Chompmunk mascot" width="128" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="screenshots/banner-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="screenshots/banner-light.png">
+    <img src="screenshots/banner-light.png" alt="Chompmunk — AI-powered Android calorie & weight tracker" width="100%" />
+  </picture>
 
-  <h1>Chompmunk</h1>
+  <br /><br />
+
   <p>
     <strong>Log meals in plain English. Track calories &amp; weight offline-first with Google Gemini.</strong>
   </p>
@@ -124,8 +129,8 @@
       Guided onboarding calculates BMR and TDEE (Mifflin-St Jeor) for <strong>Lose</strong>, <strong>Maintain</strong>, or <strong>Gain</strong> goals in Metric or Imperial units—recalculable anytime from Settings.
     </td>
     <td width="50%" valign="top">
-      <h3>Liquid Glass UI &amp; Mascot</h3>
-      Frosted-glass navigation chrome powered by Haze, an in-app <strong>System / Light / Dark</strong> switcher, and an expressive Chompmunk companion that respects Android's <em>Reduce Motion</em> setting.
+      <h3>Chomp Ring Identity &amp; Liquid Glass UI</h3>
+      Features the <strong>Chomp Ring</strong> vector brand mark (with Android 13+ adaptive &amp; monochrome themed icons), frosted-glass navigation chrome powered by Haze, an in-app <strong>System / Light / Dark</strong> switcher, and an expressive Chompmunk companion that respects Android's <em>Reduce Motion</em> setting.
     </td>
   </tr>
   <tr>
@@ -233,7 +238,8 @@ Set the following environment variables, then run `./gradlew assembleRelease`:
 │       │   │   └── ui/          # Compose screens, Liquid Glass & mascot components, theme, ViewModel
 │       │   └── res/             # App icons, mascot drawables, backup & extraction rules
 │       └── test/                # JUnit unit tests
-├── screenshots/                 # Light & dark UI previews rendered from Compose previews
+├── logo-kit/                    # Chomp Ring master SVGs, icon variants, presentation board & brand guidelines
+├── screenshots/                 # Adaptive README banners & light/dark UI previews rendered from Compose previews
 ├── seed/                        # Sample JSON & CSV datasets for import/testing
 ├── GEMINI_API_KEY_GUIDE.md      # Step-by-step guide to creating & adding a Gemini API key
 └── firestore.rules              # Cloud Firestore security & validation rules

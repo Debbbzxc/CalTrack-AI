@@ -1,0 +1,53 @@
+{
+  "brand": "Chompmunk",
+  "tagline": "Friendly AI calorie & weight tracking",
+  "brief": "Chompmunk is an AI-powered Android calorie and weight tracker with a friendly chipmunk companion, Liquid Glass UI, and offline-first sync. The logo needed to be cute, approachable, and non-clinical while scaling cleanly down to 16 px favicons and Android monochrome adaptive icons.",
+  "adjectives": [
+    "cute",
+    "friendly",
+    "playful",
+    "clean",
+    "approachable"
+  ],
+  "criteria": "Success: unmistakably cute and distinct from diet-app clichés, survives 16 px and one-colour monochrome, and harmonizes with Chompmunk's Caramel, Honey Gold, and Lettuce palette.",
+  "industry": "consumer-app",
+  "mockups": [
+    "app-icon",
+    "readme",
+    "website",
+    "social",
+    "favicon-tab",
+    "sticker"
+  ],
+  "nav": [
+    "Features",
+    "Privacy",
+    "Download APK"
+  ],
+  "brand_color": "#D48814",
+  "greyscale": false,
+  "designer": "Antigravity (logo-design-skill)",
+  "round": 2,
+  "concepts": [
+    {
+      "name": "Chomp Ring (Approved)",
+      "symbol": "masters/chompmunk-symbol-color.svg",
+      "symbol_on_tile": "masters/chompmunk-symbol-dark.svg",
+      "tile_color": "#2B1422",
+      "lockup": "masters/chompmunk-horizontal-color.svg",
+      "lockup_on_dark": "masters/chompmunk-horizontal-dark.svg",
+      "idea": "A bold circular C (echoing Chompmunk's CalorieRing) topped with cute chipmunk ears, playfully chomping a fresh green calorie morsel.",
+      "rationale": [
+        "Combines the initial C, the app's CalorieRing UI motif, and a cute chipmunk into one 19-anchor geometric mark (100/100 svg_audit score)",
+        "Uses Chompmunk's existing Material 3 palette: Caramel (#D48814) & Lettuce (#4B9634) on light, Honey Gold (#F2B441) & Bright Lettuce (#7CD957) on dark",
+        "Includes an optically enlarged small-size cut for 16-24 px favicons and crisp one-colour monochrome variants for Android adaptive icons"
+      ]
+    }
+  ],
+  "recommendation": "Chomp Ring — cute, ownable, and razor-sharp from 16 px favicons to full-bleed Android launcher icons.",
+  "next_steps": [
+    "Review the colour palette, lockups, and mockups",
+    "Optionally apply Chomp Ring to Android launcher & monochrome drawable resources",
+    "Outline the wordmark text in a vector editor if preparing print merchandise"
+  ]
+}
