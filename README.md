@@ -1,21 +1,39 @@
 <div align="center">
-  <img src="app/src/main/res/drawable-nodpi/chompmunk_mascot.png" alt="Chompmunk mascot" width="132" />
-  <h1>Chompmunk</h1>
-  <p><strong>AI-powered Android calorie &amp; weight tracker with a friendly mascot, Liquid Glass UI, and offline-first sync.</strong></p>
+  <img src="app/src/main/res/drawable-nodpi/chompmunk_mascot.png" alt="Chompmunk mascot" width="128" />
 
+  <h1>Chompmunk</h1>
   <p>
-    <img src="https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-4B9634?style=flat-square&logo=android&logoColor=white" alt="Android 8.0+" />
-    <img src="https://img.shields.io/badge/Kotlin-2.1-7F52FF?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin 2.1" />
-    <img src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-B56B00?style=flat-square&logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
-    <img src="https://img.shields.io/badge/AI-Google%20Gemini-646B9C?style=flat-square&logo=googlegemini&logoColor=white" alt="Google Gemini" />
+    <strong>Log meals in plain English. Track calories &amp; weight offline-first with Google Gemini.</strong>
   </p>
 
   <p>
     <a href="https://github.com/Debbbzxc/Chompmunk/releases/latest">
-      <img src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" alt="Get it on GitHub" height="64" />
+      <img src="https://img.shields.io/github/v/release/Debbbzxc/Chompmunk?style=flat-square&color=D48814&label=Release" alt="Latest Release" />
     </a>
+    <img src="https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-4B9634?style=flat-square&logo=android&logoColor=white" alt="Android 8.0+" />
+    <img src="https://img.shields.io/badge/Kotlin-2.1-7F52FF?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin 2.1" />
+    <img src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-2B1422?style=flat-square&logo=jetpackcompose&logoColor=F2B441" alt="Jetpack Compose" />
+    <img src="https://img.shields.io/badge/Gemini%20AI-BYOK-646B9C?style=flat-square&logo=googlegemini&logoColor=white" alt="Google Gemini BYOK" />
+  </p>
+
+  <p>
+    <a href="#screenshots">Screenshots</a> &nbsp;·&nbsp;
+    <a href="#how-it-works">How It Works</a> &nbsp;·&nbsp;
+    <a href="#features">Features</a> &nbsp;·&nbsp;
+    <a href="#privacy--security">Privacy &amp; Security</a> &nbsp;·&nbsp;
+    <a href="#get-started">Get Started</a> &nbsp;·&nbsp;
+    <a href="#building-from-source">Build from Source</a>
+  </p>
+
+  <br />
+
+  <p>
+    <a href="https://github.com/Debbbzxc/Chompmunk/releases/latest">
+      <img src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" alt="Get it on GitHub" height="62" />
+    </a>
+    &nbsp;
     <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Debbbzxc/Chompmunk">
-      <img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="64" />
+      <img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="62" />
     </a>
   </p>
 </div>
@@ -24,21 +42,33 @@
 
 ## Screenshots
 
-*Previews automatically adapt to your GitHub Light or Dark theme.*
+<sub>Previews automatically adapt to your GitHub Light or Dark theme.</sub>
 
 <table>
   <tr>
-    <td align="center"><strong>Today</strong></td>
-    <td align="center"><strong>7-Day Calories</strong></td>
-    <td align="center"><strong>Weight Trend</strong></td>
-    <td align="center"><strong>Settings</strong></td>
+    <td align="center" width="25%">
+      <strong>Today</strong><br />
+      <sub>Calorie ring &amp; AI prompt bar</sub>
+    </td>
+    <td align="center" width="25%">
+      <strong>7-Day Calories</strong><br />
+      <sub>Weekly bars &amp; adherence</sub>
+    </td>
+    <td align="center" width="25%">
+      <strong>Weight Trend</strong><br />
+      <sub>Body-weight curve over time</sub>
+    </td>
+    <td align="center" width="25%">
+      <strong>Settings</strong><br />
+      <sub>Theme, Gemini AI &amp; Sync</sub>
+    </td>
   </tr>
   <tr>
     <td align="center">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="screenshots/dashboard-dark.png">
         <source media="(prefers-color-scheme: light)" srcset="screenshots/dashboard-light.png">
-        <img alt="Daily Dashboard" src="screenshots/dashboard-light.png" width="195">
+        <img alt="Today Dashboard" src="screenshots/dashboard-light.png" width="195">
       </picture>
     </td>
     <td align="center">
@@ -59,7 +89,7 @@
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="screenshots/settings-dark.png">
         <source media="(prefers-color-scheme: light)" srcset="screenshots/settings-light.png">
-        <img alt="Settings and Theme Switcher" src="screenshots/settings-light.png" width="195">
+        <img alt="Settings" src="screenshots/settings-light.png" width="195">
       </picture>
     </td>
   </tr>
@@ -67,43 +97,80 @@
 
 ---
 
-## What Chompmunk Does
+## How It Works
 
-- **Natural-language meal logging** — Type what you ate in plain text (e.g. *"200g grilled chicken breast and 1 cup cooked rice"*). Chompmunk calls the Google Gemini REST API (default `gemini-3.5-flash-lite`, configurable in **Settings → Gemini AI**) to estimate USDA-aligned portions and calories.
-- **Review before saving & manual control** — Edit, adjust, or dismiss AI-parsed items inline before confirming. Add entries manually anytime, tap any meal to edit it, or swipe to delete with confirmation and undo.
-- **Personalized TDEE & calorie targets** — A guided onboarding flow calculates BMR, TDEE (Mifflin-St Jeor), and daily targets for **Lose**, **Maintain**, or **Gain** goals in Metric or Imperial units—recalculable anytime from **Settings**.
-- **At-a-glance daily & weekly tracking** — Monitor remaining calories with the `CalorieRing` gauge, jump across dates with the date pill, check 7-day averages and target adherence, and chart body-weight trends over time.
-- **Expressive mascot & Liquid Glass UI** — Features an animated Chompmunk companion (respecting Android's *Reduce Motion* accessibility setting), frosted-glass navigation chrome powered by Haze, and an in-app **System / Light / Dark** theme switcher.
-- **Offline-first with optional cloud sync** — Everything is stored locally in Room and DataStore first. Sign in with verified Email/Password or Google Sign-In to sync meals, weight history, and profile preferences via Cloud Firestore.
-- **Portable backups & sample datasets** — Export or restore full history in JSON or CSV (with spreadsheet formula sanitization), or import ready-made sample data from [`seed/`](seed/).
+1. **Describe what you ate** — Type naturally into the bottom prompt bar (e.g., *"200g grilled chicken breast, 1 cup cooked rice, and a flat white"*).
+2. **Review before saving** — Chompmunk sends your prompt directly to the Google Gemini REST API using your own API key and returns structured, USDA-aligned items you can edit or dismiss inline.
+3. **Track daily & long-term progress** — Confirmed meals update your `CalorieRing` immediately offline, roll into 7-day calorie averages alongside your weight trend, and optionally sync to Cloud Firestore.
 
 ---
 
-## Security & Privacy
+## Features
 
-- **Encrypted API keys at rest** — Your Gemini API key is encrypted locally using Android Keystore (`AES-256-GCM`).
-- **Zero-knowledge cross-device key sync** — Optionally sync your API key across devices protected by a passphrase you choose (`PBKDF2WithHmacSHA256` + `AES-256-GCM`) before it ever reaches Firestore.
-- **Strict cloud isolation** — Included [`firestore.rules`](firestore.rules) enforce verified-email, owner-only access and strict field-level schema validation.
-- **No accidental key leaks** — Local storage is excluded from Android Auto Backup/device transfer, and release builds intentionally strip `BuildConfig.GEMINI_API_KEY`.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Natural-Language AI Logging</h3>
+      Bring your own Google Gemini API key—no subscriptions or middleman servers. Defaults to <code>gemini-3.5-flash-lite</code> and lets you switch model IDs anytime in <strong>Settings → Gemini AI</strong>.
+    </td>
+    <td width="50%" valign="top">
+      <h3>Full Manual Control</h3>
+      Edit or remove AI-parsed items before committing. Add meals manually with <code>+</code>, tap any logged entry to adjust details, or swipe to delete with confirmation and undo.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Personalized TDEE &amp; Goals</h3>
+      Guided onboarding calculates BMR and TDEE (Mifflin-St Jeor) for <strong>Lose</strong>, <strong>Maintain</strong>, or <strong>Gain</strong> goals in Metric or Imperial units—recalculable anytime from Settings.
+    </td>
+    <td width="50%" valign="top">
+      <h3>Liquid Glass UI &amp; Mascot</h3>
+      Frosted-glass navigation chrome powered by Haze, an in-app <strong>System / Light / Dark</strong> switcher, and an expressive Chompmunk companion that respects Android's <em>Reduce Motion</em> setting.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Offline-First + Optional Cloud Sync</h3>
+      Room and DataStore serve as the local source of truth so logging works without a connection. Sign in with verified Email/Password or Google Sign-In to sync across devices via Cloud Firestore.
+    </td>
+    <td width="50%" valign="top">
+      <h3>Portable Backups &amp; Sample Data</h3>
+      Export or restore your complete meal and weight history as JSON or CSV (with spreadsheet formula sanitization), or try the app immediately with sample datasets in <a href="seed/"><code>seed/</code></a>.
+    </td>
+  </tr>
+</table>
 
 ---
 
-## Quick Start (Users)
+## Privacy & Security
 
-1. **Install the APK** from [GitHub Releases](https://github.com/Debbbzxc/Chompmunk/releases/latest) or track updates automatically via [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Debbbzxc/Chompmunk).
-2. **Add your Gemini API key** in **Settings → Gemini AI** — follow the step-by-step instructions in [`GEMINI_API_KEY_GUIDE.md`](GEMINI_API_KEY_GUIDE.md).
-3. *(Optional)* **Try sample data** — Import [`seed/chompmunk-seed.json`](seed/chompmunk-seed.json) or [`seed/chompmunk-seed.csv`](seed/chompmunk-seed.csv) from **Settings → Cloud Sync & Backup**.
+Chompmunk is designed around **Bring Your Own Key (BYOK)** and local-first ownership:
+
+| Protection | Implementation |
+|---|---|
+| **Encrypted local API key** | Your Gemini API key is encrypted at rest using Android Keystore (`AES-256-GCM`). |
+| **Zero-knowledge key sync** | Optional cross-device key sync encrypts your key on-device with your passphrase (`PBKDF2WithHmacSHA256` + `AES-256-GCM`) before it ever leaves the device. |
+| **Strict cloud isolation** | [`firestore.rules`](firestore.rules) enforces verified-email, owner-only access and field-level schema validation. |
+| **No accidental key leaks** | Local data is excluded from Android Auto Backup and device transfer, and release builds strip `BuildConfig.GEMINI_API_KEY`. |
 
 ---
 
-## Building From Source
+## Get Started
+
+1. **Install the APK** — Download the latest release from [GitHub Releases](https://github.com/Debbbzxc/Chompmunk/releases/latest) or add Chompmunk to [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Debbbzxc/Chompmunk) for automatic update tracking.
+2. **Connect Google Gemini** — Open **Settings → Gemini AI** and paste your API key from [Google AI Studio](https://aistudio.google.com/app/api-keys). Need a walkthrough? See [`GEMINI_API_KEY_GUIDE.md`](GEMINI_API_KEY_GUIDE.md).
+3. *(Optional)* **Load sample data** — Import [`seed/chompmunk-seed.json`](seed/chompmunk-seed.json) or [`seed/chompmunk-seed.csv`](seed/chompmunk-seed.csv) under **Settings → Cloud Sync & Backup**.
+
+---
+
+## Building from Source
 
 ### Prerequisites
 
-- Android Studio (Ladybug or newer) or **JDK 17** + **Android SDK 35**
-- *(Optional)* A [Google AI Studio](https://aistudio.google.com/app/api-keys) Gemini API key
+- **Android Studio** (Ladybug or newer) or **JDK 17** + **Android SDK 35**
+- *(Optional)* A Gemini API key from [Google AI Studio](https://aistudio.google.com/app/api-keys)
 
-### Setup & Build
+### Local Build & Tests
 
 1. **Clone the repository**
    ```bash
@@ -111,40 +178,49 @@
    cd Chompmunk
    ```
 
-2. **Configure `local.properties`** in the project root
+2. **Create `local.properties`** in the project root
    ```properties
    sdk.dir=/path/to/Android/Sdk
-   # Optional for debug builds (ignored in release builds)
+   # Optional for debug builds (stripped in release builds)
    GEMINI_API_KEY=your_gemini_api_key_here
    ```
 
 3. *(Optional)* **Enable Firebase Auth & Cloud Firestore**
-   - Place your Firebase `google-services.json` (configured for `com.chompmunk.app`) in `app/google-services.json`. If absent, the Gradle script automatically skips the Google Services plugin so local builds still succeed.
+   - Drop your Firebase `google-services.json` (configured for `com.chompmunk.app`) into `app/google-services.json`. If omitted, Gradle automatically skips the Google Services plugin so local builds still succeed.
    - Deploy [`firestore.rules`](firestore.rules) to your Firebase project.
 
-4. **Build & run unit tests**
+4. **Build debug APK & run unit tests**
    ```bash
    ./gradlew assembleDebug
    ./gradlew testDebugUnitTest
    ```
 
-5. *(Optional)* **Signed release builds** — Set `KEYSTORE_PATH`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, and `KEY_PASSWORD` in your environment, then run `./gradlew assembleRelease`.
+<details>
+<summary><strong>Signed release builds</strong></summary>
+
+Set the following environment variables, then run `./gradlew assembleRelease`:
+
+- `KEYSTORE_PATH`
+- `KEYSTORE_PASSWORD`
+- `KEY_ALIAS`
+- `KEY_PASSWORD`
+
+</details>
 
 ---
 
 ## Tech Stack
 
-| Layer | Technologies |
+| Layer | Stack |
 |---|---|
-| **Language & UI** | Kotlin 2.1, Jetpack Compose (BOM `2024.12.01`), Material 3, Haze `1.5.2` |
-| **Local Storage & Crypto** | Room `2.6.1` (KSP), DataStore Preferences, Android Keystore (`AES-256-GCM`) |
-| **AI** | Google Gemini REST API (`generativelanguage.googleapis.com`) |
-| **Cloud & Auth** | Firebase Authentication, Android Credential Manager (Google Sign-In), Cloud Firestore |
-| **Platform** | Min SDK 26 (Android 8.0) · Target / Compile SDK 35 (Android 15) |
+| **Language & UI** | Kotlin `2.1.0`, Jetpack Compose (BOM `2024.12.01`), Material 3, Haze `1.5.2` |
+| **Local Storage & Crypto** | Room `2.6.1` (KSP), DataStore Preferences `1.1.1`, Android Keystore (`AES-256-GCM`) |
+| **AI Integration** | Google Gemini REST API (`generativelanguage.googleapis.com`) |
+| **Cloud & Auth** | Firebase BOM `33.7.0` (Auth, Firestore), Android Credential Manager `1.3.0` (Google Sign-In) |
+| **Platform** | Min SDK `26` (Android 8.0) · Target & Compile SDK `35` (Android 15) · AGP `8.7.3` |
 
----
-
-## Project Layout
+<details>
+<summary><strong>Project Structure</strong></summary>
 
 ```text
 ├── app/
@@ -154,11 +230,13 @@
 │       │   ├── java/com/chompmunk/app/
 │       │   │   ├── data/        # Room DB, DAOs, DataStore, Firestore sync, AES-GCM ciphers
 │       │   │   ├── domain/      # Gemini REST client, TDEE calculator, JSON/CSV backup codec
-│       │   │   └── ui/          # Compose screens, Liquid Glass & mascot components, theme, ViewModel, previews
+│       │   │   └── ui/          # Compose screens, Liquid Glass & mascot components, theme, ViewModel
 │       │   └── res/             # App icons, mascot drawables, backup & extraction rules
 │       └── test/                # JUnit unit tests
 ├── screenshots/                 # Light & dark UI previews rendered from Compose previews
 ├── seed/                        # Sample JSON & CSV datasets for import/testing
-├── GEMINI_API_KEY_GUIDE.md      # End-user guide to creating & adding a Gemini API key
+├── GEMINI_API_KEY_GUIDE.md      # Step-by-step guide to creating & adding a Gemini API key
 └── firestore.rules              # Cloud Firestore security & validation rules
 ```
+
+</details>
