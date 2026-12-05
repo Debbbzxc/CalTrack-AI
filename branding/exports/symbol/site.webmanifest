@@ -1,5 +1,6 @@
 {
-  "name": "CalTrack AI logo",
+  "name": "Chompmunk",
+  "short_name": "Chompmunk",
   "icons": [
     {
       "src": "/icon-192.png",
@@ -18,7 +19,7 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#047857",
-  "background_color": "#047857",
+  "theme_color": "#9A3412",
+  "background_color": "#9A3412",
   "display": "standalone"
 }

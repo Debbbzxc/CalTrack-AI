@@ -1,6 +1,6 @@
 # How to Create and Add a Gemini API Key
 
-CalTrack AI uses your own Google Gemini API key to parse natural-language meal entries into calorie estimates. Follow the steps below to create a key in Google AI Studio and add it to the app.
+Chompmunk uses your own Google Gemini API key to parse natural-language meal entries into calorie estimates. Follow the steps below to create a key in Google AI Studio and add it to the app.
 
 ## 1. Create a Gemini API Key
 
@@ -12,9 +12,9 @@ CalTrack AI uses your own Google Gemini API key to parse natural-language meal e
 
 > Keep your API key private. Do not share it publicly or commit it to a Git repository.
 
-## 2. Add the Key in CalTrack AI
+## 2. Add the Key in Chompmunk
 
-1. Open **CalTrack AI** and go to **Settings**.
+1. Open **Chompmunk** and go to **Settings**.
 2. Tap **Gemini AI**.
 3. Under the **Gemini API Key** section, paste your `AIza...` key into the **API Key** field.
 4. Tap **Save Key**.

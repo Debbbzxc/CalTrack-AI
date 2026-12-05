@@ -1,44 +1,46 @@
-# CalTrack AI — Logo Guidelines
+# Chompmunk — Brand & Logo Guidelines
 
 ## 1. The logo
-- **Idea:** **Track C** — two concentric, equal-weight open arcs: an Emerald `C` (daily calorie goal) cradling a Citrus Amber progress arc (daily intake), uniting the brand initial with the app's signature `CalorieRing`.
+- **Idea:** **The Chompmunk Mark** — a minimal geometric chipmunk face with plump chomping cheeks, a signature forehead stripe, a crisp buck-tooth, and a leafy Forest Green accent tucked beside the right ear. Built from pure circles, ellipses, and clean curves on a 256×256 grid so it stays sharp from a 16 px favicon to an Android adaptive icon.
 - **Versions:**
-  - **Symbol (primary app mark):** `branding/svg/caltrack-symbol-color.svg` (light), `caltrack-symbol-on-dark.svg` (dark), `caltrack-symbol-on-tile.svg` (on Emerald `#047857`), `caltrack-symbol-small.svg` (16–24 px).
-  - **Lockups:** `caltrack-lockup-horizontal-color.svg`, `caltrack-lockup-horizontal-dark.svg`, `caltrack-lockup-stacked-color.svg`.
+  - **Symbol (primary app mark):** `branding/svg/chompmunk-symbol-color.svg` (light), `chompmunk-symbol-on-dark.svg` (dark), `chompmunk-symbol-on-tile.svg` (on Toasted Acorn `#9A3412`), `chompmunk-symbol-small.svg` (16–24 px).
+  - **Lockups:** `chompmunk-lockup-horizontal-color.svg`, `chompmunk-lockup-horizontal-dark.svg`, `chompmunk-lockup-stacked-color.svg`.
   - **One-colour & web/app exports:** `branding/exports/symbol/` and `branding/exports/lockup/`.
-  - **Android app resources:** `app/src/main/res/drawable/ic_launcher_foreground.xml`, `ic_launcher_background.xml`, `ic_launcher_monochrome.xml`, `ic_caltrack_mark.xml`, and `mipmap-anydpi-v26/ic_launcher.xml`.
+  - **Android app resources:** `app/src/main/res/drawable/ic_launcher_foreground.xml`, `ic_launcher_background.xml`, `ic_launcher_monochrome.xml`, `ic_chompmunk_mark.xml`, and `mipmap-anydpi-v26/ic_launcher.xml`.
 
 ## 2. Clear space
-Keep a clear zone of **1 × stroke width** (32 units on the 256×256 grid — the thickness of the outer `C` arc) around the symbol or lockup on all sides. Inside Android adaptive icons, keep the symbol inside the central 66 dp safe zone of the 108 dp viewport.
+Keep a clear zone of **12% of the mark width** (30 units on the 256×256 grid) around the symbol or lockup on all sides. Inside Android adaptive icons, keep the symbol inside the central 66 dp safe zone of the 108 dp viewport.
 
 ## 3. Minimum size
 | Version | Screen | Print |
 |---|---|---|
 | Horizontal lockup | 112 px wide | 28 mm wide |
 | Stacked lockup | 72 px wide | 20 mm wide |
-| Symbol | 16 px (use `caltrack-symbol-small.svg`) | 6 mm |
+| Symbol | 16 px (use `chompmunk-symbol-small.svg`) | 6 mm |
 
-## 4. Colour
-| Name | HEX | RGB | CMYK (approx.) | Approved use |
-|---|---|---|---|---|
-| **Emerald Primary** | `#047857` | `4, 120, 87` | `97, 0, 28, 53` | Outer `C` on light; app-icon tile background (5.48:1 vs white) |
-| **Citrus Amber** | `#D97706` | `217, 119, 6` | `0, 45, 97, 15` | Inner arc on light surfaces (3.19:1 vs white) |
-| **Emerald Bright** | `#34D399` | `52, 211, 153` | `75, 0, 27, 17` | Outer `C` on dark `#0B1318` (9.75:1) |
-| **Citrus Glow** | `#FBBF24` | `251, 191, 36` | `0, 24, 86, 2` | Inner arc on dark `#0B1318` (11.23:1) and Emerald tile (3.29:1) |
-| **Deep Ink** | `#0F172A` | `15, 23, 42` | `64, 45, 0, 84` | Wordmark on light surfaces (17.85:1) |
+## 4. Colour — Warm Acorn & Forest
+| Name | HEX | RGB | Approved use |
+|---|---|---|---|
+| **Acorn Primary** | `#B45309` | `180, 83, 9` | Primary brand accent, light-mode symbol body, interactive highlights |
+| **Toasted Acorn** | `#9A3412` | `154, 52, 18` | App-icon tile background, forehead stripe accent |
+| **Acorn Bright** | `#F59E0B` | `245, 158, 11` | Dark-mode primary accent & dark-surface symbol body |
+| **Warm Cream** | `#FEF3C7` | `254, 243, 199` | Inner ears, puffed cheek highlights, light primary containers |
+| **Forest Leaf** | `#15803D` | `21, 128, 61` | Leaf accent on light surfaces, goal-met & healthy balance indicators |
+| **Forest Bright** | `#4ADE80` | `74, 222, 128` | Leaf accent on dark surfaces and Toasted Acorn tile |
+| **Deep Espresso** | `#27170C` | `39, 23, 12` | Wordmark on light surfaces, eyes & nose on color symbol |
 
 **Approved pairs:**
-- Full colour (`#047857` + `#D97706`) on white `#FFFFFF` or Mint Surface `#F4F9F6`.
-- Tile mark (`#FFFFFF` + `#FBBF24`) on Emerald `#047857`.
-- Dark mark (`#34D399` + `#FBBF24`) on Deep Slate `#0B1318` / `#132028`.
-- Monochrome black (`#111111`) on light, or white (`#FFFFFF`) on dark / photos.
+- Full colour (`#B45309` + `#15803D` + `#FEF3C7`) on white `#FFFFFF` or Warm Cream surface `#FAF7F2`.
+- Tile mark (`#FFFFFF` + `#4ADE80` + `#F59E0B`) on Toasted Acorn `#9A3412`.
+- Dark mark (`#F59E0B` + `#4ADE80` + `#FEF3C7`) on Espresso Slate `#12100E` / `#1D1916`.
+- Monochrome black (`#111111`) on light, or white (`#FFFFFF`) on dark / photography.
 
 ## 5. Typography
-- **Wordmark:** `CalTrack` Bold + `AI` SemiBold in geometric sans (`Inter` / Android system sans; Roboto/Material 3 in-app).
-- **Note:** Lockup SVGs currently use live `<text>` with `Inter, 'Segoe UI', system-ui, sans-serif`; convert text to outlines in Inkscape/Figma before sending lockups to print vendors. All symbol SVGs and Android vector drawables are 100% pure paths.
+- **Wordmark:** `Chomp` in Deep Espresso (`#27170C` / `#FFFFFF` on dark) + `munk` in Acorn Primary (`#B45309` / `#F59E0B` on dark), ExtraBold geometric sans (`Inter` / Android system sans).
+- **Note:** Lockup SVGs use live `<text>` with `Inter, 'Segoe UI', system-ui, sans-serif`; convert text to outlines in Inkscape/Figma before sending lockups to print vendors. All symbol SVGs and Android vector drawables are 100% pure paths.
 
 ## 6. Don'ts
-Don't stretch or squash · don't rotate the `C` opening · don't use `#FBBF24` Citrus Glow on white (fails 3:1 contrast — use `#D97706`) · don't add drop shadows, outer glows, or gradients · don't alter the concentric gap between arcs · don't place on busy photography without a solid container.
+Don't stretch or squash · don't remove the puffed cheeks or leaf accent in full-size marks · don't add drop shadows, outer glows, or gradients · don't place the color mark directly on busy photography without a solid container.
 
 ## 7. Legal note
 No formal trademark search has been performed. Run a trademark database and reverse-image check before public Play Store launch.

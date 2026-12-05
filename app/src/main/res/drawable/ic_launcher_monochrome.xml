@@ -10,9 +10,24 @@
         android:translateY="22">
         <path
             android:fillColor="#FFFFFF"
-            android:pathData="M 214.25 202.25 A 105 105 0 1 1 214.25 53.75 A 15 15 0 0 1 193.03 74.97 A 75 75 0 1 0 193.03 181.03 A 15 15 0 0 1 214.25 202.25 Z" />
+            android:pathData="M 44 74 A 28 28 0 1 0 100 74 A 28 28 0 1 0 44 74 Z" />
         <path
             android:fillColor="#FFFFFF"
-            android:pathData="M 140 177 A 49 49 0 0 1 140 79 A 15 15 0 0 1 140 109 A 19 19 0 0 0 140 147 A 15 15 0 0 1 140 177 Z" />
+            android:pathData="M 156 74 A 28 28 0 1 0 212 74 A 28 28 0 1 0 156 74 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M 62 126 A 66 66 0 1 0 194 126 A 66 66 0 1 0 62 126 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M 34 162 A 42 42 0 1 0 118 162 A 42 42 0 1 0 34 162 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M 138 162 A 42 42 0 1 0 222 162 A 42 42 0 1 0 138 162 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M 76 178 A 52 32 0 1 0 180 178 A 52 32 0 1 0 76 178 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M 196 34 C 224 34 238 52 232 76 C 208 82 190 68 196 34 Z" />
     </group>
 </vector>

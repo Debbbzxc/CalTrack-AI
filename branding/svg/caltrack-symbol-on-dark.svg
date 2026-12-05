@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
-  <title id="title">CalTrack AI logo (dark surface)</title>
-  <g id="symbol">
-    <path fill="#34D399" d="M 214.25 202.25 A 105 105 0 1 1 214.25 53.75 A 15 15 0 0 1 193.03 74.97 A 75 75 0 1 0 193.03 181.03 A 15 15 0 0 1 214.25 202.25 Z"/>
-    <path fill="#FBBF24" d="M 140 177 A 49 49 0 0 1 140 79 A 15 15 0 0 1 140 109 A 19 19 0 0 0 140 147 A 15 15 0 0 1 140 177 Z"/>
-  </g>
-</svg>

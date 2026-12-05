@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "CalTrackAI"
+rootProject.name = "Chompmunk"
 include(":app")

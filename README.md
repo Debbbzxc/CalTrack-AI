@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="branding/svg/caltrack-lockup-horizontal-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="branding/svg/caltrack-lockup-horizontal-color.svg">
-    <img alt="CalTrack AI" src="branding/svg/caltrack-lockup-horizontal-color.svg" width="360">
+    <source media="(prefers-color-scheme: dark)" srcset="branding/svg/chompmunk-lockup-horizontal-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="branding/svg/chompmunk-lockup-horizontal-color.svg">
+    <img alt="Chompmunk" src="branding/svg/chompmunk-lockup-horizontal-color.svg" width="360">
   </picture>
 </p>
 
@@ -11,16 +11,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Debbbzxc/CalTrack-AI/releases/latest">
+  <a href="https://github.com/Debbbzxc/Chompmunk/releases/latest">
     <img alt="Get it on GitHub" src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" height="70">
   </a>
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Debbbzxc/CalTrack-AI">
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Debbbzxc/Chompmunk">
     <img alt="Get it on Obtainium" src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="70">
   </a>
 </p>
 
 <p align="center">
-  Download the latest APK from <a href="https://github.com/Debbbzxc/CalTrack-AI/releases/latest">GitHub Releases</a> or install &amp; auto-update via <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Debbbzxc/CalTrack-AI">Obtainium</a>.
+  Download the latest APK from <a href="https://github.com/Debbbzxc/Chompmunk/releases/latest">GitHub Releases</a> or install &amp; auto-update via <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Debbbzxc/Chompmunk">Obtainium</a>.
 </p>
 
 ## Screenshots
@@ -81,8 +81,8 @@
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/Debbbzxc/CalTrack-AI.git
-   cd CalTrack-AI
+   git clone https://github.com/Debbbzxc/Chompmunk.git
+   cd Chompmunk
    ```
 
 2. Configure `local.properties` in the project root:
@@ -103,7 +103,7 @@
    ```
 
 5. *(Optional)* Try sample data:
-   - Import [`seed/caltrack-seed.json`](seed/caltrack-seed.json) or [`seed/caltrack-seed.csv`](seed/caltrack-seed.csv) from **Settings → Cloud Sync & Backup** to populate sample meals and weight history for testing.
+   - Import [`seed/chompmunk-seed.json`](seed/chompmunk-seed.json) or [`seed/chompmunk-seed.csv`](seed/chompmunk-seed.csv) from **Settings → Cloud Sync & Backup** to populate sample meals and weight history for testing.
 
 ## Project Structure
 
@@ -111,7 +111,7 @@
 ├── app/
 │   ├── build.gradle.kts
 │   └── src/
-│       ├── main/java/com/caltrack/ai/
+│       ├── main/java/com/chompmunk/app/
 │       │   ├── data/        # Room DB, DAOs, DataStore, Firestore sync, encryption
 │       │   ├── domain/      # Gemini client, TDEE calculator, JSON/CSV backup codec
 │       │   └── ui/          # Compose screens, Liquid Glass components, theme, ViewModel, UiPreviews.kt

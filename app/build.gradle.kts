@@ -7,8 +7,9 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
-// Apply Google Services only when app/google-services.json is present so local builds still succeed before setup.
-if (file("google-services.json").exists()) {
+// Apply Google Services only when app/google-services.json is present and configured for com.chompmunk.app.
+val googleServicesFile = file("google-services.json")
+if (googleServicesFile.exists() && googleServicesFile.readText().contains("\"com.chompmunk.app\"")) {
     apply(plugin = "com.google.gms.google-services")
 }
 
@@ -34,15 +35,15 @@ val hasReleaseSigning = !keystorePath.isNullOrBlank() &&
     !keyPasswordEnv.isNullOrBlank()
 
 android {
-    namespace = "com.caltrack.ai"
+    namespace = "com.chompmunk.app"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.caltrack.ai"
+        applicationId = "com.chompmunk.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 5
-        versionName = "1.2.1"
+        versionCode = 7
+        versionName = "1.3.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "GEMINI_API_KEY", "\"$geminiApiKey\"")
