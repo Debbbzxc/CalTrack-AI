@@ -30,8 +30,6 @@
     <a href="#building-from-source">Build from Source</a>
   </p>
 
-  <br />
-
   <p>
     <a href="https://github.com/Debbbzxc/Chompmunk/releases/latest">
       <img src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" alt="Get it on GitHub" height="62" />
