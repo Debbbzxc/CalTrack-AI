@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -49,6 +50,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -70,12 +72,14 @@ import com.chompmunk.app.domain.GoalType
 import com.chompmunk.app.domain.Sex
 import com.chompmunk.app.domain.TdeeCalculator
 import com.chompmunk.app.domain.UnitSystem
+import com.chompmunk.app.ui.components.AnimatedMascot
 import com.chompmunk.app.ui.components.IosGroupedBackdrop
 import com.chompmunk.app.ui.components.IosGroupedSection
 import com.chompmunk.app.ui.components.IosInsetDivider
 import com.chompmunk.app.ui.components.IosSectionHeader
 import com.chompmunk.app.ui.components.IosSegmentedControl
 import com.chompmunk.app.ui.components.LiquidGlassBackButton
+import com.chompmunk.app.ui.components.MascotMood
 import com.chompmunk.app.ui.components.TopFadeBlur
 import com.chompmunk.app.ui.components.iosGroupedItemShape
 import com.chompmunk.app.ui.components.iosLargeTitleTopPadding
@@ -170,9 +174,19 @@ fun OnboardingScreen(
                 bottom = bottomBarHeightDp + 20.dp
             )
         ) {
+            val onboardingMood = when (goalType) {
+                GoalType.LOSE -> MascotMood.CELEBRATING
+                GoalType.MAINTAIN -> MascotMood.WAVING
+                GoalType.GAIN -> MascotMood.CHOMPING
+            }
+
             if (!isEditingFromSettings) {
                 item(key = "onboarding_header") {
-                    Column(modifier = Modifier.padding(horizontal = 4.dp)) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 4.dp)
+                    ) {
                         Text(
                             text = "Set Your Daily Goal",
                             style = MaterialTheme.typography.displayLarge,
@@ -192,31 +206,45 @@ fun OnboardingScreen(
             // Hero Live Daily Target Card
             item(key = "tdee_hero") {
                 IosGroupedSection(shape = RoundedCornerShape(22.dp)) {
-                    Column(
+                    Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 20.dp, vertical = 18.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
+                            .clipToBounds()
                     ) {
-                        Text(
-                            text = "Daily Calorie Target",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Spacer(modifier = Modifier.height(2.dp))
-                        Text(
-                            text = "${numberFmt.format(animatedGoal)} kcal",
-                            style = MaterialTheme.typography.displaySmall,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                        if (customOverride != null) {
-                            Spacer(modifier = Modifier.height(2.dp))
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 20.dp, vertical = 18.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
                             Text(
-                                text = "Custom override",
-                                style = MaterialTheme.typography.labelSmall,
+                                text = "Daily Calorie Target",
+                                style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
+                            Spacer(modifier = Modifier.height(2.dp))
+                            Text(
+                                text = "${numberFmt.format(animatedGoal)} kcal",
+                                style = MaterialTheme.typography.displaySmall,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            if (customOverride != null) {
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(
+                                    text = "Custom override",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
                         }
+                        AnimatedMascot(
+                            mood = onboardingMood,
+                            size = 72.dp,
+                            contentDescription = "Chompmunk peeking mascot",
+                            modifier = Modifier
+                                .align(Alignment.BottomEnd)
+                                .offset(x = 6.dp, y = 14.dp)
+                        )
                     }
                     IosInsetDivider(startIndent = 0.dp)
                     Row(
@@ -529,7 +557,6 @@ fun OnboardingScreen(
             ) {
                 LiquidGlassBackButton(
                     hazeState = hazeState,
-                    label = "Settings",
                     onClick = onBack!!,
                     modifier = Modifier.align(Alignment.CenterStart)
                 )

@@ -83,6 +83,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import com.chompmunk.app.ui.theme.LogoPeriwinkle
 import dev.chrisbanes.haze.ExperimentalHazeApi
 import dev.chrisbanes.haze.HazeInputScale
 import dev.chrisbanes.haze.HazeProgressive
@@ -119,12 +120,26 @@ fun IosGroupedBackdrop(
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit
 ) {
+    val backgroundColor = MaterialTheme.colorScheme.background
+    val isLight = MaterialTheme.colorScheme.surface.luminance() > 0.5f
+    val ambientWash = LogoPeriwinkle.copy(alpha = if (isLight) 0.18f else 0.16f)
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background),
-        content = content
-    )
+            .background(backgroundColor)
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(260.dp)
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(ambientWash, Color.Transparent)
+                    )
+                )
+        )
+        content()
+    }
 }
 
 /**
@@ -418,43 +433,71 @@ fun LiquidGlassIconButton(
 @Composable
 fun LiquidGlassBackButton(
     hazeState: HazeState,
-    label: String,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    label: String? = null,
+    contentDescription: String = "Back"
 ) {
     val tint = MaterialTheme.colorScheme.primary
-    Row(
-        modifier = modifier
-            .heightIn(min = 44.dp)
-            .liquidGlassSurface(
-                hazeState = hazeState,
-                shape = RoundedCornerShape(999.dp),
-                elevated = true
+    if (label.isNullOrBlank()) {
+        Box(
+            modifier = modifier
+                .size(44.dp)
+                .liquidGlassSurface(
+                    hazeState = hazeState,
+                    shape = CircleShape,
+                    elevated = true
+                )
+                .clickable(
+                    role = Role.Button,
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = ripple(bounded = true),
+                    onClick = onClick
+                )
+                .semantics { this.contentDescription = contentDescription },
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
+                contentDescription = null,
+                tint = tint,
+                modifier = Modifier.size(24.dp)
             )
-            .clickable(
-                role = Role.Button,
-                interactionSource = remember { MutableInteractionSource() },
-                indication = ripple(bounded = true),
-                onClick = onClick
+        }
+    } else {
+        Row(
+            modifier = modifier
+                .heightIn(min = 44.dp)
+                .liquidGlassSurface(
+                    hazeState = hazeState,
+                    shape = RoundedCornerShape(999.dp),
+                    elevated = true
+                )
+                .clickable(
+                    role = Role.Button,
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = ripple(bounded = true),
+                    onClick = onClick
+                )
+                .padding(start = 8.dp, end = 14.dp, top = 8.dp, bottom = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
+                contentDescription = null,
+                tint = tint,
+                modifier = Modifier.size(22.dp)
             )
-            .padding(start = 8.dp, end = 14.dp, top = 8.dp, bottom = 8.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(
-            imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
-            contentDescription = null,
-            tint = tint,
-            modifier = Modifier.size(22.dp)
-        )
-        Spacer(modifier = Modifier.width(2.dp))
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodyLarge,
-            fontWeight = FontWeight.Medium,
-            color = tint,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
+            Spacer(modifier = Modifier.width(2.dp))
+            Text(
+                text = label,
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Medium,
+                color = tint,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
     }
 }
 

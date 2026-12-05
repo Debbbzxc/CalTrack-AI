@@ -53,6 +53,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
@@ -68,7 +69,6 @@ import com.chompmunk.app.data.CloudSyncState
 import com.chompmunk.app.ui.components.IosGroupedBackdrop
 import com.chompmunk.app.ui.components.IosGroupedSection
 import com.chompmunk.app.ui.components.rememberReduceMotion
-import com.chompmunk.app.ui.theme.AcornDeep
 import kotlinx.coroutines.launch
 
 @Composable
@@ -132,26 +132,21 @@ fun AuthScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                Box(
+                Image(
+                    painter = painterResource(R.drawable.ic_chompmunk_logo),
+                    contentDescription = "Chompmunk",
+                    contentScale = ContentScale.Crop,
                     modifier = Modifier
-                        .size(72.dp)
-                        .clip(RoundedCornerShape(20.dp))
-                        .background(AcornDeep),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Image(
-                        painter = painterResource(R.drawable.ic_chompmunk_mark),
-                        contentDescription = "Chompmunk",
-                        modifier = Modifier.size(46.dp)
-                    )
-                }
+                        .size(92.dp)
+                        .clip(RoundedCornerShape(24.dp))
+                )
                 Text(
                     text = "Chompmunk",
                     style = MaterialTheme.typography.headlineSmall,
                     color = MaterialTheme.colorScheme.onBackground
                 )
                 Text(
-                    text = "Calorie and weight log",
+                    text = "AI Calorie & Weight Tracker",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center

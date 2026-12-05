@@ -7,6 +7,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -41,6 +42,8 @@ import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledIconButton
@@ -76,6 +79,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
@@ -92,6 +96,7 @@ import com.chompmunk.app.R
 import com.chompmunk.app.data.CalorieEntry
 import com.chompmunk.app.domain.ParsedFoodItem
 import com.chompmunk.app.ui.ChompmunkUiState
+import com.chompmunk.app.ui.components.AnimatedMascot
 import com.chompmunk.app.ui.components.CalorieRingCard
 import com.chompmunk.app.ui.components.InlineConfirmCard
 import com.chompmunk.app.ui.components.IosGroupedBackdrop
@@ -99,11 +104,12 @@ import com.chompmunk.app.ui.components.IosGroupedSection
 import com.chompmunk.app.ui.components.IosInsetDivider
 import com.chompmunk.app.ui.components.IosSectionHeader
 import com.chompmunk.app.ui.components.LiquidGlassIconButton
+import com.chompmunk.app.ui.components.MascotMood
+import com.chompmunk.app.ui.components.MascotSpeechBubble
 import com.chompmunk.app.ui.components.TopFadeBlur
 import com.chompmunk.app.ui.components.iosGroupedItemShape
 import com.chompmunk.app.ui.components.iosLargeTitleTopPadding
 import com.chompmunk.app.ui.components.liquidGlassSurface
-import com.chompmunk.app.ui.theme.AcornDeep
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.launch
@@ -132,6 +138,7 @@ fun DashboardScreen(
     var promptText by remember { mutableStateOf("") }
     var showManualSheet by remember { mutableStateOf(false) }
     var editingEntry by remember { mutableStateOf<CalorieEntry?>(null) }
+    var pendingDeleteEntry by remember { mutableStateOf<CalorieEntry?>(null) }
     val focusManager = LocalFocusManager.current
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -205,19 +212,14 @@ fun DashboardScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Box(
+                    Image(
+                        painter = painterResource(R.drawable.ic_chompmunk_logo),
+                        contentDescription = "Chompmunk",
+                        contentScale = ContentScale.Crop,
                         modifier = Modifier
                             .size(56.dp)
                             .clip(RoundedCornerShape(14.dp))
-                            .background(AcornDeep),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Image(
-                            painter = painterResource(R.drawable.ic_chompmunk_mark),
-                            contentDescription = "Chompmunk",
-                            modifier = Modifier.size(34.dp)
-                        )
-                    }
+                    )
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = dateLabel,
@@ -287,7 +289,7 @@ fun DashboardScreen(
                         showTopDivider = index > 0,
                         shape = iosGroupedItemShape(index, state.entries.size),
                         onClick = { editingEntry = entry },
-                        onDelete = { triggerDeleteWithUndo(entry) }
+                        onRequestDelete = { pendingDeleteEntry = entry }
                     )
                 }
             }
@@ -384,7 +386,43 @@ fun DashboardScreen(
             },
             onDelete = {
                 editingEntry = null
-                triggerDeleteWithUndo(entry)
+                pendingDeleteEntry = entry
+            }
+        )
+    }
+
+    pendingDeleteEntry?.let { entry ->
+        val numberFmt = remember { NumberFormat.getIntegerInstance(Locale.getDefault()) }
+        AlertDialog(
+            onDismissRequest = { pendingDeleteEntry = null },
+            icon = {
+                AnimatedMascot(
+                    mood = MascotMood.OOPS,
+                    size = 60.dp,
+                    contentDescription = null
+                )
+            },
+            title = { Text("Delete meal?") },
+            text = {
+                Text("Remove \"${entry.name}\" (${numberFmt.format(entry.calories)} kcal) from your log?")
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        pendingDeleteEntry = null
+                        triggerDeleteWithUndo(entry)
+                    },
+                    colors = ButtonDefaults.textButtonColors(
+                        contentColor = MaterialTheme.colorScheme.error
+                    )
+                ) {
+                    Text("Delete", fontWeight = FontWeight.SemiBold)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingDeleteEntry = null }) {
+                    Text("Cancel")
+                }
             }
         )
     }
@@ -535,11 +573,17 @@ private fun LiquidGlassComposerDock(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(RoundedCornerShape(18.dp))
                         .background(MaterialTheme.colorScheme.errorContainer)
-                        .padding(start = 14.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                        .padding(start = 10.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
+                    AnimatedMascot(
+                        mood = MascotMood.OOPS,
+                        size = 40.dp,
+                        contentDescription = null
+                    )
                     Text(
                         text = errorMsg,
                         style = MaterialTheme.typography.bodyMedium,
@@ -558,6 +602,39 @@ private fun LiquidGlassComposerDock(
                         )
                     }
                 }
+            }
+        }
+
+        AnimatedVisibility(
+            visible = isAiLoading,
+            enter = fadeIn() + expandVertically(),
+            exit = fadeOut() + shrinkVertically()
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .liquidGlassSurface(
+                        hazeState = hazeState,
+                        shape = RoundedCornerShape(20.dp),
+                        emphasized = true,
+                        elevated = true
+                    )
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                AnimatedMascot(
+                    mood = MascotMood.THINKING,
+                    size = 46.dp,
+                    contentDescription = null
+                )
+                Text(
+                    text = "Chompmunk is estimating calories...",
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.weight(1f)
+                )
             }
         }
 
@@ -683,18 +760,18 @@ private fun FoodEntryRow(
     showTopDivider: Boolean,
     shape: RoundedCornerShape,
     onClick: () -> Unit,
-    onDelete: () -> Unit
+    onRequestDelete: () -> Unit
 ) {
     val numberFmt = NumberFormat.getIntegerInstance(Locale.getDefault())
-    val currentOnDelete by rememberUpdatedState(onDelete)
+    val haptic = LocalHapticFeedback.current
+    val currentOnRequestDelete by rememberUpdatedState(onRequestDelete)
     val dismissState = rememberSwipeToDismissBoxState(
         confirmValueChange = { value ->
             if (value == SwipeToDismissBoxValue.EndToStart) {
-                currentOnDelete()
-                true
-            } else {
-                false
+                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                currentOnRequestDelete()
             }
+            false
         }
     )
 
@@ -758,11 +835,19 @@ private fun FoodEntryRow(
                         }
                     }
                     Spacer(modifier = Modifier.width(12.dp))
-                    Text(
-                        text = "${numberFmt.format(entry.calories)} kcal",
-                        style = MaterialTheme.typography.bodyLarge.copy(fontFeatureSettings = "tnum"),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.72f))
+                            .padding(horizontal = 9.dp, vertical = 4.dp)
+                    ) {
+                        Text(
+                            text = "${numberFmt.format(entry.calories)} kcal",
+                            style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"),
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
+                    }
                     Spacer(modifier = Modifier.width(4.dp))
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
@@ -782,10 +867,17 @@ private fun EmptyDaySection() {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 28.dp),
+                .padding(horizontal = 20.dp, vertical = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(4.dp)
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
+            AnimatedMascot(
+                mood = MascotMood.HUNGRY,
+                size = 108.dp,
+                contentDescription = "Chompmunk mascot"
+            )
+            MascotSpeechBubble(text = "Feed me your first meal!")
+            Spacer(modifier = Modifier.height(2.dp))
             Text(
                 text = "No meals logged",
                 style = MaterialTheme.typography.titleMedium,

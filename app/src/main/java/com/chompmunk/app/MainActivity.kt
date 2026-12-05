@@ -16,9 +16,13 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.ime
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -42,9 +46,11 @@ import com.chompmunk.app.data.ThemeMode
 import com.chompmunk.app.data.UserPrefs
 import com.chompmunk.app.ui.ChompmunkUiState
 import com.chompmunk.app.ui.ChompmunkViewModel
+import com.chompmunk.app.ui.components.AnimatedMascot
 import com.chompmunk.app.ui.components.BottomTab
 import com.chompmunk.app.ui.components.IosGroupedBackdrop
 import com.chompmunk.app.ui.components.LiquidGlassTabBar
+import com.chompmunk.app.ui.components.MascotMood
 import com.chompmunk.app.ui.components.rememberReduceMotion
 import com.chompmunk.app.ui.screens.AuthScreen
 import com.chompmunk.app.ui.screens.DashboardScreen
@@ -131,10 +137,20 @@ private fun ChompmunkApp(
         ) { stage ->
             when (stage) {
                 RootStage.LOADING -> IosGroupedBackdrop {
-                    CircularProgressIndicator(
+                    Column(
                         modifier = Modifier.align(Alignment.Center),
-                        color = MaterialTheme.colorScheme.primary
-                    )
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        AnimatedMascot(
+                            mood = MascotMood.THINKING,
+                            size = 100.dp,
+                            contentDescription = "Loading Chompmunk"
+                        )
+                        CircularProgressIndicator(
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
                 }
 
                 RootStage.AUTH -> AuthScreen(

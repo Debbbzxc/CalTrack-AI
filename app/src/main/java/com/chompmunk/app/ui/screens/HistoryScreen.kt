@@ -97,11 +97,13 @@ import com.chompmunk.app.data.WeightEntry
 import com.chompmunk.app.domain.TdeeCalculator
 import com.chompmunk.app.domain.UnitSystem
 import com.chompmunk.app.ui.DayCalorieSummary
+import com.chompmunk.app.ui.components.AnimatedMascot
 import com.chompmunk.app.ui.components.IosGroupedBackdrop
 import com.chompmunk.app.ui.components.IosGroupedSection
 import com.chompmunk.app.ui.components.IosInsetDivider
 import com.chompmunk.app.ui.components.IosSectionHeader
 import com.chompmunk.app.ui.components.IosSegmentedControl
+import com.chompmunk.app.ui.components.MascotMood
 import com.chompmunk.app.ui.components.TopFadeBlur
 import com.chompmunk.app.ui.components.iosGroupedItemShape
 import com.chompmunk.app.ui.components.iosLargeTitleTopPadding
@@ -243,7 +245,18 @@ fun HistoryScreen(
                         leftLabel = "7-Day Avg",
                         leftValue = if (loggedDays.isEmpty()) "—" else "${numberFmt.format(avgCalories)} kcal",
                         rightLabel = "On Target",
-                        rightValue = if (loggedDays.isEmpty()) "—" else "$daysOnTarget / ${loggedDays.size} days"
+                        rightValue = if (loggedDays.isEmpty()) "—" else "$daysOnTarget / ${loggedDays.size} days",
+                        trailingBadge = if (daysOnTarget > 0) {
+                            {
+                                AnimatedMascot(
+                                    mood = MascotMood.CELEBRATING,
+                                    size = 44.dp,
+                                    contentDescription = null
+                                )
+                            }
+                        } else {
+                            null
+                        }
                     )
                     Spacer(modifier = Modifier.height(16.dp))
                 }
@@ -284,7 +297,7 @@ fun HistoryScreen(
                     val statusColor = when {
                         day.totalCalories == 0 -> MaterialTheme.colorScheme.onSurfaceVariant
                         isOver -> MaterialTheme.colorScheme.error
-                        else -> MaterialTheme.colorScheme.primary
+                        else -> MaterialTheme.colorScheme.secondary
                     }
                     val itemShape = iosGroupedItemShape(index, reversedDays.size)
 
@@ -368,6 +381,11 @@ fun HistoryScreen(
                                 verticalArrangement = Arrangement.spacedBy(8.dp),
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
+                                AnimatedMascot(
+                                    mood = MascotMood.HUNGRY,
+                                    size = 100.dp,
+                                    contentDescription = "Chompmunk mascot"
+                                )
                                 Text(
                                     text = "No weight logs yet",
                                     style = MaterialTheme.typography.titleMedium,
@@ -556,13 +574,15 @@ private fun TwoColumnSummarySection(
     leftLabel: String,
     leftValue: String,
     rightLabel: String,
-    rightValue: String
+    rightValue: String,
+    trailingBadge: (@Composable () -> Unit)? = null
 ) {
     IosGroupedSection {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(IntrinsicSize.Min)
+                .height(IntrinsicSize.Min),
+            verticalAlignment = Alignment.CenterVertically
         ) {
             SummaryMetricColumn(
                 label = leftLabel,
@@ -580,6 +600,11 @@ private fun TwoColumnSummarySection(
                 value = rightValue,
                 modifier = Modifier.weight(1f)
             )
+            if (trailingBadge != null) {
+                Box(modifier = Modifier.padding(end = 12.dp)) {
+                    trailingBadge()
+                }
+            }
         }
     }
 }
@@ -642,7 +667,7 @@ private fun CaloriesChartCard(
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                LegendBarSwatch(color = MaterialTheme.colorScheme.primary, label = "On target")
+                LegendBarSwatch(color = MaterialTheme.colorScheme.secondary, label = "On target")
                 LegendBarSwatch(color = MaterialTheme.colorScheme.error, label = "Over goal")
             }
 
@@ -687,7 +712,7 @@ private fun CaloriesChartCard(
                         val barColor = when {
                             day.totalCalories == 0 -> MaterialTheme.colorScheme.surfaceVariant
                             isOver -> MaterialTheme.colorScheme.error
-                            else -> MaterialTheme.colorScheme.primary
+                            else -> MaterialTheme.colorScheme.secondary
                         }
 
                         Column(
@@ -795,7 +820,7 @@ private fun WeightTrendChartCard(
             }
             Spacer(modifier = Modifier.height(14.dp))
 
-            val lineColor = MaterialTheme.colorScheme.primary
+            val lineColor = MaterialTheme.colorScheme.tertiary
             val surfaceColor = MaterialTheme.colorScheme.surface
             val gridColor = MaterialTheme.colorScheme.outlineVariant
             val latestVal = displayValues.last()

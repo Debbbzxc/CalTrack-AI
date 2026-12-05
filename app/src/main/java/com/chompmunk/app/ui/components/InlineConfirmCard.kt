@@ -65,11 +65,21 @@ fun InlineConfirmCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text(
-                    text = if (items.size == 1) "Confirm 1 item" else "Confirm ${items.size} items",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    AnimatedMascot(
+                        mood = MascotMood.CELEBRATING,
+                        size = 38.dp,
+                        contentDescription = null
+                    )
+                    Text(
+                        text = if (items.size == 1) "Confirm 1 item" else "Confirm ${items.size} items",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
                 Text(
                     text = "${numberFmt.format(totalKcal)} kcal",
                     style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),

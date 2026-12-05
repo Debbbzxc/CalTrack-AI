@@ -45,7 +45,6 @@ import androidx.compose.material.icons.rounded.CloudDone
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.LightMode
-import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.VisibilityOff
@@ -73,6 +72,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
@@ -93,6 +94,7 @@ import com.chompmunk.app.domain.GeminiCalorieClient
 import com.chompmunk.app.domain.TdeeCalculator
 import com.chompmunk.app.domain.UnitSystem
 import com.chompmunk.app.ui.ChompmunkUiState
+import com.chompmunk.app.ui.components.AnimatedMascot
 import com.chompmunk.app.ui.components.IosGroupedBackdrop
 import com.chompmunk.app.ui.components.IosGroupedSection
 import com.chompmunk.app.ui.components.IosInsetDivider
@@ -100,6 +102,7 @@ import com.chompmunk.app.ui.components.IosSectionFooter
 import com.chompmunk.app.ui.components.IosSectionHeader
 import com.chompmunk.app.ui.components.IosSegmentedControl
 import com.chompmunk.app.ui.components.LiquidGlassBackButton
+import com.chompmunk.app.ui.components.MascotMood
 import com.chompmunk.app.ui.components.TopFadeBlur
 import com.chompmunk.app.ui.components.iosLargeTitleTopPadding
 import com.chompmunk.app.ui.components.rememberReduceMotion
@@ -362,7 +365,6 @@ private fun SettingsTopBar(
         if (inSubSection) {
             LiquidGlassBackButton(
                 hazeState = hazeState,
-                label = "Settings",
                 onClick = onBackToMenu,
                 modifier = Modifier.align(Alignment.CenterStart)
             )
@@ -397,7 +399,6 @@ private fun SettingsMenuList(
 ) {
     val numberFmt = NumberFormat.getIntegerInstance(Locale.getDefault())
     val email = state.cloudSync.userEmail
-    val initial = email?.trim()?.firstOrNull()?.uppercaseChar()
     val goalSummary = "Daily goal · ${numberFmt.format(state.profile.dailyGoal)} kcal"
 
     val hasKey = state.effectiveApiKey.isNotBlank()
@@ -428,25 +429,23 @@ private fun SettingsMenuList(
         ) {
             Box(
                 modifier = Modifier
-                    .size(48.dp)
+                    .size(52.dp)
                     .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.primaryContainer),
+                    .background(
+                        Brush.linearGradient(
+                            colors = listOf(
+                                MaterialTheme.colorScheme.tertiaryContainer,
+                                MaterialTheme.colorScheme.primaryContainer
+                            )
+                        )
+                    ),
                 contentAlignment = Alignment.Center
             ) {
-                if (initial != null) {
-                    Text(
-                        text = initial.toString(),
-                        style = MaterialTheme.typography.titleLarge,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer
-                    )
-                } else {
-                    Icon(
-                        imageVector = Icons.Rounded.Person,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                        modifier = Modifier.size(24.dp)
-                    )
-                }
+                AnimatedMascot(
+                    mood = MascotMood.CHOMPING,
+                    size = 44.dp,
+                    contentDescription = "Profile mascot"
+                )
             }
             Spacer(modifier = Modifier.width(14.dp))
             Column(modifier = Modifier.weight(1f)) {
@@ -488,16 +487,24 @@ private fun SettingsMenuList(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(
-                    imageVector = if (state.profile.themeMode == ThemeMode.LIGHT) {
-                        Icons.Rounded.LightMode
-                    } else {
-                        Icons.Rounded.DarkMode
-                    },
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(22.dp)
-                )
+                Box(
+                    modifier = Modifier
+                        .size(36.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(MaterialTheme.colorScheme.tertiaryContainer),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = if (state.profile.themeMode == ThemeMode.LIGHT) {
+                            Icons.Rounded.LightMode
+                        } else {
+                            Icons.Rounded.DarkMode
+                        },
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.tertiary,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
                     text = "Theme",
@@ -527,13 +534,17 @@ private fun SettingsMenuList(
             icon = Icons.Rounded.Tune,
             title = "Gemini AI",
             subtitle = geminiSubtitle,
+            badgeContainerColor = MaterialTheme.colorScheme.tertiaryContainer,
+            badgeContentColor = MaterialTheme.colorScheme.tertiary,
             onClick = { onSelectSection(SettingsSection.GEMINI_AI) }
         )
-        IosInsetDivider(startIndent = 52.dp)
+        IosInsetDivider(startIndent = 66.dp)
         SettingsMenuRow(
             icon = Icons.Rounded.CloudDone,
             title = "Cloud Sync & Backup",
             subtitle = syncSubtitle,
+            badgeContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+            badgeContentColor = MaterialTheme.colorScheme.secondary,
             onClick = { onSelectSection(SettingsSection.CLOUD_SYNC) }
         )
     }
@@ -544,6 +555,8 @@ private fun SettingsMenuList(
             icon = Icons.Rounded.Info,
             title = "About Chompmunk",
             subtitle = "Privacy, formulas & open source",
+            badgeContainerColor = MaterialTheme.colorScheme.primaryContainer,
+            badgeContentColor = MaterialTheme.colorScheme.primary,
             onClick = { onSelectSection(SettingsSection.ABOUT) }
         )
     }
@@ -554,6 +567,8 @@ private fun SettingsMenuRow(
     icon: ImageVector,
     title: String,
     subtitle: String,
+    badgeContainerColor: Color = MaterialTheme.colorScheme.primaryContainer,
+    badgeContentColor: Color = MaterialTheme.colorScheme.primary,
     onClick: () -> Unit
 ) {
     Row(
@@ -564,12 +579,20 @@ private fun SettingsMenuRow(
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.size(22.dp)
-        )
+        Box(
+            modifier = Modifier
+                .size(36.dp)
+                .clip(RoundedCornerShape(10.dp))
+                .background(badgeContainerColor),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = badgeContentColor,
+                modifier = Modifier.size(20.dp)
+            )
+        }
         Spacer(modifier = Modifier.width(14.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
@@ -1320,6 +1343,44 @@ private fun AboutSectionContent(
     fun openLink(url: String) {
         runCatching { uriHandler.openUri(url) }
             .onFailure { onFeedback("Could not open browser.") }
+    }
+
+    IosGroupedSection {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(84.dp)
+                    .clip(RoundedCornerShape(22.dp))
+                    .background(MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.72f)),
+                contentAlignment = Alignment.Center
+            ) {
+                AnimatedMascot(
+                    mood = MascotMood.CHOMPING,
+                    size = 76.dp,
+                    contentDescription = "Chompmunk mascot"
+                )
+            }
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = "Chompmunk",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = "AI Calorie & Weight Tracker",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
     }
 
     IosSectionHeader(title = "Privacy & Security")

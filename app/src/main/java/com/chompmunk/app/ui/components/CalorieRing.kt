@@ -31,10 +31,13 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.chompmunk.app.ui.theme.LogoHoneyGold
+import com.chompmunk.app.ui.theme.LogoLettuceBright
 import java.text.NumberFormat
 import java.util.Locale
 import kotlin.math.abs
@@ -78,8 +81,17 @@ fun CalorieRingCard(
         animationSpec = tween(durationMillis = numberDuration, easing = FastOutSlowInEasing),
         label = "remainingKcal"
     )
-    val trackColor = MaterialTheme.colorScheme.surfaceContainerHigh
-    val ringTonalEnd = ringColor.copy(alpha = 0.82f)
+    val isLight = MaterialTheme.colorScheme.surface.luminance() > 0.5f
+    val trackColor = if (isLight) {
+        MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.72f)
+    } else {
+        MaterialTheme.colorScheme.surfaceContainerHigh
+    }
+    val ringTonalEnd = when {
+        rawProgress > 1.0f -> MaterialTheme.colorScheme.error.copy(alpha = 0.82f)
+        rawProgress >= 0.85f -> LogoLettuceBright
+        else -> LogoHoneyGold
+    }
     val numberFmt = NumberFormat.getIntegerInstance(Locale.getDefault())
 
     IosGroupedSection(
