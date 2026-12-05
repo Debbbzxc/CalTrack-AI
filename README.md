@@ -8,7 +8,7 @@
   <br />
 
   <p>
-    <strong>Log meals in plain English. Track calories &amp; weight offline-first with Google Gemini.</strong>
+    <strong>Log meals. Track calories &amp; weight. Offline-first with Google Gemini.</strong>
   </p>
 
   <p>
