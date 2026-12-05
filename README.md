@@ -5,7 +5,7 @@
     <img src="screenshots/banner-light.png" alt="Chompmunk — AI-powered Android calorie & weight tracker" width="100%" />
   </picture>
 
-  <br /><br />
+  <br />
 
   <p>
     <strong>Log meals in plain English. Track calories &amp; weight offline-first with Google Gemini.</strong>
